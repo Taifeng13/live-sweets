@@ -1,0 +1,31 @@
+name: Кокосовые шарики на эритрите
+category: sweets
+summary: 'Кокосовые шарики: спирулина, апельсин, брусника'
+description: >-
+  Кокосовые шарики без орехов в трёх вкусах — с зелёной спирулиной, с апельсином и с
+  брусникой.
+ingredients:
+  [
+    кокосовая мука,
+    кокосовая стружка,
+    кокосовые сливки,
+    золотой лён,
+    кокосовое масло,
+    сухие кокосовые сливки,
+    эритрит,
+    спирулина,
+    апельсин,
+    брусника,
+    порошок питахайи,
+  ]
+sweeteners: [erythritol]
+allergens: []
+price: { type: box, options: [{ pieces: 9, rub: 1000 }] }
+photos:
+  [../../assets/desserts/kokosovye-shariki-1.jpg, ../../assets/desserts/kokosovye-shariki-2.jpg]
+photoAlt: Кокосовые шарики в шоколаде с цветными начинками
+order: 350
+source:
+  telegramPosts: [270]
+  confirmedByOwner: false
+  note: 'Пост марта 2025 года, цена с упаковкой. Проверить, готовит ли Елена их сейчас.'

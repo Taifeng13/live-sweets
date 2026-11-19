@@ -1,0 +1,36 @@
+name: Птичье молоко на аллюлозе
+category: cakes
+summary: Тот же вкус — на аллюлозе и стевии
+description: >-
+  Миндальный бисквит, суфле на миндальном молоке и шоколадная глазурь. Вместо сиропа —
+  аллюлоза и стевия.
+ingredients:
+  [
+    миндаль,
+    миндальное молоко,
+    аллюлоза,
+    стевия,
+    псиллиум,
+    агар-агар,
+    кокосовое масло,
+    урбеч из кешью,
+    куркума,
+    ванильный экстракт,
+    какао-масло,
+    какао тёртое,
+  ]
+sweeteners: [allulose, stevia]
+allergens: [almond, cashew]
+price: { type: perKg }
+storage: noFreeze
+photos:
+  [
+    ../../assets/desserts/ptichye-moloko-allulose-1.jpg,
+    ../../assets/desserts/ptichye-moloko-allulose-2.jpg,
+  ]
+photoAlt: Торт Птичье молоко с шоколадной глазурью и розочками
+order: 25
+source:
+  telegramPosts: [573]
+  confirmedByOwner: false
+  note: 'В Telegram: торт 600 г — 2400 ₽, бенто 300 г — 1200 ₽ (март 2026). «Заморозка нежелательна».'

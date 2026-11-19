@@ -1,6 +1,7 @@
 # Requirements — Live Sweets website, version 1
 
-Status: **current specification**. No application code exists yet.
+Status: **current specification**. Implementation progress is tracked in `docs/ARCHITECTURE.md`.
+Russian translation: `docs/REQUIREMENTS.ru.md`. This English file is primary; mirror every change there in the same task (`AGENTS.md`, section 1).
 Last updated: 2026-11-19.
 
 ## How to read this document
@@ -16,8 +17,8 @@ Status tags used below:
 
 1. The client's direct answers in conversation and in `questions.md`.
 2. This document.
-3. Source document *Live Sweets — структура и контент сайта* (version 3).
-4. Source document *Live Sweets — бриф перед дизайн-концепцией* (2026-11-05).
+3. Source document _Live Sweets — структура и контент сайта_ (version 3).
+4. Source document _Live Sweets — бриф перед дизайн-концепцией_ (2026-11-05).
 
 If a lower source contradicts a higher one, the higher one wins. When the client changes a decision, update this document in the same task.
 
@@ -27,16 +28,16 @@ All source materials are in Russian and stay where they are. They are not transl
 
 Root: `C:\Users\Leonid\Documents\Raw кондитерская\`
 
-| Material | Path (relative to root) | Use |
-| --- | --- | --- |
-| Brief | `Новый проект - промпты\Live Sweets — бриф перед дизайн-концепцией.docx` | Business context, audience, client decisions of 2026-11-05 |
-| Site structure and copy, v3 | `Новый проект - промпты\Live Sweets — структура и контент сайта.docx` | **Source of all Russian page copy**, block order, SEO titles and descriptions |
-| Horizontal shots plan | `Новый проект - промпты\Live Sweets — горизонтальные кадры.xlsx` | Which photo goes where, and rules for AI-extending photos |
-| Visual concepts | `Новый проект - промпты\Live Sweets — три визуальные концепции.docx`, `Концепция 1.docx` | Approved visual concept; see `docs/DESIGN.md` |
-| Approved mockup | `Концепции\GPT\1.png` | See `docs/DESIGN.md` |
-| Interview, round 2 | `questions.md` in this repo (Russian) | Client answers of 2026-11-17/19 |
-| Photos, videos, reviews | `Фото десертов\`, `Фото исходники\`, `Видео\`, `Отзывы\` | Media sources; originals from the client still pending |
-| Old texts with medical claims | `ПП и RAW-десерты.docx` | **Do not use claims from it**; see content rules |
+| Material                      | Path (relative to root)                                                                  | Use                                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Brief                         | `Новый проект - промпты\Live Sweets — бриф перед дизайн-концепцией.docx`                 | Business context, audience, client decisions of 2026-11-05                    |
+| Site structure and copy, v3   | `Новый проект - промпты\Live Sweets — структура и контент сайта.docx`                    | **Source of all Russian page copy**, block order, SEO titles and descriptions |
+| Horizontal shots plan         | `Новый проект - промпты\Live Sweets — горизонтальные кадры.xlsx`                         | Which photo goes where, and rules for AI-extending photos                     |
+| Visual concepts               | `Новый проект - промпты\Live Sweets — три визуальные концепции.docx`, `Концепция 1.docx` | Approved visual concept; see `docs/DESIGN.md`                                 |
+| Approved mockup               | `Концепции\GPT\1.png`                                                                    | See `docs/DESIGN.md`                                                          |
+| Interview, round 2            | `questions.md` in this repo (Russian)                                                    | Client answers of 2026-11-17/19                                               |
+| Photos, videos, reviews       | `Фото десертов\`, `Фото исходники\`, `Видео\`, `Отзывы\`                                 | Media sources; originals from the client still pending                        |
+| Old texts with medical claims | `ПП и RAW-десерты.docx`                                                                  | **Do not use claims from it**; see content rules                              |
 
 ## Product
 
@@ -98,41 +99,67 @@ All **[Client]** unless marked otherwise.
 - From a dessert page the request text includes the dessert name and weight. From "Discuss a cake" it uses the special-occasion text.
 - Telegram: open the chat with the request text pre-filled. Implementation details are in `docs/ARCHITECTURE.md`.
 - VK and MAX: copy the request text to the clipboard and show the hint "Текст заявки скопирован — вставьте его в чат", unless pre-fill turns out to be supported.
-- Telegram chat: `@elen_raw` **[Source]**. VK and MAX chat links: **[Open]**.
+- Telegram chat: `@elen_raw` **[Source]**. VK and MAX chat links: **[Open]**. Until they are provided, the dialog, footer and contacts show only Telegram **[Assumption]**: a button without a working link would be worse than no button.
 
 ## Pages and blocks
 
 Block order and Russian copy are defined in the structure document v3, sections 01–06. They are not duplicated here. Deviations from v3:
 
-| Area | v3 says | Current decision |
-| --- | --- | --- |
-| Home, block 3 "В наличии сейчас" | In-stock cards, Elena removes sold items | Permanent text and Telegram link **[Client]** |
-| Menu filters | Toggle "Только в наличии" | Removed **[Client]** |
-| Dessert labels | "В наличии" label | Removed **[Client]** |
-| Horizontal photos | "Now available" | Will be produced by AI-extending vertical photos **[Client]**; see [Media](#media) |
+| Area                             | v3 says                                  | Current decision                                                                   |
+| -------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| Home, block 3 "В наличии сейчас" | In-stock cards, Elena removes sold items | Permanent text and Telegram link **[Client]**                                      |
+| Menu filters                     | Toggle "Только в наличии"                | Removed **[Client]**                                                               |
+| Dessert labels                   | "В наличии" label                        | Removed **[Client]**                                                               |
+| Horizontal photos                | "Now available"                          | Will be produced by AI-extending vertical photos **[Client]**; see [Media](#media) |
 
 ## Labels, filters and dessert data
 
 One shared label set for cards, dessert pages and filters **[Source]**:
 
-| Label | Rule |
-| --- | --- |
-| Постное (fasting-friendly) | Per dessert, from Elena's list |
-| Можно детям (suitable for children) | Which desserts: **[Open]** |
-| Без орехов (nut-free) | Per dessert, e.g. coconut sweets, mint balls, "Свеча" pastries |
+| Label                                     | Rule                                                                                                                              |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Постное (fasting-friendly)                | Per dessert, only where Elena's materials say so                                                                                  |
+| Можно детям (suitable for children)       | Only where Elena's materials say so; full list **[Open]**                                                                         |
+| Без орехов (nut-free)                     | Derived from allergens: no tree nuts and no peanuts. Coconut does not count as a nut                                              |
 | Можно при диабете (suitable for diabetes) | **Only** desserts sweetened with allulose and/or stevia. Never for dates, Jerusalem artichoke syrup or chicory syrup **[Client]** |
-| Сезонное (seasonal) | Shown in season |
+| Сезонное (seasonal)                       | Shown in season                                                                                                                   |
 
 Not labels; shown as text lines on every card:
 
-- Sweetener: dates, Jerusalem artichoke syrup, chicory syrup, allulose, stevia.
-- Allergens: nuts (which ones), peanuts, soy, oats.
+- Sweetener: dates, Jerusalem artichoke syrup, chicory syrup, allulose, stevia; in some Telegram items also erythritol, coconut sugar or dried fruit.
+- Allergens: nuts (which ones), peanuts, soy, oats, sesame. Sesame was added because it appears in the catalog; there is no filter for it.
 
 Menu filters: category tabs (All, Cakes and cheesecakes, Bento, Pastries, Sweets and boxes, Chocolate and cookies, Seasonal), "suitable for" (fasting, children, nut-free, diabetes), "without allergen" (peanuts, soy, oats). No sorting. Empty result uses the copy from the structure document **[Source]**.
 
 Data per dessert: name, category, one-line taste description (≤ 60 characters), description from Elena, photos (4:5 or 1:1), optional video, weight, price (per kg, per item or per box), minimum order, ingredients, sweetener(s), allergens, labels, optional nutrition per 100 g, storage exception (allulose desserts: "do not freeze", **[Open]** to confirm).
 
-The full current catalog with prices, weights, sweeteners, allergens and nutrition must come from Elena **[Open]**. The structure document's section 04 lists the starting set from Telegram and VK; it must be checked before use.
+### Draft catalog from Telegram
+
+**[Client]**: the catalog materials are taken from the Telegram channel `t.me/rawvegan_desert_krd` (instruction of 2026-11-19).
+
+The public feed was read on 2026-11-19: 388 posts.
+
+- 25 desserts were selected: raw desserts only, mostly from 2025–2026 posts with a composition and a price. Each file records its source posts.
+- Every item has `source.confirmedByOwner: false`. Dessert pages show a "Черновик" notice until Elena confirms the data.
+- Photos are the 600×800 Telegram copies. One photo with a black glove was excluded.
+- Cakes use the client price of 4000 ₽/kg. Other prices are the latest ones seen in Telegram.
+- Not included, because the posts lack a full composition or price:
+  - "Клубника со сливками";
+  - "Розовый бархат";
+  - "Свеча";
+  - "Макадамия и клюква";
+  - pistachio "Птичье молоко";
+  - pumpkin truffles;
+  - ice-cream sandwich;
+  - oat-almond cookies.
+
+Before launch, Elena confirms or corrects every item **[Open]**.
+
+Contradictions found in the Telegram data:
+
+- **"Свеча"**: the brief lists it as nut-free, but the post says the cream is made of fermented cashew.
+- **"Макадамия и ваниль"**: Elena calls it suitable for diabetes, but its sponge contains Jerusalem artichoke syrup. Under the client rule it gets no label.
+- **Inulin**: several allulose/stevia desserts also contain inulin ("Клубничный мохито", "Nama", Energy Bites). The current rule ignores inulin, so these desserts get "можно при диабете". Whether that is intended: **[Open]**.
 
 ## Content rules
 
@@ -179,18 +206,20 @@ Version 1 does not include them, but the technical base must allow adding them w
 
 Each question lists what it blocks. Remove a question once it is answered, and move the answer into the relevant section above.
 
-| # | Question | Blocks |
-| --- | --- | --- |
-| 1 | Logo (not yet approved) | Header, footer, favicon; placeholder until then |
-| 2 | VK and MAX chat links; links to channels | Messenger dialog, footer, contacts |
-| 3 | Current catalog: prices, weights, sweeteners, allergens, nutrition | Menu and dessert pages content |
-| 4 | Which desserts get "Можно детям" | Labels, filter |
-| 5 | Minimum order for pastries: 4 or 6 | Order conditions |
-| 6 | Prepayment method; cancellation and rescheduling; who orders and pays for the courier; gift delivery to another person; holiday lead time | `/order` copy |
-| 7 | Legal details for the footer | Footer |
-| 8 | Elena's approval of first-person texts, three principles, ingredient cards | Home, About |
-| 9 | Cross-contamination sentence; "do not freeze" for allulose desserts | Dessert pages, `/order` |
-| 10 | Domain; final hosting provider | Launch |
-| 11 | Yandex Metrica: yes or no | `/privacy`, cookie notice |
-| 12 | Original photos and videos; AI-extended horizontal photos; review screenshots; certificate scans; permission to embed the GTRK video | Media, About, Reviews |
-| 13 | Blog and courses: who writes, how courses are sold | Future only; does not block v1 |
+| #   | Question                                                                                                                                  | Blocks                                          |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 1   | Logo (not yet approved)                                                                                                                   | Header, footer, favicon; placeholder until then |
+| 2   | VK and MAX chat links; links to channels                                                                                                  | Messenger dialog, footer, contacts              |
+| 3   | Current catalog: prices, weights, sweeteners, allergens, nutrition                                                                        | Menu and dessert pages content                  |
+| 4   | Which desserts get "Можно детям"                                                                                                          | Labels, filter                                  |
+| 5   | Minimum order for pastries: 4 or 6                                                                                                        | Order conditions                                |
+| 6   | Prepayment method; cancellation and rescheduling; who orders and pays for the courier; gift delivery to another person; holiday lead time | `/order` copy                                   |
+| 7   | Legal details for the footer                                                                                                              | Footer                                          |
+| 8   | Elena's approval of first-person texts, three principles, ingredient cards                                                                | Home, About                                     |
+| 9   | Cross-contamination sentence; "do not freeze" for allulose desserts                                                                       | Dessert pages, `/order`                         |
+| 10  | Domain; final hosting provider                                                                                                            | Launch                                          |
+| 11  | Yandex Metrica: yes or no                                                                                                                 | `/privacy`, cookie notice                       |
+| 12  | Original photos and videos; AI-extended horizontal photos; review screenshots; certificate scans; permission to embed the GTRK video      | Media, About, Reviews                           |
+| 13  | Blog and courses: who writes, how courses are sold                                                                                        | Future only; does not block v1                  |
+| 14  | Elena confirms the 25 draft catalog items, adds the missing ones; status of 2024–early 2025 items (e.g. coconut balls on erythritol)      | Launch; removes the "Черновик" notice           |
+| 15  | Does inulin alongside allulose/stevia keep "можно при диабете"? Is "Свеча" nut-free?                                                      | Labels, filters                                 |

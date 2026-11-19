@@ -1,0 +1,36 @@
+name: Прага
+category: cakes
+summary: Шоколадный бисквит, абрикосовый джем, крем из кешью
+description: >-
+  Шоколадные коржи из миндаля и фиников, прослойка абрикосового джема из сушёных абрикосов,
+  нежный шоколадный крем из кешью и миндального молока. Сверху — глазурь из натурального
+  какао-масла и горький шоколад ручной работы.
+ingredients:
+  [
+    миндаль,
+    кешью,
+    финики,
+    псиллиум,
+    сироп топинамбура,
+    какао-порошок,
+    какао-масло,
+    какао тёртое,
+    кокосовое масло,
+    сушёный абрикос,
+    ванильный экстракт,
+    розовая соль,
+  ]
+sweeteners: [dates, jerusalemArtichokeSyrup]
+allergens: [almond, cashew]
+price: { type: perKg }
+photos:
+  [
+    ../../assets/desserts/praga-1.jpg,
+    ../../assets/desserts/praga-2.jpg,
+    ../../assets/desserts/praga-3.jpg,
+  ]
+photoAlt: Шоколадный торт Прага с глазурью
+order: 30
+source:
+  telegramPosts: [286, 238]
+  confirmedByOwner: false

@@ -1,0 +1,32 @@
+name: Шоколадная ёлочка
+category: seasonal
+summary: Горький шоколад с орехами, семенами и специями
+description: >-
+  Новогодняя ёлочка из горького шоколада с корицей, гвоздикой и кардамоном, щедро
+  наполненная орехами, семенами и сухофруктами.
+ingredients:
+  [
+    какао тёртое,
+    какао-масло,
+    сироп цикория,
+    корица,
+    гвоздика,
+    кардамон,
+    грецкий орех,
+    фундук,
+    тыквенные семечки,
+    вяленая черешня,
+    золотой изюм,
+    воздушное киноа,
+    эритрит,
+  ]
+sweeteners: [chicorySyrup, erythritol]
+allergens: [walnut, hazelnut]
+price: { type: fixed, rub: 3000, weightG: 350 }
+photos: [../../assets/desserts/shokoladnaya-elochka-1.jpg]
+photoAlt: Шоколадная ёлочка из пластин с орехами и сухофруктами
+order: 530
+source:
+  telegramPosts: [208]
+  confirmedByOwner: false
+  note: 'Цена декабря 2024 года.'

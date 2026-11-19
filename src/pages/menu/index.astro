@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DessertCard from '../../components/DessertCard.astro';
+import HowToOrderShort from '../../components/HowToOrderShort.astro';
+import OrderButton from '../../components/OrderButton.astro';
+import { getDesserts, groupByCategory } from '../../lib/catalog';
+import { allergenFilters, categories, labelOrder, labels } from '../../data/taxonomy';
+import { orderTerms } from '../../data/site';
+
+const desserts = await getDesserts();
+const groups = groupByCategory(desserts);
+---
+
+<BaseLayout
+  title="Меню raw-десертов без сахара — торты, бенто, пирожные, конфеты | Live Sweets"
+  description="Торты 4000 ₽ за кг, бенто, пирожные и коробки конфет без выпечки, сахара, муки, яиц и молочного. Состав, подсластитель и аллергены. Краснодар."
+>
+  <section class="section">
+    <div class="container">
+      <h1>Меню</h1>
+      <p class="lead">
+        Торты на заказ готовлю целиком, за {orderTerms.leadTimeDays} дня. Что уже готово — смотрите
+        в Telegram-канале.
+      </p>
+
+      <form class="filters" data-filters aria-label="Фильтры меню">
+        <fieldset class="tabs">
+          <legend class="visually-hidden">Категория</legend>
+          <label class="tab">
+            <input type="radio" name="category" value="" checked />
+            <span>Все</span>
+          </label>
+          {groups.map((g) => (
+            <label class="tab">
+              <input type="radio" name="category" value={g.category} />
+              <span>{categories[g.category].short}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="checks">
+          <fieldset>
+            <legend>Подходит</legend>
+            {labelOrder.map((l) => (
+              <label class="check">
+                <input type="checkbox" name="for" value={l} />
+                <span>{labels[l].toLowerCase()}</span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend>Без аллергена</legend>
+            {Object.entries(allergenFilters).map(([id, name]) => (
+              <label class="check">
+                <input type="checkbox" name="free" value={id} />
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        <p class="result-count muted" data-result-count role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="empty" data-empty hidden>
+        <p>Под такие условия в меню ничего нет. Напишите мне — подскажу, что можно приготовить.</p>
+        <OrderButton label="Написать Елене" />
+      </div>
+
+      {groups.map((g) => (
+        <section class="group" data-group={g.category} aria-labelledby={`cat-${g.category}`}>
+          <h2 id={`cat-${g.category}`}>{categories[g.category].name}</h2>
+          <div class="grid">
+            {g.items.map((d) => (
+              <DessertCard dessert={d} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section occasion" aria-labelledby="occasion-title">
+    <div class="container occasion-box">
+      <h2 id="occasion-title">Нужен торт к особому дню?</h2>
+      <p>
+        Готовлю торты к свадьбам, юбилеям и детским праздникам. Напишите, на сколько гостей, к какой
+        дате и без каких продуктов, — предложу вкус и оформление.
+      </p>
+      <OrderButton label="Обсудить торт" kind="occasion" />
+    </div>
+  </section>
+
+  <HowToOrderShort />
+</BaseLayout>
+
+<script>
+  import '../../scripts/menu-filters';
+</script>
+
+<style>
+  .lead {
+    max-width: 40rem;
+  }
+  .filters {
+    display: grid;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tab input,
+  .check input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tab span,
+  .check span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.3rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-surface-strong);
+    cursor: pointer;
+    user-select: none;
+  }
+  .tab input:checked + span,
+  .check input:checked + span {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .tab input:focus-visible + span,
+  .check input:focus-visible + span {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+  .checks fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .checks legend {
+    float: left;
+    margin-right: 0.5rem;
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+  .check span {
+    min-height: 2.25rem;
+    font-size: var(--text-small);
+  }
+  .result-count {
+    margin: 0;
+    font-size: var(--text-small);
+  }
+  .group {
+    margin-top: 3rem;
+  }
+  .group[hidden] {
+    display: none;
+  }
+  .grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  }
+  .empty {
+    padding: 2rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-align: center;
+  }
+  .occasion-box {
+    padding-block: 2.5rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+  .occasion-box p {
+    max-width: 40rem;
+  }
+</style>

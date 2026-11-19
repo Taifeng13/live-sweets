@@ -1,0 +1,28 @@
+name: Сердце в квадрате
+category: bento
+summary: Кешью-крем и клубничное сердце на бисквите
+description: >-
+  На шоколадном корже — «подушечка» из кешью-крема, в центре сердечко из клубничного крема.
+ingredients:
+  [
+    кешью,
+    клубника,
+    миндальное молоко,
+    сироп топинамбура,
+    кокосовое масло,
+    пророщенная зелёная гречка,
+    кокосовая стружка,
+    какао-порошок,
+    финики,
+    ванильный экстракт,
+  ]
+sweeteners: [jerusalemArtichokeSyrup, dates]
+allergens: [cashew, almond]
+price: { type: fixed, rub: 960, weightG: 240 }
+photos: [../../assets/desserts/serdce-v-kvadrate-1.jpg]
+photoAlt: Квадратный бенто-торт с розовым сердечком
+order: 120
+source:
+  telegramPosts: [575, 472, 692]
+  confirmedByOwner: false
+  note: 'В посте 472 — подсластитель на выбор: сироп топинамбура или аллюлоза со стевией.'

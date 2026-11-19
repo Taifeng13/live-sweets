@@ -1,0 +1,32 @@
+name: Кунжутные байтсы
+category: sweets
+summary: Кунжутные байтсы в горьком шоколаде
+description: >-
+  Песочная начинка из вымоченного и высушенного кунжута в горьком шоколаде, с корицей и
+  мускатным орехом.
+ingredients:
+  [
+    кунжут,
+    пророщенная зелёная гречка,
+    кокосовая стружка,
+    миндальная мука,
+    тахини,
+    мака перуанская,
+    аллюлоза,
+    стевия,
+    розовая соль,
+    ванильный экстракт,
+    корица,
+    мускатный орех,
+    какао-масло,
+    какао тёртое,
+  ]
+sweeteners: [allulose, stevia]
+allergens: [sesame, almond]
+price: { type: box, options: [{ pieces: 9, rub: 1350 }, { pieces: 15, rub: 2250 }] }
+photos: [../../assets/desserts/kunzhutnye-baitsy-1.jpg]
+photoAlt: Коробка шоколадных конфет-байтсов
+order: 310
+source:
+  telegramPosts: [702, 659]
+  confirmedByOwner: false

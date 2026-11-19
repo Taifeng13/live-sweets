@@ -1,0 +1,45 @@
+/* Design tokens — Concept 1 «Скатерть и чайник» (docs/DESIGN.md). Change values only here. */
+:root {
+  /* Colors */
+  --color-bg: #fbf7f1;
+  --color-surface: #f1e8dc;
+  --color-surface-strong: #d8ba8e;
+  --color-line: #e2d3bf;
+  --color-text: #3b2a20;
+  --color-text-muted: #6f5b4c;
+  --color-accent: #a65a33;
+  --color-accent-hover: #8f4b29;
+  --color-accent-2: #a9b48f;
+  --color-highlight: #e8c26a;
+  --color-on-accent: #ffffff;
+
+  /* Typography (font variables come from astro.config.mjs) */
+  --font-heading-stack: var(--font-heading), Georgia, serif;
+  --font-body-stack: var(--font-body), Georgia, serif;
+  --font-signature-stack: var(--font-signature), cursive;
+  --text-body: 1.0625rem; /* 17 px */
+  --text-small: 0.9375rem;
+  --text-overline: 0.8125rem;
+  --leading-body: 1.6;
+  --text-h1: clamp(2.25rem, 1.4rem + 3.6vw, 4rem); /* 36–64 px */
+  --text-h2: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --text-h3: 1.375rem;
+  --tracking-overline: 0.06em;
+
+  /* Shapes */
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-dialog: 20px;
+  --radius-pill: 999px;
+  --border: 1px solid var(--color-line);
+  --shadow-soft: 0 10px 30px rgb(59 42 32 / 0.12);
+
+  /* Spacing */
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem); /* 64–128 px */
+  --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --content-width: 72rem;
+
+  /* Motion */
+  --duration-reveal: 350ms;
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

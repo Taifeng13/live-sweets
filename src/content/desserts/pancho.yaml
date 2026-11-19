@@ -1,0 +1,38 @@
+name: Панчо
+category: cakes
+summary: Шоколадный бисквит, кешью-крем и ананас
+description: >-
+  Нежный шоколадный бисквит, кусочки того же бисквита в «сметанном» креме из
+  ферментированного кешью и ананас для лёгкой кислинки. Украшен домашним шоколадом.
+ingredients:
+  [
+    миндаль,
+    финики,
+    какао-порошок,
+    псиллиум,
+    ферментированный кешью,
+    миндальное молоко,
+    кокосовое масло,
+    лимонный сок,
+    ананас,
+    сироп цикория,
+    розовая соль,
+    соевый лецитин,
+    ванильный экстракт,
+    какао-масло,
+    какао тёртое,
+  ]
+sweeteners: [dates, chicorySyrup]
+allergens: [almond, cashew, soy]
+price: { type: perKg }
+photos:
+  [
+    ../../assets/desserts/pancho-1.jpg,
+    ../../assets/desserts/pancho-2.jpg,
+    ../../assets/desserts/pancho-3.jpg,
+  ]
+photoAlt: Торт Панчо, политый шоколадом
+order: 60
+source:
+  telegramPosts: [181]
+  confirmedByOwner: false

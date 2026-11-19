@@ -1,0 +1,38 @@
+---
+import { labels as labelNames, type Label } from '../data/taxonomy';
+interface Props {
+  labels: Label[];
+}
+const { labels } = Astro.props;
+---
+
+{labels.length > 0 && (
+  <ul class="chips" role="list">
+    {labels.map((l) => (
+      <li class:list={['chip', `chip-${l}`]}>{labelNames[l]}</li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chip {
+    padding: 0.15rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    border: var(--border);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .chip-fasting {
+    background: color-mix(in srgb, var(--color-accent-2) 35%, var(--color-bg));
+  }
+</style>

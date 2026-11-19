@@ -1,0 +1,30 @@
+name: Raw-кулич
+category: seasonal
+summary: Пасхальный raw-кулич с изюмом и фисташками
+description: >-
+  Сочный маслянистый кулич умеренной сладости с ароматом ванили — очень похож на
+  традиционный, но без выпечки.
+ingredients:
+  [
+    грецкие орехи,
+    финики,
+    пророщенная зелёная гречка,
+    кокосовая стружка,
+    золотой изюм,
+    куркума,
+    гималайская соль,
+    ванильный экстракт,
+    кокосовый урбеч,
+    сублимированная малина,
+    фисташки,
+  ]
+sweeteners: [dates, driedFruit]
+allergens: [walnut, pistachio]
+price: { type: perItem, rub: 190, weightG: 125, minQty: 1 }
+photos: [../../assets/desserts/raw-kulich-1.jpg, ../../assets/desserts/raw-kulich-2.jpg]
+photoAlt: Три маленьких raw-кулича с глазурью
+order: 510
+source:
+  telegramPosts: [310, 27]
+  confirmedByOwner: false
+  note: 'Цена 2025 года; минимальный заказ не указан.'

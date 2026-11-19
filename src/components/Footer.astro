@@ -1,0 +1,114 @@
+---
+import { business, channels, messengers } from '../data/site';
+const chats = messengers.filter((m) => m.chatUrl);
+---
+
+<footer class="footer">
+  <div class="container grid">
+    <div>
+      <p class="brand">{business.brand}</p>
+      <p>Домашняя raw-кондитерская Елены Андросовой, с {business.since} года</p>
+      <p class="signature">С любовью, Елена</p>
+    </div>
+    <div>
+      <p class="title">Получение</p>
+      <p>
+        Самовывоз: {business.pickupAddress}, {business.pickupNote}
+      </p>
+      <p>Доставка Яндекс Go — только по Краснодару</p>
+    </div>
+    <div>
+      <p class="title">Написать Елене</p>
+      <ul role="list">
+        {chats.map((m) => (
+          <li>
+            <a href={m.chatUrl} target="_blank" rel="noopener">
+              {m.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="title">Новинки и наличие</p>
+      <ul role="list">
+        <li>
+          <a href={channels.telegram} target="_blank" rel="noopener">
+            Telegram-канал
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <p class="title">Разделы</p>
+      <ul role="list">
+        <li>
+          <a href="/menu">Меню</a>
+        </li>
+        <li>
+          <a href="/order">Как заказать</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="container fineprint">
+    <p>
+      Состав и аллергены указаны в карточке каждого десерта. Если у вас аллергия или медицинские
+      ограничения, уточните состав до заказа.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-section);
+    padding-block: 3rem 6rem;
+    background: var(--color-surface);
+    border-top: var(--border);
+    font-size: var(--text-small);
+  }
+  .grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  .brand {
+    font-family: var(--font-heading-stack);
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+  .title {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  ul {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding-block: 0.15rem;
+  }
+  /* Terracotta on linen beige is 4.19:1 — below WCAG AA; links on surfaces use the text color. */
+  a {
+    color: var(--color-text);
+  }
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+  .signature {
+    font-family: var(--font-signature-stack);
+    font-size: 1.75rem;
+    color: var(--color-accent);
+    line-height: 1.2;
+  }
+  .fineprint {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: var(--border);
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 961px) {
+    .footer {
+      padding-bottom: 3rem;
+    }
+  }
+</style>

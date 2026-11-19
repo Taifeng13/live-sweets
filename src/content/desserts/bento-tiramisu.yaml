@@ -1,0 +1,31 @@
+name: Бенто Тирамису
+category: bento
+summary: Маленький тирамису на цикории
+description: >-
+  Тот же тирамису на цикории в размере на двоих-троих: миндальный бисквит, шоколадный мусс
+  и крем-чиз из ферментированного кешью.
+ingredients:
+  [
+    миндаль,
+    кешью,
+    финики,
+    сироп топинамбура,
+    кокосовое молоко,
+    кокосовое масло,
+    какао-порошок,
+    агар,
+    псиллиум,
+    цикорий,
+    ванильный экстракт,
+  ]
+sweeteners: [dates, jerusalemArtichokeSyrup]
+allergens: [almond, cashew]
+labels: [kids]
+price: { type: fixed, rub: 1200, weightG: 280 }
+photos: [../../assets/desserts/bento-tiramisu-1.jpg]
+photoAlt: Бенто-торт тирамису со снежинками из крема
+order: 130
+source:
+  telegramPosts: [502, 643]
+  confirmedByOwner: false
+  note: 'Состав взят из поста о большом тирамису (643).'

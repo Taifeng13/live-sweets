@@ -1,0 +1,26 @@
+name: Торт-кулич
+category: seasonal
+summary: Торт-кулич на кокосовом молоке
+description: >-
+  Пасхальный торт-кулич с изюмом, амарантом и кокосовым кремом.
+ingredients:
+  [
+    кокосовое молоко,
+    кокосовое масло,
+    сироп топинамбура,
+    зелёная гречка,
+    амарант,
+    изюм,
+    кокосовая мука,
+    ванильный экстракт,
+  ]
+sweeteners: [jerusalemArtichokeSyrup, driedFruit]
+allergens: []
+price: { type: perKg }
+photos: [../../assets/desserts/tort-kulich-1.jpg, ../../assets/desserts/tort-kulich-2.jpg]
+photoAlt: Белый торт-кулич с фисташковой посыпкой
+order: 520
+source:
+  telegramPosts: [592]
+  confirmedByOwner: false
+  note: 'В Telegram — половинка 470 г за 1900 ₽ (март 2026). Фисташки на фото не указаны в составе — сверить.'

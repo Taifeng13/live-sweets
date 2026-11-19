@@ -1,0 +1,27 @@
+name: Трюфельный ганаш Nama
+category: chocolate
+summary: Нежный трюфельный ганаш из какао
+description: >-
+  Трюфельный ганаш в японском стиле Nama: какао-масло, натуральный какао-порошок и молоко
+  из ядер конопли.
+ingredients:
+  [
+    какао-масло,
+    какао-порошок,
+    инулин,
+    аллюлоза,
+    стевия,
+    молоко из ядер конопли,
+    миндальный урбеч,
+    ванильный экстракт,
+  ]
+sweeteners: [allulose, stevia]
+allergens: [almond]
+price: { type: perItem, rub: 200, weightG: 30, minQty: 6 }
+photos: [../../assets/desserts/nama-chocolate-1.jpg]
+photoAlt: Кубики трюфельного ганаша, присыпанные какао
+order: 410
+source:
+  telegramPosts: [602]
+  confirmedByOwner: false
+  note: 'Есть инулин: уточнить правило пометки «можно при диабете».'

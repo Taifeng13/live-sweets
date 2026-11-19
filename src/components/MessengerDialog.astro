@@ -1,0 +1,116 @@
+---
+import { messengers, orderTerms } from '../data/site';
+const available = messengers.filter((m) => m.chatUrl);
+---
+
+<dialog id="order-dialog" class="dialog" aria-labelledby="order-dialog-title">
+  <form method="dialog" class="close-form">
+    <button class="close" aria-label="Закрыть">
+      ×
+    </button>
+  </form>
+  <h2 id="order-dialog-title">Где вам удобно написать?</h2>
+  <p class="muted">Отвечаю лично. Предоплата и детали — в переписке.</p>
+
+  <ul class="messengers" role="list">
+    {available.map((m) => (
+      <li>
+        <a
+          class="btn btn-primary messenger"
+          href={m.chatUrl}
+          target="_blank"
+          rel="noopener"
+          data-messenger={m.id}
+          data-telegram-username={m.telegramUsername}
+        >
+          Написать в {m.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="request">
+    <p class="request-label">Текст заявки</p>
+    <p class="request-text" data-request-text></p>
+    <p class="request-hint muted" data-copy-status role="status" aria-live="polite"></p>
+  </div>
+
+  <p class="terms muted">
+    На заказ — за {orderTerms.leadTimeDays} дня · доставка только по Краснодару
+  </p>
+</dialog>
+
+<style>
+  .dialog {
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 2rem 1.5rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-dialog);
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: var(--shadow-soft);
+  }
+  .dialog::backdrop {
+    background: rgb(59 42 32 / 0.45);
+  }
+  .close-form {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  .close {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .close:hover {
+    background: var(--color-surface);
+  }
+  h2 {
+    font-size: 1.75rem;
+    padding-right: 2.5rem;
+  }
+  .messengers {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .messenger {
+    width: 100%;
+  }
+  .request {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+  }
+  .request-label {
+    margin: 0 0 0.25rem;
+    font-weight: 500;
+  }
+  .request-text {
+    margin: 0;
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+  .request-hint:empty {
+    display: none;
+  }
+  .request-hint {
+    margin: 0.5rem 0 0;
+  }
+  .terms {
+    margin: 1rem 0 0;
+    font-size: var(--text-small);
+    text-align: center;
+  }
+</style>

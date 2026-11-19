@@ -1,0 +1,259 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DessertCard from '../../components/DessertCard.astro';
+import LabelChips from '../../components/LabelChips.astro';
+import OrderButton from '../../components/OrderButton.astro';
+import { getDesserts, relatedDesserts, type Dessert } from '../../lib/catalog';
+import { categories, sweeteners as sweetenerNames } from '../../data/taxonomy';
+import { listAllergens, isNutFree } from '../../lib/dessert-rules';
+import { orderTerms } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = await getDesserts();
+  return all.map((dessert) => ({ params: { slug: dessert.id }, props: { dessert, all } }));
+}
+
+interface Props {
+  dessert: Dessert;
+  all: Dessert[];
+}
+const { dessert: d, all } = Astro.props;
+const related = relatedDesserts(d, all);
+const og = await getImage({ src: d.photos[0]!, width: 1200, format: 'jpg' });
+const nutritionPer = d.nutrition?.per === 'piece' ? 'на 1 шт.' : 'на 100 г';
+const fmt = (n: number) => n.toLocaleString('ru-RU');
+---
+
+<BaseLayout
+  title={`${d.name} без сахара — raw-десерт на заказ в Краснодаре | Live Sweets`}
+  description={`${d.summary}. Без выпечки, сахара, муки, яиц и молочного. ${d.priceText.price}. Состав и подсластитель.`}
+  ogImage={og.src}
+>
+  <div class="container section">
+    <nav class="crumbs" aria-label="Навигация">
+      <a href="/menu">Меню</a> /{' '}
+      <a href={`/menu?category=${d.category}`}>{categories[d.category].name}</a>
+    </nav>
+
+    <div class="top">
+      <div class="gallery">
+        {d.photos.map((photo, i) => (
+          <Picture
+            src={photo}
+            alt={i === 0 ? d.photoAlt : `${d.name}, фото ${i + 1}`}
+            widths={[400, 600]}
+            sizes={i === 0 ? '(min-width: 900px) 560px, 100vw' : '(min-width: 900px) 270px, 50vw'}
+            formats={['avif', 'webp']}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            class="photo"
+            pictureAttributes={{ class: i === 0 ? 'cell cell-main' : 'cell' }}
+          />
+        ))}
+      </div>
+
+      <div class="info">
+        <LabelChips labels={d.derivedLabels} />
+        <h1>{d.name}</h1>
+        <p class="summary">{d.summary}</p>
+        <p class="status">На заказ — за {orderTerms.leadTimeDays} дня</p>
+        <p class="price">
+          <span class="price-main">{d.priceText.price}</span>
+          {d.priceText.amount && <span class="muted">{d.priceText.amount}</span>}
+        </p>
+        <OrderButton dessert={d.name} weight={d.priceText.orderWeight} class="order" />
+        <p class="delivery muted">
+          Самовывоз или Яндекс Go по Краснодару · предоплата {orderTerms.prepaymentPercent}%
+        </p>
+        {!d.source.confirmedByOwner && (
+          <p class="draft" role="note">
+            Черновик: данные взяты из Telegram-канала и ждут подтверждения Елены.
+          </p>
+        )}
+      </div>
+    </div>
+
+    <div class="details">
+      <section aria-labelledby="about-title">
+        <h2 id="about-title">О десерте</h2>
+        <p>{d.description}</p>
+      </section>
+
+      <section aria-labelledby="composition-title">
+        <h2 id="composition-title">Состав</h2>
+        <p>{d.ingredients.join(', ')}.</p>
+        <dl class="facts">
+          <div>
+            <dt>Подсластитель</dt>
+            <dd>{d.sweeteners.map((s) => sweetenerNames[s]).join(', ')}</dd>
+          </div>
+          <div>
+            <dt>Аллергены</dt>
+            <dd>
+              {d.allergens.length
+                ? listAllergens(d.allergens)
+                : 'нет орехов, арахиса, сои, овса и кунжута'}
+              {isNutFree(d.allergens) && d.allergens.length > 0 && ' (без орехов)'}
+            </dd>
+          </div>
+          {d.nutrition && (
+            <div>
+              <dt>Пищевая ценность {nutritionPer}</dt>
+              <dd>
+                белки {fmt(d.nutrition.protein)} г · жиры {fmt(d.nutrition.fat)} г · углеводы{' '}
+                {fmt(d.nutrition.carbs)} г · {fmt(d.nutrition.kcal)} ккал
+              </dd>
+            </div>
+          )}
+        </dl>
+      </section>
+
+      <section aria-labelledby="storage-title">
+        <h2 id="storage-title">Как хранить</h2>
+        {d.storage === 'noFreeze' ? (
+          <p>
+            Храните в холодильнике до {orderTerms.storageFridgeDays} суток. Замораживать этот десерт
+            не советую.
+          </p>
+        ) : (
+          <p>
+            В холодильнике — до {orderTerms.storageFridgeDays} суток, в морозилке — до{' '}
+            {orderTerms.storageFreezerDays} дней. Замороженный десерт размораживайте{' '}
+            {orderTerms.thawHours} часа на верхней полке холодильника.
+          </p>
+        )}
+      </section>
+
+      <section aria-labelledby="delivery-title">
+        <h2 id="delivery-title">Получение</h2>
+        <ul class="delivery-list">
+          <li>На заказ — за {orderTerms.leadTimeDays} дня</li>
+          <li>Самовывоз с ул. Седина или Яндекс Go по Краснодару</li>
+          <li>Предоплата {orderTerms.prepaymentPercent}%</li>
+        </ul>
+        <a href="/order">Подробнее о заказе</a>
+      </section>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Вам может понравиться</h2>
+        <div class="related">
+          {related.map((r) => (
+            <DessertCard dessert={r} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .crumbs {
+    margin-bottom: 1.5rem;
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+  .top {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .gallery {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery :global(.photo) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+  }
+  .gallery :global(.cell-main) {
+    grid-column: 1 / -1;
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: sticky;
+    top: 6rem;
+  }
+  .info h1 {
+    margin: 0;
+  }
+  .summary,
+  .status {
+    margin: 0;
+  }
+  .status {
+    font-weight: 500;
+  }
+  .price {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .price-main {
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  .info :global(.order) {
+    align-self: flex-start;
+    min-width: 12rem;
+  }
+  .delivery {
+    margin: 0;
+    font-size: var(--text-small);
+  }
+  .draft {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-button);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+  .details {
+    display: grid;
+    gap: 2rem 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    margin-top: 3rem;
+  }
+  .details h2 {
+    font-size: 1.75rem;
+  }
+  .facts {
+    margin: 0;
+  }
+  .facts div {
+    margin-bottom: 0.5rem;
+  }
+  .facts dt {
+    font-weight: 500;
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .delivery-list {
+    padding-left: 1.25rem;
+  }
+  .related {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+  @media (max-width: 900px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .info {
+      position: static;
+    }
+  }
+</style>

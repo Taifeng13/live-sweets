@@ -1,0 +1,16 @@
+name: Шарики со вкусом халвы
+category: sweets
+summary: Гречка, кокос и кешью в шоколаде
+description: >-
+  Конфеты со вкусом халвы из пророщенной гречки, кокоса и кешью в шоколадной глазури.
+ingredients:
+  [пророщенная гречка, кокосовый урбеч, финики, кешью, какао-масло, какао тёртое, сироп топинамбура]
+sweeteners: [dates, jerusalemArtichokeSyrup]
+allergens: [cashew]
+price: { type: box, options: [{ pieces: 9, rub: 1350 }] }
+photos: [../../assets/desserts/shariki-halva-1.jpg, ../../assets/desserts/shariki-halva-2.jpg]
+photoAlt: Шоколадные конфеты-шарики, одна разрезана
+order: 340
+source:
+  telegramPosts: [570]
+  confirmedByOwner: false

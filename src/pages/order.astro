@@ -1,0 +1,165 @@
+---
+// Copy from the structure document v3, page "Как заказать". Items marked there as
+// "to be confirmed" are left out until the client confirms them (docs/REQUIREMENTS.md).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OrderButton from '../components/OrderButton.astro';
+import HowToOrderShort from '../components/HowToOrderShort.astro';
+import { business, channels, orderTerms } from '../data/site';
+import { formatRub } from '../lib/dessert-rules';
+
+const rub = formatRub(orderTerms.cakePricePerKg);
+const faq = [
+  {
+    q: 'Сколько весит и стоит торт?',
+    a: `Торты я готовлю целиком, от ${orderTerms.cakeMinKg} кг, — ${rub} за килограмм. Если нужно меньше — возьмите бенто ${orderTerms.bentoWeight} или половинку из наличия.`,
+  },
+  {
+    q: 'Где посмотреть, что есть в наличии?',
+    a: 'В моём Telegram-канале — там я публикую готовые десерты первыми.',
+  },
+  {
+    q: 'Сколько стоит доставка по Краснодару?',
+    a: 'Доставка — Яндекс Go, по тарифу сервиса. Можно забрать самому с ул. Седина, 23/1.',
+  },
+  { q: 'Доставляете в другие города?', a: 'Пока нет — только Краснодар.' },
+  {
+    q: 'Сколько хранится десерт?',
+    a: `В холодильнике — до ${orderTerms.storageFridgeDays} суток, в морозилке — до ${orderTerms.storageFreezerDays} дней.`,
+  },
+  {
+    q: 'Чем raw-десерт отличается от обычного?',
+    a: 'Его не пекут: основа из орехов, семян и фиников, кремы — на орехах. Сахара, муки, яиц и молочного нет.',
+  },
+  { q: 'Это веган?', a: 'Да, все десерты на сайте растительные.' },
+  {
+    q: 'Можно ли при диабете?',
+    a: 'Десерты на аллюлозе и стевии отмечены «можно при диабете». У десертов на финиках и сиропах такой пометки нет. Подсластитель указан в каждой карточке.',
+  },
+  {
+    q: 'Можно ли заказать половинку торта?',
+    a: 'На заказ — только целый торт. Половинки иногда бывают в наличии, следите за Telegram-каналом.',
+  },
+];
+---
+
+<BaseLayout
+  title="Как заказать raw-десерт: сроки, доставка, хранение | Live Sweets"
+  description="Заказ за 2–3 дня в ВК, Telegram или MAX. Самовывоз с ул. Седина или Яндекс Go по Краснодару, предоплата 100%. Хранение и разморозка."
+>
+  <section class="section">
+    <div class="container narrow">
+      <h1>Как заказать десерт</h1>
+      <p class="lead">
+        Всё о сроках, получении и хранении — на одной странице. Если чего-то не нашли, напишите мне.
+      </p>
+      <OrderButton />
+    </div>
+  </section>
+
+  <HowToOrderShort title="Четыре шага" showTermsLink={false} />
+
+  <div class="container narrow topics">
+    <section aria-labelledby="terms-title">
+      <h2 id="terms-title">Сроки и минимальный заказ</h2>
+      <ul>
+        <li>
+          На заказ — за {orderTerms.leadTimeDays} дня: торту нужно 8 часов, чтобы стабилизироваться.
+        </li>
+        <li>
+          Торты — на заказ только целые, от {orderTerms.cakeMinKg} кг, {rub} за кг. Половинки бывают
+          только в наличии. Меньше килограмма — бенто {orderTerms.bentoWeight}.
+        </li>
+        <li>Пирожные и конфеты — минимальное количество указано в карточке десерта.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="pickup-title">
+      <h2 id="pickup-title">Как получить заказ</h2>
+      <ul>
+        <li>
+          Самовывоз — {business.pickupAddress}, {business.pickupNote}. Время согласуем в переписке.{' '}
+          <a href="/#contacts">Карта и контакты</a>
+        </li>
+        <li>Доставка Яндекс Go — по Краснодару, по тарифу сервиса.</li>
+        <li>Другие города — пока не доставляю.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="payment-title">
+      <h2 id="payment-title">Оплата</h2>
+      <p>
+        Работаю по {orderTerms.prepaymentPercent}% предоплате: после того как обсудим заказ, пришлю
+        реквизиты в переписке.
+      </p>
+    </section>
+
+    <section aria-labelledby="storage-title">
+      <h2 id="storage-title">Хранение и разморозка</h2>
+      <ul>
+        <li>В холодильнике — до {orderTerms.storageFridgeDays} суток.</li>
+        <li>В морозилке — до {orderTerms.storageFreezerDays} дней.</li>
+        <li>Разморозка — {orderTerms.thawHours} часа на верхней полке холодильника.</li>
+        <li>Если десерт не стоит замораживать, это написано в его карточке.</li>
+        <li>В дороге держите коробку ровно, в жару возьмите сумку-холодильник.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="allergy-title">
+      <h2 id="allergy-title">Если у вас аллергия</h2>
+      <p>
+        В большинстве десертов есть орехи, в некоторых — соевый лецитин, кунжут или овёс. Есть и
+        десерты без орехов — у них метка «Без орехов». Полный состав, подсластитель и аллергены
+        указаны в карточке каждого десерта. При серьёзной аллергии напишите мне до заказа.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Вопросы и ответы</h2>
+      {faq.map((item) => (
+        <details class="faq">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+      <p>
+        <a href={channels.telegram} target="_blank" rel="noopener">
+          Новые десерты и наличие — в Telegram-канале
+        </a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 52rem;
+  }
+  .lead {
+    max-width: 40rem;
+  }
+  .topics {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .topics h2 {
+    font-size: 1.875rem;
+  }
+  .topics ul {
+    padding-left: 1.25rem;
+  }
+  .topics li {
+    margin-bottom: 0.4rem;
+  }
+  .faq {
+    border-bottom: var(--border);
+    padding-block: 0.75rem;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 500;
+    min-height: 2rem;
+  }
+  .faq p {
+    margin: 0.5rem 0 0;
+  }
+</style>

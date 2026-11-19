@@ -1,0 +1,37 @@
+name: Клубничные пирожные
+category: pastries
+summary: Клубничный мусс на влажном миндальном бисквите
+description: >-
+  Нежный клубничный мусс на влажном бисквитном корже, умеренная сладость и лёгкая кислинка
+  яблок.
+ingredients:
+  [
+    миндаль,
+    ядра конопли,
+    вяленые яблоки,
+    белый лён,
+    клубника,
+    агар,
+    лимонный сок,
+    аллюлоза,
+    стевия,
+    кокосовое масло,
+    соевый лецитин,
+    розовая соль,
+    порошок питахайи,
+  ]
+sweeteners: [allulose, stevia]
+allergens: [almond, soy]
+price: { type: perItem, rub: 250, weightG: 60, minQty: 4 }
+nutrition: { per: piece, kcal: 105, protein: 2.3, fat: 9.5, carbs: 2.8 }
+photos:
+  [
+    ../../assets/desserts/klubnichnye-pirozhnye-1.jpg,
+    ../../assets/desserts/klubnichnye-pirozhnye-2.jpg,
+  ]
+photoAlt: Розовые клубничные пирожные на тарелке
+order: 210
+source:
+  telegramPosts: [619]
+  confirmedByOwner: false
+  note: 'КБЖУ на 1 пирожное — середина диапазонов из поста.'

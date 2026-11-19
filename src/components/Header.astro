@@ -1,0 +1,202 @@
+---
+import { business } from '../data/site';
+import OrderButton from './OrderButton.astro';
+
+// Pages that are not built yet (About, Reviews) are added to the menu when they exist.
+const nav = [
+  { href: '/menu', label: 'Меню' },
+  { href: '/#available', label: 'В наличии' },
+  { href: '/order', label: 'Как заказать' },
+  { href: '/#contacts', label: 'Контакты' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label={`${business.brand} — на главную`}>
+      <!-- Logo placeholder: the logo is not approved yet (docs/DESIGN.md). -->
+      <span class="brand-name">{business.brand}</span>
+      <span class="brand-tagline">{business.tagline}</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Основное меню">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <OrderButton class="header-order" />
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-menu-toggle
+    >
+      <span class="visually-hidden">Меню</span>
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.querySelector<HTMLElement>('#site-nav');
+  if (toggle && nav) {
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.dataset.open = String(open);
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) set(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgb(251 247 241 / 0.96);
+    border-bottom: var(--border);
+    backdrop-filter: blur(6px);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4.5rem;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .brand-name {
+    font-family: var(--font-heading-stack);
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+  .brand-tagline {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+  .nav ul {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    padding-block: 0.5rem;
+  }
+  .nav a:hover,
+  .nav a[aria-current='page'] {
+    color: var(--color-accent);
+  }
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .bar {
+      gap: 0.75rem;
+    }
+    .brand-tagline {
+      display: none;
+    }
+    .brand-name {
+      font-size: 1.5rem;
+    }
+    .header-order {
+      min-height: 2.75rem;
+      padding-inline: 1rem;
+    }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: var(--border);
+      border-radius: var(--radius-button);
+      background: transparent;
+      cursor: pointer;
+    }
+    .burger,
+    .burger::before,
+    .burger::after {
+      display: block;
+      width: 1.25rem;
+      height: 2px;
+      background: var(--color-text);
+      position: relative;
+    }
+    .burger::before,
+    .burger::after {
+      content: '';
+      position: absolute;
+    }
+    .burger::before {
+      top: -6px;
+    }
+    .burger::after {
+      top: 6px;
+    }
+    .nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto 0;
+      background: var(--color-bg);
+      border-bottom: var(--border);
+      padding: 0.5rem var(--gutter) 1rem;
+    }
+    .nav[data-open='true'] {
+      display: block;
+    }
+    .nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav a {
+      display: block;
+      padding-block: 0.75rem;
+    }
+  }
+  /* Without JavaScript the menu is always visible on small screens. */
+  @media (max-width: 960px) and (scripting: none) {
+    .nav {
+      display: block;
+      position: static;
+      border: none;
+      padding: 0;
+    }
+    .menu-toggle {
+      display: none;
+    }
+    .bar {
+      flex-wrap: wrap;
+    }
+  }
+</style>

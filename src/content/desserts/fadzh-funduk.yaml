@@ -1,0 +1,25 @@
+name: Шоколадный фадж с фундуком
+category: chocolate
+summary: Шоколадный фадж с фундуком и цикорием
+description: >-
+  Плотный шоколадный фадж с цельным фундуком и цикорием.
+ingredients:
+  [
+    какао-масло,
+    какао тёртое,
+    кокосовое масло,
+    сироп топинамбура,
+    цикорий,
+    фундук,
+    фундучный урбеч,
+    ванильный экстракт,
+  ]
+sweeteners: [jerusalemArtichokeSyrup]
+allergens: [hazelnut]
+price: { type: box, options: [{ pieces: 9, rub: 1350 }, { pieces: 12, rub: 1850 }] }
+photos: [../../assets/desserts/fadzh-funduk-1.jpg, ../../assets/desserts/fadzh-funduk-2.jpg]
+photoAlt: Коробка шоколадного фаджа с фундуком
+order: 420
+source:
+  telegramPosts: [519, 522]
+  confirmedByOwner: false

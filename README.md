@@ -4,20 +4,48 @@ Website for Live Sweets, the home raw dessert business of Elena Androsova in Kra
 
 ## Current stage
 
-**Preparation.** Requirements, architecture and the approved visual concept are documented. No application code, dependencies or build setup exist yet, so there are no run, test or deploy commands. This section will list them once they exist and have been verified.
+**Development, stage 1.** Built so far:
+
+- shared layout, header, footer and the messenger order dialog;
+- Menu with filters and 25 dessert pages;
+- How to order;
+- the first blocks of the home page.
+
+The catalog is a draft taken from the Telegram channel and is not yet confirmed by Elena. Details and the list of what is still planned are in `docs/ARCHITECTURE.md`.
 
 The project is a local Git repository (branch `main`) with no remote. Commits are made only with the owner's explicit consent; see `AGENTS.md`, section 7.
 
-Next step: set up the Astro project and build the shared layout, the messenger dialog and the dessert data schema (see `docs/ARCHITECTURE.md`).
+## Commands
+
+Requires Node.js 26 LTS (`.nvmrc`). All commands below were run and verified on 2026-11-19 (Windows 10, Node 26.13.1).
+
+| Command                           | What it does                                                                                 |
+| --------------------------------- | -------------------------------------------------------------------------------------------- |
+| `npm install`                     | Install dependencies (exact versions from `package-lock.json`)                               |
+| `npx playwright install chromium` | One-time: download the browser for browser tests                                             |
+| `npm run dev`                     | Development server at http://localhost:4321                                                  |
+| `npm run build`                   | Production build into `dist/`; fails on invalid dessert data                                 |
+| `npm run preview`                 | Serve the production build locally                                                           |
+| `npm run format` / `format:check` | Format / check formatting (Prettier)                                                         |
+| `npm run lint`                    | ESLint                                                                                       |
+| `npm run check`                   | Type and template checks (`astro check`)                                                     |
+| `npm test`                        | Unit tests (Vitest)                                                                          |
+| `npm run test:e2e`                | Browser and accessibility tests (Playwright + axe) against the production build; build first |
+| `npm run verify`                  | All of the above in order: format check, lint, type check, unit tests, build, browser tests  |
+
+Only one `astro preview` can run per project. Stop any running preview server before `npm run test:e2e` or `npm run verify`.
+
+For a production build with sitemap and canonical URLs, set the domain: `SITE_URL=https://example.ru npm run build`. The domain is not decided yet. Deployment is not set up yet.
 
 ## Documentation
 
-| File | What it contains |
-| --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Rules for agents and developers: language, reading order, development rules, testing, Git and commits, documentation upkeep |
-| [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) | Current requirements, client decisions, scope, content rules, open questions, source materials |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Chosen stack and reasons, code organization, integrations, hosting options, performance targets, planned tests |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | Approved visual concept 1 «Скатерть и чайник», design tokens, link to the mockup |
-| [`questions.md`](questions.md) | Round 2 interview record in Russian (historical source; not maintained) |
+| File                                                 | What it contains                                                                                                            |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [`AGENTS.md`](AGENTS.md)                             | Rules for agents and developers: language, reading order, development rules, testing, Git and commits, documentation upkeep |
+| [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md)       | Current requirements, client decisions, scope, content rules, open questions, source materials                              |
+| [`docs/REQUIREMENTS.ru.md`](docs/REQUIREMENTS.ru.md) | Russian translation of the requirements for the owner; kept in sync with the English file, which is primary                 |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)       | Chosen stack and reasons, code organization, integrations, hosting options, performance targets, tests and their coverage   |
+| [`docs/DESIGN.md`](docs/DESIGN.md)                   | Approved visual concept 1 «Скатерть и чайник», design tokens, link to the mockup                                            |
+| [`questions.md`](questions.md)                       | Round 2 interview record in Russian (historical source; not maintained)                                                     |
 
 Source materials (brief, site structure and copy, photos) are in Russian outside this repository; see `docs/REQUIREMENTS.md`, "Source materials".

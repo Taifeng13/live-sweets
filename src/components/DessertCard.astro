@@ -1,0 +1,151 @@
+---
+import { Picture } from 'astro:assets';
+import type { Dessert } from '../lib/catalog';
+import { sweeteners as sweetenerNames } from '../data/taxonomy';
+import { listAllergens } from '../lib/dessert-rules';
+import LabelChips from './LabelChips.astro';
+import OrderButton from './OrderButton.astro';
+
+interface Props {
+  dessert: Dessert;
+  headingLevel?: 'h2' | 'h3';
+}
+const { dessert: d, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const cover = d.photos[0]!;
+---
+
+<article
+  class="card"
+  data-dessert-card
+  data-category={d.category}
+  data-labels={d.derivedLabels.join(' ')}
+  data-free={d.allergenFree.join(' ')}
+>
+  <a href={d.href} class="photo" tabindex="-1" aria-hidden="true">
+    <Picture
+      src={cover}
+      alt=""
+      widths={[320, 480, 600]}
+      sizes="(min-width: 1100px) 352px, (min-width: 700px) 45vw, 100vw"
+      formats={['avif', 'webp']}
+      class="img"
+    />
+  </a>
+  <div class="body">
+    <LabelChips labels={d.derivedLabels} />
+    <Heading class="name">
+      <a href={d.href}>{d.name}</a>
+    </Heading>
+    <p class="summary">{d.summary}</p>
+    <dl class="facts">
+      <div>
+        <dt>Подсластитель</dt>
+        <dd>{d.sweeteners.map((s) => sweetenerNames[s]).join(', ')}</dd>
+      </div>
+      <div>
+        <dt>Аллергены</dt>
+        <dd>
+          {d.allergens.length
+            ? listAllergens(d.allergens)
+            : 'нет орехов, арахиса, сои, овса и кунжута'}
+        </dd>
+      </div>
+    </dl>
+    <div class="buy">
+      <p class="price">
+        <span class="price-main">{d.priceText.price}</span>
+        {d.priceText.amount && <span class="price-amount">{d.priceText.amount}</span>}
+      </p>
+      <OrderButton dessert={d.name} weight={d.priceText.orderWeight} />
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    border: var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transition: box-shadow 200ms;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-soft);
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .photo {
+    display: block;
+    aspect-ratio: 4 / 5;
+    background: var(--color-surface);
+  }
+  .photo :global(.img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .name {
+    margin: 0.25rem 0 0;
+    font-size: 1.375rem;
+  }
+  .name a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .name a:hover {
+    color: var(--color-accent);
+  }
+  .summary {
+    margin: 0;
+  }
+  .facts {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+  .facts div {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .facts dt::after {
+    content: ':';
+  }
+  .facts dd {
+    margin: 0;
+    color: var(--color-text);
+  }
+  .buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+  .price {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .price-main {
+    font-weight: 500;
+    font-size: 1.125rem;
+  }
+  .price-amount {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+</style>

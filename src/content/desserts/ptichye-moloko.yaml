@@ -1,0 +1,31 @@
+name: Птичье молоко
+category: cakes
+summary: Миндальный бисквит и суфле на миндальном молоке
+description: >-
+  Бисквитный миндальный корж, нежное суфле на домашнем миндальном молоке и тающая глазурь
+  из домашнего шоколада. Вкус из детства — без выпечки.
+ingredients:
+  [
+    миндаль,
+    миндальное молоко,
+    сироп топинамбура,
+    псиллиум,
+    агар-агар,
+    кокосовое масло,
+    урбеч из кешью,
+    куркума,
+    ванильный экстракт,
+    какао-масло,
+    какао тёртое,
+  ]
+sweeteners: [jerusalemArtichokeSyrup]
+allergens: [almond, cashew]
+labels: [fasting]
+price: { type: perKg }
+photos: [../../assets/desserts/ptichye-moloko-1.jpg]
+photoAlt: Торт Птичье молоко с шоколадной глазурью и цветами из крема
+order: 20
+source:
+  telegramPosts: [569, 500]
+  confirmedByOwner: false
+  note: 'В Telegram: 1 кг — 4000 ₽, «можно в пост» (март 2026).'

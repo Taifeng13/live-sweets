@@ -1,9 +1,18 @@
 # Architecture — Live Sweets website
 
-Status: **planned**. No code, dependencies or configuration exist yet. Everything below describes the intended setup; update each section to "implemented" only once it really is.
+Status: **stage 1 implemented**:
+
+- project setup and tooling;
+- shared layout, header, footer and messenger dialog;
+- dessert data schema and draft catalog;
+- Menu and dessert pages;
+- How to order;
+- home page (partial).
+
+Items marked _planned_ are not built yet.
 Last updated: 2026-11-19.
 
-Requirements live in `docs/REQUIREMENTS.md`. Visual rules live in `docs/DESIGN.md`.
+Requirements live in `docs/REQUIREMENTS.md`. Visual rules live in `docs/DESIGN.md`. Commands are in `README.md`.
 
 ## Summary of the decision
 
@@ -11,128 +20,131 @@ A **static website built with Astro**. Content is stored in files in this reposi
 
 ### Why this fits the confirmed requirements
 
-| Requirement | How the stack meets it |
-| --- | --- |
-| Catalog with ordering via messenger, no cart or payment | Nothing needs a server: every page can be generated in advance |
-| Content updated by the project owner through the agent | Desserts are data files validated by a schema. A missing price, or a diabetes label on a date-sweetened dessert, fails the build instead of reaching the site |
-| Search indexing in Yandex and Google | Every page is complete HTML with its own title, description and sitemap entry |
-| Free or inexpensive hosting, reachable from Russia | Output is static files that can be hosted anywhere, including Russian providers |
-| Approved visual concept with custom typography and drawings | Plain CSS with design tokens; no component library to fight |
-| Heavy photo and video content | Astro's image pipeline generates responsive AVIF/WebP at build time |
-| Blog and courses likely within a year | A blog is one more content collection of Markdown files. If courses ever need payments or accounts, Astro can add server-rendered pages through an adapter without rewriting existing pages |
+| Requirement                                                 | How the stack meets it                                                                                                                                                                      |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalog with ordering via messenger, no cart or payment     | Nothing needs a server: every page is generated in advance                                                                                                                                  |
+| Content updated by the project owner through the agent      | Desserts are YAML files validated by a schema; invalid data fails the build. The diabetes and nut-free labels are derived from data, so they cannot be set by mistake                       |
+| Search indexing in Yandex and Google                        | Every page is complete HTML with its own title and description; sitemap once the domain is known                                                                                            |
+| Free or inexpensive hosting, reachable from Russia          | Output is static files that can be hosted anywhere, including Russian providers                                                                                                             |
+| Approved visual concept with custom typography and drawings | Plain CSS with design tokens; no component library to fight                                                                                                                                 |
+| Heavy photo and video content                               | Astro's image pipeline generates responsive AVIF/WebP at build time                                                                                                                         |
+| Blog and courses likely within a year                       | A blog is one more content collection of Markdown files. If courses ever need payments or accounts, Astro can add server-rendered pages through an adapter without rewriting existing pages |
 
 ### Why not something simpler or heavier
 
-- **Hand-written HTML**: about 30+ dessert pages share templates, labels and order logic. Copying them by hand would make every price or rule change error-prone.
+- **Hand-written HTML**: 25+ dessert pages share templates, labels and order logic. Copying them by hand would make every price or rule change error-prone.
 - **CMS or admin panel**: the client chose updates through the agent. A CMS adds cost, hosting and maintenance with no current user. It can be added later if Elena starts editing herself (see [Deferred decisions](#deferred-decisions)).
-- **React, Vue or a component library**: the interactive parts are small: a dialog, filters, a mobile menu and a carousel. Native browser features and vanilla TypeScript cover them.
+- **React, Vue or a component library**: the interactive parts are small: a dialog, filters, a mobile menu and later a carousel. Native browser features and vanilla TypeScript cover them; measured client JS is 1–1.6 KB gzipped per page.
 
 ### Costs and limits
 
-- Building the site requires Node.js on the machine that builds it. **Node.js is not installed on this computer yet** (checked 2026-11-17); installing it is part of the first coding task, not of preparation.
+- Building needs Node.js. Node.js 26.13.1 LTS was installed on this computer with winget on 2026-11-19.
 - Every content change needs a rebuild and re-upload. That is acceptable for a catalog changed by the owner, but not for minute-by-minute stock, which is why stock stays in Telegram.
 - No server-side code is possible on static hosting. Nothing in version 1 needs it.
 
 ## Technologies
 
-Versions were checked on 2026-11-17 in the official npm registry, Node.js and Astro docs.
+Versions checked on 2026-11-19 in the npm registry and official docs. All dependencies are pinned to exact versions in `package.json`.
 
-| Part | Choice | Notes |
-| --- | --- | --- |
-| Runtime for building | Node.js 24 LTS | Astro 7.4.12 requires Node ≥ 22.23.4; Node 22, 24 and 26 are all listed as LTS. 24 is a conservative middle choice; pin it in `.nvmrc` and `engines` |
-| Site generator | Astro 7.x, static output | Latest version checked: 7.4.12 |
-| Language | TypeScript, strict mode | Data schemas and order logic are typed |
-| Content | Astro content collections with Zod schemas (`astro/zod`) | `glob()` loader for one YAML file per dessert |
-| Styling | Plain CSS: global tokens file plus component-scoped styles | No Tailwind, no UI kit |
-| Client-side code | Vanilla TypeScript modules | Only for the dialog, filters, mobile menu, carousel and clipboard |
-| Images | `astro:assets` (`<Picture>`) with AVIF/WebP and responsive sizes | Originals live in `src/assets/` |
-| Fonts | Self-hosted Playfair Display, Lora, Great Vibes with Cyrillic subsets | Mechanism (Astro's built-in fonts support or Fontsource packages) to be chosen at setup; **not verified yet**. Self-hosting avoids requests to Google |
-| Sitemap | `@astrojs/sitemap` | Plus `robots.txt` |
+| Part             | Choice                                                                     | Notes                                                                                                                                                                                                                                                       |
+| ---------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime          | Node.js 26 LTS (`.nvmrc`, `engines`)                                       | Astro 7 needs Node ≥ 22.23.4. The plan said 24, but winget offers no Node 24 package; 26 is the current LTS per nodejs.org                                                                                                                                  |
+| Site generator   | Astro 7.4.13, static output                                                | `trailingSlash: 'never'`, directory build format                                                                                                                                                                                                            |
+| Language         | TypeScript 6.0.3, strict (`astro/tsconfigs/strict`)                        | TypeScript 7 exists but `@astrojs/check` supports only ^5 and ^6, and `typescript-eslint` supports below 6.1                                                                                                                                                |
+| Content          | Astro content collections, `glob()` loader, Zod from `astro/zod`           | One YAML file per dessert in `src/content/desserts/`                                                                                                                                                                                                        |
+| Styling          | Plain CSS: `src/styles/tokens.css`, `global.css`, component-scoped styles  | No Tailwind, no UI kit                                                                                                                                                                                                                                      |
+| Client-side code | Vanilla TypeScript in `src/scripts/` and component `<script>`s             | Dialog, filters, mobile menu, click-to-load map                                                                                                                                                                                                             |
+| Images           | `astro:assets` `<Picture>` with AVIF/WebP and responsive widths            | Pass wrapper classes through `pictureAttributes`: `class` goes to the inner `<img>`, so grid placement must target the `<picture>`                                                                                                                          |
+| Fonts            | Astro built-in Fonts API with the Fontsource provider (`astro.config.mjs`) | Playfair Display 500/600, Lora 400/500 (normal and italic), Great Vibes 400; Latin and Cyrillic subsets. Files are downloaded at build time and served from the site itself, so visitors make no requests to Google. Not listed as experimental in the docs |
+| Sitemap          | `@astrojs/sitemap` 3.7.6, enabled only when `SITE_URL` is set              | The domain is an open question; canonical URLs also need `SITE_URL`                                                                                                                                                                                         |
 
-Checking and testing tools are listed in [Testing (planned)](#testing-planned).
+Testing tools are listed in [Testing](#testing).
 
-## Planned code organization
+## Code organization
 
 ```
 src/
-  content.config.ts        # collection definitions and Zod schemas
-  content/
-    desserts/<slug>.yaml   # one file per dessert
+  content.config.ts        # dessert collection: dessert-schema + photos (Astro image())
+  content/desserts/*.yaml  # one file per dessert
   data/
-    site.ts                # contacts, address, messenger and channel links, order conditions, seasonal banner switch
+    site.ts                # contacts, messenger and channel links, order conditions, seasonal banner switch
     taxonomy.ts            # categories, labels, sweeteners, allergens: the single source of names and rules
   lib/
-    order-message.ts       # builds the request text and messenger URLs (pure functions, to be unit-tested)
-    dessert-rules.ts       # derived rules, e.g. whether "можно при диабете" is allowed
-  components/              # Header, Footer, OrderButton, MessengerDialog, DessertCard, LabelChip, HowToOrderShort, SeasonalBanner, Reviews, MapEmbed, VideoEmbed, ...
-  layouts/
-    BaseLayout.astro       # <head>, SEO tags, header, footer, dialog, floating mobile order button
+    dessert-schema.ts      # Zod schema without images (unit-tested with fixtures)
+    dessert-rules.ts       # derived labels, allergen flags, price and ruble formatting
+    order-message.ts       # request text and Telegram URL
+    menu-filter.ts         # filter state, URL serialization, matching
+    catalog.ts             # reads the collection, adds derived fields, sorting, grouping, related desserts
+  components/              # Header, Footer, OrderButton, MessengerDialog, DessertCard, LabelChips, HowToOrderShort, ContactsBlock
+  layouts/BaseLayout.astro # <head>, SEO tags, fonts, header, footer, dialog, floating mobile order button, seasonal banner
   pages/
-    index.astro
-    menu/index.astro
-    menu/[slug].astro
-    about.astro
-    order.astro
-    privacy.astro          # only if analytics is enabled
-  scripts/                 # client-side TypeScript: dialog, filters, menu, carousel
-  styles/
-    tokens.css             # design tokens from docs/DESIGN.md
-    global.css
-  assets/                  # photos, review screenshots, drawings (processed at build)
-public/                    # favicon, robots.txt, video files
+    index.astro            # partial: first screen, "Available now", how to order, contacts
+    menu/index.astro       # filters, cards by category, occasion cake block
+    menu/[slug].astro      # dessert page
+    order.astro            # how to order
+  scripts/                 # order-dialog.ts, menu-filters.ts
+  styles/                  # tokens.css, global.css
+  assets/desserts/         # dessert photos (processed at build)
+public/                    # favicon.svg (placeholder), robots.txt
+tests/
+  unit/                    # Vitest
+  e2e/                     # Playwright + axe
 ```
+
+_Planned_: `pages/about.astro`; home blocks 2, 4–8 and 10 of the structure document; reviews carousel; `privacy.astro` (only if analytics is enabled); video embeds.
 
 ### Responsibilities
 
-- **Content files** hold facts about desserts only: no markup, no derived labels.
-- **`taxonomy.ts`** is the only place where label names, sweeteners and allergens are defined. Cards, dessert pages and filters read from it, so a label is renamed in one place.
+- **Content files** hold facts about desserts only. They contain no markup and no derived labels, and they record the source posts and whether Elena confirmed the data (`source.confirmedByOwner`).
+- **`taxonomy.ts`** is the only place where label, category, sweetener and allergen names are defined.
 - **`lib/`** holds business rules as plain functions independent of the UI:
-  - "можно при диабете" is valid only if every sweetener is allulose or stevia. The schema rejects the label otherwise.
-  - The request text format.
-  - Messenger URL building.
-- **Components** render. They do not contain business rules or hard-coded contacts.
-- **`site.ts`** holds every contact, link and condition that appears in more than one place: prices per kg, lead time, storage periods, address.
+  - **"можно при диабете" is derived**: shown only if every sweetener is allulose or stevia. It cannot be stored in content files; the schema rejects it.
+  - **"Без орехов" is derived**: no tree nuts and no peanuts in the allergens. Coconut is not a nut, per Elena's own note.
+  - Request text and Telegram URL.
+  - Filter matching and URL state.
+- **Components** render. They contain no business rules and no hard-coded contacts.
+- **`site.ts`** holds every contact, link and condition that appears in more than one place: price per kg, lead time, storage periods, address.
 
 ## Key behaviours
 
-### Messenger dialog
+### Messenger dialog (implemented)
 
-- One `<dialog>` element in the base layout. Every order button opens it and passes the context: dessert name and weight, or the special-occasion text.
-- **Telegram**: `https://t.me/<username>?text=<url-encoded text>`. The `text` parameter is documented by Telegram for public username links ("pre-enter into the text input bar"; checked 2026-11-17 at core.telegram.org/api/links). Behaviour on desktop, mobile and web clients must be verified in a browser during implementation.
-- **VK and MAX**: no documented pre-fill parameter was found; not verified. The text is copied with the Clipboard API, a visible confirmation is shown, then the chat opens. If copying fails, show the text for manual copying.
-- Without JavaScript, order buttons are plain links to the contacts block on the home page (`/#contacts`), which holds the three messenger links. Ordering never depends on the script.
+- One `<dialog>` in the base layout. Every `[data-order]` button opens it with its context: dessert name and order weight, the special-occasion text, or the general text.
+- **Telegram**: `https://t.me/<username>?text=<encoded text>`, documented by Telegram for public username links (core.telegram.org/api/links, checked 2026-11-17). The URL is tested automatically. Opening it on real phone and desktop Telegram clients is **not verified yet**.
+- **VK and MAX**: the dialog lists only messengers whose chat link is set in `site.ts`. VK and MAX links are an open question, so only Telegram is shown now. For them the text will be copied with the Clipboard API, with a visible confirmation, and stays visible for manual copying.
+- Without JavaScript, order buttons are links to `/#contacts`, which lists the messenger links.
 
-### Menu filters
+### Menu filters (implemented)
 
-- All published desserts are rendered into `/menu` as static HTML. Labels and allergens are stored as data attributes.
-- A small script hides cards that do not match and keeps the filter state in the URL query, e.g. `/menu?category=bento&for=fasting`. This lets the home page "When my desserts fit" cards link to pre-filtered views, and lets a filtered view be shared.
-- Without JavaScript, all desserts are visible, grouped by category.
+- All published desserts are rendered into `/menu` as static HTML, grouped by category. Labels and "without allergen" flags are data attributes.
+- `src/scripts/menu-filters.ts` hides non-matching cards and empty groups, shows the empty-state message, and keeps the state in the URL: `?category=bento&for=fasting,kids&free=soy`.
+- Without JavaScript, all desserts are visible.
 
-### "Available now"
+### "Available now" (implemented)
 
-Static text and a Telegram channel link, per `docs/REQUIREMENTS.md`. No stock data in the repository.
+Static text and a Telegram channel link on the home page. No stock data in the repository.
 
 ### Third-party embeds
 
-- **Yandex map**: built with the Yandex Map Constructor, which is free and embedded with generated code. Its terms were not read in full; check them before launch. The map loads only after the user clicks a placeholder; next to it is a "Построить маршрут" link to Yandex Maps. This keeps the page fast and avoids third-party requests without user action.
-- **Rutube video**: same click-to-load approach.
-- **Yandex Metrica**: not installed until the client decides. If enabled, it is added in the base layout together with `/privacy` and a cookie notice.
+- **Yandex map** (implemented): loads only after a click on "Показать карту"; "Построить маршрут" links to Yandex Maps. The iframe uses the Yandex map widget URL `yandex.ru/map-widget/v1/?text=…`. **Not verified** against official documentation or terms. Replace it with the Map Constructor embed code before launch, and check the terms.
+- **Rutube video** (_planned_): the same click-to-load approach.
+- **Yandex Metrica**: not installed until the client decides. If enabled, add it in the base layout together with `/privacy` and a cookie notice.
 
-### Video
+### Video (_planned_)
 
-Short self-hosted MP4 loops (H.264, muted, no autoplay sound), compressed, with a poster image and `preload="none"` except where a video is the first-screen content. Rutube for the long TV segment.
+Short self-hosted MP4 loops (H.264, muted), compressed, with a poster image and `preload="none"` except for first-screen video. Rutube for the long TV segment.
 
 ## Hosting and deployment (conditional)
 
-The client accepted "free or inexpensive static hosting chosen with availability from Russia in mind; the provider stays conditional until confirmed". Because the output is plain static files, the choice can be made at launch without changing the code.
+The client accepted "free or inexpensive static hosting chosen with availability from Russia in mind; the provider stays conditional until confirmed". The output in `dist/` is plain static files, so the choice can be made at launch without changing the code.
 
-| Option | Status |
-| --- | --- |
+| Option                                                                | Status                                                                                                                                               |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Yandex Cloud Object Storage static hosting**: recommended candidate | Official docs (checked 2026-11-17): supports static sites with own domain and HTTPS; no server-side code. Pay-as-you-go; **exact cost not verified** |
-| Russian shared hosting with file upload | Works for static files; usually a fixed monthly fee; provider not chosen |
-| Foreign free hosts (GitHub Pages, Cloudflare Pages, Netlify) | Free, but **reliable availability from Russia not verified**; not recommended as primary for a Krasnodar audience |
+| Russian shared hosting with file upload                               | Works for static files; usually a fixed monthly fee; provider not chosen                                                                             |
+| Foreign free hosts (GitHub Pages, Cloudflare Pages, Netlify)          | Free, but **reliable availability from Russia not verified**; not recommended as primary for a Krasnodar audience                                    |
 
-Deployment for version 1: a manual build, then upload of the `dist/` folder. Automating it, such as a deploy on push, is decided together with the hosting provider and Git remote. No accounts or services are created during preparation.
+Deployment for version 1: `SITE_URL=<domain> npm run build`, then upload `dist/`. Automating it is decided together with the hosting provider and Git remote.
 
 ## Performance targets
 
@@ -144,74 +156,54 @@ Measured with Lighthouse in mobile mode and checked on a real phone before launc
 - First-screen image ≤ 250 KB in AVIF at the largest served size; other images lazy-loaded.
 - Only the font weights and styles actually used are loaded, with the Cyrillic subset.
 
-## Testing (planned)
+Measured on 2026-11-19 (stage 1 build):
 
-Status: **planned. No tests, test tools or configuration exist.** Rules for writing, running and maintaining tests are in `AGENTS.md`, section 6. This section holds the tools and the priority scenarios.
+- inline client JS: 1.1 KB gzipped on home, 1.6 KB on menu, 1.0 KB on a dessert page;
+- first-screen AVIF images: at most 21 KB each. The sources are 600×800 Telegram copies, so this will grow with original photos.
 
-### Tools
+Lighthouse and real-phone checks: **not run yet**.
 
-Set up together with the first code that needs them:
+## Testing
 
-| Purpose | Tool |
-| --- | --- |
-| Formatting | Prettier with the Astro plugin |
-| Type and template checks | `astro check` |
-| Common mistakes | ESLint with the Astro plugin |
-| Content data validation | Astro content collection schemas: the production build fails on invalid data |
-| Browser scenarios | Playwright, run against the production build |
-| Automated accessibility | axe, run inside the Playwright scenarios |
+Rules for writing, running and maintaining tests are in `AGENTS.md`, section 6. Commands are in `README.md`.
 
-The unit test runner for pure functions in `src/lib/` is chosen at setup, preferring what the stack already provides (Vitest is the usual choice with Astro's Vite; not verified for Astro 7 yet). Exact versions and commands are recorded here and in `README.md` once verified.
+### Tools (set up 2026-11-19)
 
-### Priority scenarios
+| Purpose                  | Tool                                                                                            |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| Formatting               | Prettier 3.10.1 with `prettier-plugin-astro`                                                    |
+| Type and template checks | `astro check` (`@astrojs/check` 0.9.12)                                                         |
+| Common mistakes          | ESLint 10 with `typescript-eslint` and `eslint-plugin-astro`                                    |
+| Unit tests               | Vitest 5.1.1 through Astro's `getViteConfig` (works with `astro/zod`)                           |
+| Content data validation  | Collection schema (build fails on invalid data) plus unit tests with fixtures and real files    |
+| Browser scenarios        | Playwright 1.65.1 against `astro preview` of the production build; desktop and Pixel 7 projects |
+| Automated accessibility  | `@axe-core/playwright` 4.14.0, WCAG 2 A/AA tags                                                 |
 
-Derived from `docs/REQUIREMENTS.md`. None of these tests exist yet.
+Note: Astro 7 allows only one `astro preview` per project. Stop any other preview server before running the browser tests, otherwise Playwright's web server fails to start.
 
-1. **Ordering via messenger** (critical; browser):
-   - every order button opens the messenger dialog;
-   - from a dessert page the request text contains the dessert name and weight, and "Обсудить торт" uses the special-occasion text;
-   - Telegram opens with the encoded text;
-   - VK and MAX copy the text, show the confirmation, and show the text for manual copying if the clipboard fails;
-   - the dialog is keyboard-operable: focus moves into it, Esc closes it, focus returns;
-   - without JavaScript, order buttons lead to the contacts block.
-2. **Request text and messenger URLs** (business logic; unit): text format, URL encoding, Cyrillic and special characters, a leading "@", missing weight.
-3. **Dessert data validation** (data; schema plus fixtures):
-   - required fields are present;
-   - categories, labels, sweeteners and allergens use known values;
-   - the short description is at most 60 characters;
-   - price formats are valid;
-   - **"можно при диабете" is rejected unless every sweetener is allulose or stevia**, including mixed-sweetener cases;
-   - invalid fixtures fail the build or the validation.
-4. **Menu filters** (critical; browser):
-   - category, "suitable for" and "without allergen" filters work alone and combined;
-   - the state round-trips through the URL, so the home page scenario cards open the right pre-filtered view;
-   - the empty result shows the defined copy and the order button;
-   - without JavaScript all desserts are shown.
-5. **Dessert pages and catalog rendering** (data retrieval; build output or browser):
-   - a page exists for every published dessert and not for unpublished ones;
-   - each page shows sweetener, allergens, labels and price per kg or per item;
-   - desserts marked "do not freeze" show the storage exception;
-   - related desserts are shown.
-6. **Agreed content values** (business rules; build output):
-   - shared values come from `site.ts` and render correctly: 4000 ₽/kg, 2–3 days, 5 days / 30 days storage, Krasnodar-only delivery, address;
-   - no "В наличии" label or filter is rendered;
-   - the "Available now" block links to the Telegram channel.
-7. **SEO and page set** (build output):
-   - each page has the title and description from the structure document;
-   - the sitemap lists all public pages;
-   - `/privacy` and Metrica are absent unless analytics is enabled.
-8. **Third-party embeds** (failure paths and privacy; browser): no requests to Yandex Maps or Rutube before the user clicks, and the page still works if the embed fails to load.
-9. **Accessibility and layout** (browser): axe checks on home, menu, a dessert page, about, order, and the open dialog. A manual visual check at 360 px and desktop widths for every interface change.
-10. **Before release**: the full automated suite, an end-to-end walk through scenarios 1 and 4 on a real phone, and a Lighthouse mobile run against "Performance targets".
+### Coverage of the priority scenarios
+
+| #   | Scenario                                                                                                        | Status                                                                                                                                                                |
+| --- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Ordering via messenger: dialog, dessert/occasion/general text, Telegram URL, keyboard and focus, no-JS fallback | `tests/e2e/order.spec.ts`. VK/MAX clipboard path: not testable until the links exist. Real Telegram apps: manual check pending                                        |
+| 2   | Request text and messenger URLs                                                                                 | `tests/unit/order-message.test.ts`                                                                                                                                    |
+| 3   | Dessert data validation, including the diabetes rule                                                            | `tests/unit/dessert-schema.test.ts` (fixtures and every catalog file), `tests/unit/dessert-rules.test.ts`                                                             |
+| 4   | Menu filters, URL state, empty result, no-JS                                                                    | `tests/unit/menu-filter.test.ts`, `tests/e2e/menu.spec.ts`                                                                                                            |
+| 5   | Dessert pages: composition, labels, storage exception, related desserts, draft notice                           | `tests/e2e/pages.spec.ts`                                                                                                                                             |
+| 6   | Agreed values: price per kg, 2017, Krasnodar-only delivery, no "В наличии" label/filter, Telegram link          | `tests/e2e/pages.spec.ts`, `tests/e2e/menu.spec.ts`                                                                                                                   |
+| 7   | SEO: title, description, no Metrica                                                                             | `tests/e2e/pages.spec.ts`. Sitemap: not tested (needs `SITE_URL`)                                                                                                     |
+| 8   | Third-party embeds load only on click                                                                           | `tests/e2e/pages.spec.ts` (map). Embed failure path and Rutube: not yet                                                                                               |
+| 9   | Accessibility: axe on home, menu, dessert page, order, open dialog                                              | `tests/e2e/a11y.spec.ts` (waits for reveal animations to finish). About page: when it exists. Manual check at 360 px and desktop: done with screenshots on 2026-11-19 |
+| 10  | Before release: full suite, real-phone walk-through, Lighthouse                                                 | Not run                                                                                                                                                               |
 
 Access rights: not applicable in version 1 (no accounts or forms).
 
 ## Deferred decisions
 
-| Decision | Trigger | Notes |
-| --- | --- | --- |
-| Blog with recipes | Client starts the blog | Add a `blog` content collection (Markdown) and pages. If Elena writes posts herself, consider a Git-based editor (e.g. Decap CMS, Keystatic, Sveltia CMS): not evaluated or verified yet |
-| Courses | Client defines how they are sold | Landing pages fit the static setup. Payments or accounts need an external platform or server rendering (Astro adapter) and a new architecture review |
-| Hosting provider and domain | Client confirms | See table above |
-| Analytics | Client decides on Metrica | Adds `/privacy` and a cookie notice |
-| Deploy automation | Hosting chosen | |
+| Decision                    | Trigger                          | Notes                                                                                                                                                                                    |
+| --------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Blog with recipes           | Client starts the blog           | Add a `blog` content collection (Markdown) and pages. If Elena writes posts herself, consider a Git-based editor (e.g. Decap CMS, Keystatic, Sveltia CMS): not evaluated or verified yet |
+| Courses                     | Client defines how they are sold | Landing pages fit the static setup. Payments or accounts need an external platform or server rendering (Astro adapter) and a new architecture review                                     |
+| Hosting provider and domain | Client confirms                  | See table above                                                                                                                                                                          |
+| Analytics                   | Client decides on Metrica        | Adds `/privacy` and a cookie notice                                                                                                                                                      |
+| Deploy automation           | Hosting chosen                   |                                                                                                                                                                                          |

@@ -1,0 +1,30 @@
+name: Ванильные пирожные с клубничным джемом
+category: pastries
+summary: Ванильный крем из кешью и клубничный джем
+description: >-
+  Ванильный крем из кешью на ореховой основе с клубничным джемом внутри.
+ingredients:
+  [
+    кешью,
+    миндаль,
+    кокосовая стружка,
+    пророщенная зелёная гречка,
+    кокосовое или миндальное молоко,
+    кокосовое масло,
+    финики,
+    сироп топинамбура,
+    лимонный сок,
+    псиллиум,
+    какао-порошок,
+    кэроб или лукума,
+    ванильный экстракт,
+  ]
+sweeteners: [dates, jerusalemArtichokeSyrup]
+allergens: [cashew, almond]
+price: { type: perItem, rub: 300, weightG: 80, minQty: 6 }
+photos: [../../assets/desserts/vanilnye-pirozhnye-1.jpg]
+photoAlt: Ванильное пирожное с клубникой и голубикой
+order: 230
+source:
+  telegramPosts: [644]
+  confirmedByOwner: false

@@ -1,0 +1,100 @@
+---
+import { business, channels, messengers } from '../data/site';
+const chats = messengers.filter((m) => m.chatUrl);
+const mapSrc = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent('Краснодар, улица Седина, 23/1')}&z=16`;
+---
+
+<section id="contacts" class="section" aria-labelledby="contacts-title">
+  <div class="container grid">
+    <div>
+      <h2 id="contacts-title">Приезжайте за десертом</h2>
+      <p>
+        Самовывоз: {business.pickupAddress}, {business.pickupNote}. Время согласуем в переписке.
+      </p>
+      <p>Доставка Яндекс Go — по Краснодару.</p>
+      <ul class="chats" role="list">
+        {chats.map((m) => (
+          <li>
+            <a class="btn btn-primary" href={m.chatUrl} target="_blank" rel="noopener">
+              Написать в {m.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={channels.telegram} target="_blank" rel="noopener">
+          Новинки и десерты в наличии — в Telegram-канале
+        </a>
+      </p>
+    </div>
+    <div class="map" data-map data-src={mapSrc}>
+      <p>Карта загрузится только по нажатию.</p>
+      <div class="map-actions">
+        <button type="button" class="btn btn-secondary" data-map-load>
+          Показать карту
+        </button>
+        <a class="btn btn-secondary" href={business.routeUrl} target="_blank" rel="noopener">
+          Построить маршрут
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const map of document.querySelectorAll<HTMLElement>('[data-map]')) {
+    map.querySelector('[data-map-load]')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = map.dataset.src!;
+      iframe.title = 'Карта: точка самовывоза';
+      iframe.loading = 'lazy';
+      iframe.allowFullscreen = true;
+      map.replaceChildren(iframe);
+      map.dataset.loaded = 'true';
+    });
+  }
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
+  }
+  .chats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 20rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-align: center;
+  }
+  .map[data-loaded] {
+    padding: 0;
+    overflow: hidden;
+  }
+  .map :global(iframe) {
+    width: 100%;
+    height: 22rem;
+    border: 0;
+  }
+  .map-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+</style>

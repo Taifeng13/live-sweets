@@ -1,0 +1,31 @@
+name: Тирамису на цикории
+category: cakes
+summary: Миндальный бисквит с цикорием и крем-чиз из кешью
+description: >-
+  Влажный миндальный бисквит, пропитанный настоем цикория — вместо кофе. Шоколадный мусс
+  и верхний слой крем-чиз из ферментированного кешью.
+ingredients:
+  [
+    миндаль,
+    кешью,
+    финики,
+    сироп топинамбура,
+    кокосовое молоко,
+    кокосовое масло,
+    какао-порошок,
+    агар,
+    псиллиум,
+    цикорий,
+    ванильный экстракт,
+  ]
+sweeteners: [dates, jerusalemArtichokeSyrup]
+allergens: [almond, cashew]
+labels: [kids]
+price: { type: perKg }
+photos: [../../assets/desserts/tiramisu-1.jpg]
+photoAlt: Торт тирамису с узором из какао на деревянной доске
+order: 10
+source:
+  telegramPosts: [643, 255]
+  confirmedByOwner: false
+  note: 'В Telegram: 1100 г — 4400 ₽ (июнь 2026). «Можно детям» — из поста 255 (2025).'

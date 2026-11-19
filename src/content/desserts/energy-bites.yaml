@@ -1,0 +1,35 @@
+name: Energy Bites
+category: sweets
+summary: Орехи, семена и финики в шоколаде
+description: >-
+  Сытные шарики из орехов, семян и фиников в натуральном шоколаде. Один байтс — и уже сытно,
+  вкусно и празднично.
+ingredients:
+  [
+    миндаль,
+    кешью,
+    пророщенная зелёная гречка,
+    семена подсолнечника,
+    семена тыквы,
+    золотой лён,
+    ядра конопли,
+    финики,
+    кокосовое масло,
+    какао-масло,
+    какао тёртое,
+    сироп топинамбура,
+  ]
+sweeteners: [dates, jerusalemArtichokeSyrup]
+allergens: [almond, cashew]
+price: { type: box, options: [{ pieces: 9, rub: 1350 }, { pieces: 12, rub: 1800 }] }
+photos:
+  [
+    ../../assets/desserts/energy-bites-1.jpg,
+    ../../assets/desserts/energy-bites-2.jpg,
+    ../../assets/desserts/energy-bites-3.jpg,
+  ]
+photoAlt: Коробка конфет Energy Bites в шоколаде
+order: 320
+source:
+  telegramPosts: [528]
+  confirmedByOwner: false

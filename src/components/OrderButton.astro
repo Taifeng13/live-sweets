@@ -1,0 +1,32 @@
+---
+// Every "Заказать" button. Without JavaScript it is a link to the contacts block,
+// with JavaScript it opens the messenger dialog (src/scripts/order-dialog.ts).
+interface Props {
+  label?: string;
+  variant?: 'primary' | 'secondary';
+  dessert?: string;
+  weight?: string | undefined;
+  kind?: 'general' | 'occasion';
+  class?: string;
+}
+const {
+  label = 'Заказать',
+  variant = 'primary',
+  dessert,
+  weight,
+  kind = 'general',
+  class: className,
+} = Astro.props;
+---
+
+<a
+  href="/#contacts"
+  class:list={['btn', `btn-${variant}`, className]}
+  data-order
+  data-order-kind={kind}
+  data-order-dessert={dessert}
+  data-order-weight={weight}
+  aria-haspopup="dialog"
+>
+  {label}
+</a>

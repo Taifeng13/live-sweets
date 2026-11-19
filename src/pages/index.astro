@@ -1,0 +1,172 @@
+---
+// Home page, stage 1: first screen, "Available now", how to order, contacts.
+// Other blocks from the structure document are added in later stages.
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OrderButton from '../components/OrderButton.astro';
+import HowToOrderShort from '../components/HowToOrderShort.astro';
+import ContactsBlock from '../components/ContactsBlock.astro';
+import { business, channels, orderTerms } from '../data/site';
+import { formatRub } from '../lib/dessert-rules';
+import heroMain from '../assets/desserts/malina-slivki-1.jpg';
+import heroSide1 from '../assets/desserts/praga-2.jpg';
+import heroSide2 from '../assets/desserts/tiramisu-1.jpg';
+
+const rub = formatRub(orderTerms.cakePricePerKg);
+const facts = [
+  `С ${business.since} года`,
+  `На заказ — за ${orderTerms.leadTimeDays} дня`,
+  `Торты — ${rub} за кг`,
+  'Самовывоз и Яндекс Go по Краснодару',
+];
+---
+
+<BaseLayout
+  title="Raw-десерты и торты без сахара на заказ в Краснодаре — Live Sweets"
+  description="Торты, бенто, пирожные и конфеты без выпечки, сахара, муки, яиц и молочного. Ручная работа Елены Андросовой с 2017 года. Самовывоз и доставка по Краснодару."
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <p class="overline">Домашняя raw-кондитерская Елены Андросовой · Краснодар</p>
+        <h1>
+          Полезное — не значит <em>невкусное</em>
+        </h1>
+        <p class="lead">
+          Торты, пирожные и конфеты без выпечки, сахара, муки, яиц и молочного. Готовлю вручную, из
+          орехов, ягод и фруктов — часть из них растёт в моём саду.
+        </p>
+        <div class="actions">
+          <OrderButton />
+          <a class="btn btn-secondary" href="/menu">
+            Смотреть меню
+          </a>
+        </div>
+      </div>
+      <!-- Vertical photos side by side until AI-extended wide photos are ready (docs/DESIGN.md). -->
+      <div class="hero-photos">
+        <Picture
+          src={heroMain}
+          alt="Торт с малиной и сливками, украшенный бутонами роз"
+          widths={[400, 600]}
+          sizes="(min-width: 900px) 34vw, 60vw"
+          formats={['avif', 'webp']}
+          loading="eager"
+          fetchpriority="high"
+          class="hero-photo"
+          pictureAttributes={{ class: 'hero-cell hero-main' }}
+        />
+        <Picture
+          src={heroSide1}
+          alt="Кусочки торта Прага в разрезе"
+          widths={[300, 500]}
+          sizes="(min-width: 900px) 20vw, 40vw"
+          formats={['avif', 'webp']}
+          class="hero-photo"
+          pictureAttributes={{ class: 'hero-cell' }}
+        />
+        <Picture
+          src={heroSide2}
+          alt="Торт тирамису с узором из какао"
+          widths={[300, 500]}
+          sizes="(min-width: 900px) 20vw, 40vw"
+          formats={['avif', 'webp']}
+          class="hero-photo"
+          pictureAttributes={{ class: 'hero-cell' }}
+        />
+      </div>
+    </div>
+    <div class="container">
+      <ul class="facts" role="list">
+        {facts.map((f) => (
+          <li>{f}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="available" class="section" aria-labelledby="available-title">
+    <div class="container available">
+      <h2 id="available-title">В наличии сейчас</h2>
+      <p>
+        Готовые десерты, которые можно забрать сегодня, я сразу публикую в Telegram-канале. Там же
+        бывают половинки тортов: на заказ я готовлю только целые.
+      </p>
+      <a class="btn btn-primary" href={channels.telegram} target="_blank" rel="noopener">
+        Следить за наличием в Telegram
+      </a>
+    </div>
+  </section>
+
+  <HowToOrderShort />
+  <ContactsBlock />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: 2.5rem 1rem;
+  }
+  .hero-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .lead {
+    max-width: 34rem;
+    font-size: 1.125rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .hero-photos {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    padding: 0.75rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface-strong);
+  }
+  .hero-photos :global(.hero-cell) {
+    min-height: 0;
+  }
+  .hero-photos :global(.hero-main) {
+    grid-row: 1 / 3;
+  }
+  .hero-photos :global(.hero-photo) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .hero-photos {
+    aspect-ratio: 5 / 4;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: var(--border);
+    list-style: none;
+    text-align: center;
+  }
+  .available {
+    padding-block: 2.5rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+  .available p {
+    max-width: 40rem;
+  }
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
