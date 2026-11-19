@@ -1,0 +1,83 @@
+# Design — Live Sweets website
+
+Status: **visual concept approved** by the client on 2026-11-17: Concept 1, «Скатерть и чайник» ("Tablecloth and teapot"). Not implemented yet.
+
+## Source of truth
+
+Visual decisions are made from these materials. This file only extracts rules that help implementation; it does not replace them. Paths are relative to `C:\Users\Leonid\Documents\Raw кондитерская\`.
+
+| Material | Path | Role |
+| --- | --- | --- |
+| Approved mockup (home page first screen, desktop) | `Концепции\GPT\1.png` | **Reference for look and feel** |
+| Concept 1 description | `Новый проект - промпты\Концепция 1.docx` (same text in `Live Sweets — три визуальные концепции.docx`) | Tokens, typography, shapes, motion, photo treatment |
+| Other images in `Концепции\GPT\` and `Концепции\Qwen1\` | — | **Not reference.** The Qwen images also contain outdated content (blog, "delivery across the city") |
+
+The mockup is AI-generated. Its photo, drawings and wordmark illustrate the style only:
+
+- Real photos of Elena's desserts replace the photo.
+- The logo is **not approved**. The header uses a neutral placeholder: the text "Live Sweets" set in the heading font, with space reserved for a horizontal mark and a separate icon.
+- Copy and navigation come from `docs/REQUIREMENTS.md` and the structure document, not from the mockup.
+
+Pages and states not covered by the mockup (menu, dessert page, dialog, mobile layouts) are built from the concept rules below. Show them to the client as working pages for review. Do not invent a new style for them.
+
+## Concept in one line
+
+A light, daytime home cookbook on a linen tablecloth: serif typography, lots of warm white, pen drawings of the same objects that appear in Elena's photos (clay teapot, tea bowl, strawberry and fig leaves, lace).
+
+## Tokens
+
+Store these once in `src/styles/tokens.css` and use them everywhere.
+
+### Colors
+
+| Token | HEX | Use |
+| --- | --- | --- |
+| `--color-bg` | `#FBF7F1` | Main background ("tablecloth") |
+| `--color-surface` | `#F1E8DC` | Linen beige: cards, block backgrounds |
+| `--color-surface-strong` | `#D8BA8E` | Bamboo: narrow strips, photo group backgrounds, footer |
+| `--color-line` | `#E2D3BF` | Borders, dividers |
+| `--color-text` | `#3B2A20` | Main text, dark coffee |
+| `--color-text-muted` | `#6F5B4C` | Ingredients, captions |
+| `--color-accent` | `#A65A33` | Terracotta: "Заказать", active filter. Only on actions, usually one or two per screen |
+| `--color-accent-2` | `#A9B48F` | Sage: drawn leaves, "Постное" label |
+| `--color-highlight` | `#E8C26A` | Soft yellow, with dark text. The concept used it for the "В наличии" label, which is removed in v1. Reuse for the seasonal banner only if it fits |
+
+Proportions: white and linen about 85% of the area, bamboo at most 5–7%. Pink and raspberry stay in photos only; the interface does not use them. Contrast values calculated in the concept: main text on background ≈ 12.8:1; white on accent button ≈ 5.1:1; muted text on beige ≈ 5.3:1. Re-check any new color pair against WCAG AA.
+
+### Typography
+
+| Role | Font | Settings |
+| --- | --- | --- |
+| Headings | Playfair Display | 500–600; italic on one or two words; 44–64 px on desktop |
+| Body and interface | Lora | 400/500; 17–18 px; line height 1.6 |
+| Signature "С любовью, Елена" only | Great Vibes | Never for headings or labels |
+| Small overlines | Lora | Uppercase, letter spacing +6% |
+
+Raleway from the client's original wish list is **not used**: the approved concept drops it because of old-style figures in prices. Check Playfair and Lora italics on Russian text during implementation.
+
+### Shapes, depth, spacing
+
+- Radius: cards and photos 14–16 px; buttons 10–12 px; chips and labels fully rounded; dialog 20 px.
+- Borders: 1 px `--color-line` on cards on white.
+- Shadows: soft and warm, only on hover and on the dialog.
+- Linen texture on linen surfaces at 3–5% opacity. Wood appears as the bamboo color only, not as a photo texture.
+- Section spacing 96–128 px on desktop. Catalog: three large cards per row on desktop, photo 4:5.
+- Hierarchy comes from heading scale and white space; color marks actions only. Ingredient labels are small calm chips.
+
+### Graphics and motion
+
+- Pen drawings: monoline 1.25–1.5 px, coffee or sage color, botanical sketch detail. Subjects: clay teapot with bowl, strawberry and fig leaves, ivy, lace edge. The "without sugar/flour/…" icons use the same manner. **The drawings must be made; none exist yet.** Until then, use simple placeholders and do not commit to final artwork.
+- Section dividers: drawn sprig or strawberry leaf.
+- Motion: fade-in with 8–12 px rise, 300–400 ms. The divider sprig draws once on scroll. Nothing else. Respect `prefers-reduced-motion`.
+
+### Photos
+
+- Warm white balance shift so grey-white walls read warm-light. Moderate saturation, so raspberry tones do not dominate.
+- Crops 4:5 and 1:1, dessert centered. Keep the bamboo board at the bottom of the frame.
+- Wide photos are AI-extended per `docs/REQUIREMENTS.md`, "Media". If a wide photo is missing, compose two or three vertical photos side by side on a bamboo or linen background.
+
+## Open design items
+
+- Logo: not approved; placeholder in use.
+- Pen drawings and icons: to be produced.
+- Mobile layouts, menu, dessert page and dialog: built from these rules, then reviewed by the client.

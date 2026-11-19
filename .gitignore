@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+.astro/
+.cache/
+
+# Test reports
+playwright-report/
+test-results/
+blob-report/
+coverage/
+
+# Environment and secrets (keep safe examples such as .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Local editor and OS files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local agent settings
+.claude/settings.local.json
+
+# Temporary files
+*.tmp
+*.swp
+~$*
