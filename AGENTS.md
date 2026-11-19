@@ -18,9 +18,9 @@ The owner is not a programmer. Ask about goals, constraints and expected results
 
 | Document | Content | When to read |
 | --- | --- | --- |
-| `AGENTS.md` | These rules, including the Git and commit procedure | **Always, first** |
+| `AGENTS.md` | These rules, including testing and the Git and commit procedure | **Always, first** |
 | `docs/REQUIREMENTS.md` | Current requirements, client decisions, scope, content rules, open questions, list of source materials | **Always** |
-| `docs/ARCHITECTURE.md` | Stack, code organization, responsibilities, integrations, hosting, performance targets, deferred decisions | **Always** before changing code, dependencies, build or hosting |
+| `docs/ARCHITECTURE.md` | Stack, code organization, responsibilities, integrations, hosting, performance targets, planned test tools and priority test scenarios, deferred decisions | **Always** before changing code, tests, dependencies, build or hosting |
 | `docs/DESIGN.md` | Approved visual concept, tokens, typography, graphics rules, links to the mockup | Any task that affects the interface or images |
 | `README.md` | Project overview, current stage, commands (once they exist) | When setting up or running the project |
 | Source materials (Russian, outside the repo; listed in `docs/REQUIREMENTS.md`) | Page copy, block order, SEO texts, photos | When writing or changing page content or media |
@@ -87,27 +87,80 @@ Meet the targets in `docs/ARCHITECTURE.md`, "Performance targets". Use the image
 - Use copy from the structure document; do not invent facts, prices or reviews. Mark placeholder data clearly as placeholder, and never present it as real catalog data.
 - The site has no forms and no secrets. If a future feature adds any, keep secrets out of the repository, validate input and check permissions on the server.
 
-### Checks
-Check changes in proportion to their risk:
+### Checks and reporting
+Testing and checking rules are in section 6. Report every task as described in section 6, "Honest reporting".
 
-- **Interface changes**: view them in a real browser at phone and desktop widths. A successful build does not prove the interface is correct.
-- **Business rules and critical scenarios**: automated tests. This covers order request text, messenger URLs, the diabetes-label rule, filters and the messenger dialog.
-- Once code exists, a task is not finished until formatting, `astro check`, linting, tests and the production build pass.
+## 6. Testing and checks (mandatory)
 
-Tools to set up with the first code are listed in `docs/ARCHITECTURE.md` (Prettier, `astro check`, ESLint, Playwright, axe). The build must fail on content schema errors.
+No tests or test tooling exist yet. The planned tools and the priority scenarios are in `docs/ARCHITECTURE.md`, "Testing (planned)". Keep that list current: it is the single place for tools, scenarios and, once they exist, what each test suite covers. Commands go into `README.md` only after they are set up and verified.
 
-### Reporting
+### Tests are written together with the code
+- Add the necessary automated tests in the same task as the feature they cover. Do not postpone checks of critical scenarios to a separate, undefined stage.
+- Set up the testing tools with the first code that needs automated checks, following the chosen stack.
+
+### Scope follows risk
+- No requirement to cover every scenario and no target coverage percentage.
+- Test first:
+  - critical user scenarios;
+  - meaningful business logic;
+  - data validation, storage and retrieval (here: content schemas and data rendered from them);
+  - significant errors and failure paths;
+  - access rights, if the project ever gets them (none in version 1).
+- Do not write tests for their own sake, for trivial markup, or to mirror internal implementation details. Tests check behaviour that the owner or a visitor would notice.
+
+### Changing code means reviewing related checks
+- Before a change, identify which behaviour it affects and which existing tests check that behaviour.
+- If agreed behaviour changes, update the related tests and add checks for new conditions in the same task.
+- If behaviour is preserved, including during refactoring, existing tests of that behaviour must keep passing unchanged. Do not rewrite them to follow the code.
+- If existing tests do not cover a significant change, add the missing checks.
+- Never change expected results or delete checks just to make tests pass. First establish the cause of the failure: an implementation error, an agreed change of requirements, or a problem in the test itself.
+
+### Bug fixes are protected against regression
+- When fixing a bug, add a regression test if the bug can be reproduced automatically and reliably and the test is useful.
+- Where possible, first confirm that the test reproduces the bug, then confirm it passes after the fix.
+- If an automated test is not practical, check the fix another way and name that check in the report.
+
+### Fixing problems found by checks
+- If tests or other checks reveal an error related to the current task, find the cause yourself, fix it and re-run the relevant checks. Do not stop at reporting the failure, and do not ask permission for an ordinary fix within the task.
+- After the fix, check related scenarios that may be affected. Continue until the applicable checks pass, or until a concrete obstacle appears that needs the owner's decision or unavailable data or resources.
+- Never reach a green result by disabling tests, weakening checks, or fitting expected values to wrong behaviour.
+- If the test itself is wrong, fix it based on the confirmed requirements in `docs/REQUIREMENTS.md`. If the requirements are ambiguous, ask the owner what the expected behaviour is.
+- If you find a pre-existing bug unrelated to the current task, assess its impact. Do not start large unrelated changes: report it and propose a separate fix. If it blocks the current task, say so explicitly.
+- If a fix cannot be completed, report:
+  - what exactly does not work;
+  - the cause found so far;
+  - what has been tried;
+  - what is needed to continue.
+- Fixes and re-runs need no separate approval. **A commit still requires the owner's consent** (section 7).
+
+### Run checks as you work
+- After implementing a feature or fix, run the related tests and check the affected parts of the site.
+- When shared components, dependencies, configuration or interactions between modules change, extend checks to the dependent parts. Examples: the base layout, the messenger dialog, `site.ts`, `taxonomy.ts`, content schemas.
+- Before finishing a task, run the applicable checks. Once code exists, these are formatting, type and template checks, linting, the related tests and the production build.
+- Before a release, run the full automated suite and walk through the critical scenarios end to end.
+- A successful build does not replace behaviour tests. Automated tests do not replace checking the interface and responsiveness in a real browser at phone (from 360 px) and desktop widths.
+
+### Test data is isolated
+- Tests use their own fixture data and environment. They never modify the real catalog files, media or site settings.
+- Fixture data must not look like real catalog data on the site.
+- Do not store secrets in the repository.
+
+### Documentation is maintained with the tests
+When scenarios, checking rules or test tools change, update `docs/ARCHITECTURE.md`, "Testing (planned)", and if needed `README.md` and this section, in the same task.
+
+### Honest reporting
 At the end of each task, report in Russian:
 
 - what was done;
-- how it was checked;
+- which tests were added or changed;
+- which checks were run and with what result;
 - what was not checked and why;
 - known limitations;
 - which documents were updated.
 
-Do not call work finished if required checks were not run, unless you explain why.
+Having test files is not the same as tests passing. If a required check was not run or fails, state it explicitly as an unfinished part of the verification, and do not call the work finished.
 
-## 6. Git and commits (mandatory)
+## 7. Git and commits (mandatory)
 
 The repository is local only. **Do not create a remote repository or push anywhere** without a separate instruction from the owner.
 
@@ -115,7 +168,7 @@ The repository is local only. **Do not create a remote repository or push anywhe
 Never commit automatically. After each significant, logically complete change:
 
 1. run the applicable checks;
-2. update the related Markdown documents (section 7);
+2. update the related Markdown documents (section 8);
 3. review the set and content of changes (`git status`, `git diff`);
 4. report briefly in Russian what changed and how it was checked;
 5. ask the owner whether to commit, listing what the commit will contain;
@@ -146,7 +199,7 @@ Do not ask after every file edit or intermediate step. Group related edits into 
 ### Report after a commit
 After committing, report the short hash, the message, and whether uncommitted changes remain.
 
-## 7. Keeping documentation current (mandatory)
+## 8. Keeping documentation current (mandatory)
 
 Documentation must always reflect the current requirements, decisions and the real state of the project. Updating it is part of every task and needs no separate request.
 

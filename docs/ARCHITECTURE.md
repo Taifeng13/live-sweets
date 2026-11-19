@@ -49,13 +49,7 @@ Versions were checked on 2026-11-17 in the official npm registry, Node.js and As
 | Fonts | Self-hosted Playfair Display, Lora, Great Vibes with Cyrillic subsets | Mechanism (Astro's built-in fonts support or Fontsource packages) to be chosen at setup; **not verified yet**. Self-hosting avoids requests to Google |
 | Sitemap | `@astrojs/sitemap` | Plus `robots.txt` |
 
-Tooling to add together with the first code; details are in `AGENTS.md`, "Checks":
-
-- Prettier with the Astro plugin for formatting.
-- `astro check` for type and template checking.
-- ESLint with the Astro plugin for common mistakes.
-- Playwright for browser tests of critical scenarios (order dialog, filters) and an automated accessibility check (axe).
-- The production build must fail on content schema errors.
+Checking and testing tools are listed in [Testing (planned)](#testing-planned).
 
 ## Planned code organization
 
@@ -68,7 +62,7 @@ src/
     site.ts                # contacts, address, messenger and channel links, order conditions, seasonal banner switch
     taxonomy.ts            # categories, labels, sweeteners, allergens: the single source of names and rules
   lib/
-    order-message.ts       # builds the request text and messenger URLs (pure functions, unit-tested)
+    order-message.ts       # builds the request text and messenger URLs (pure functions, to be unit-tested)
     dessert-rules.ts       # derived rules, e.g. whether "можно при диабете" is allowed
   components/              # Header, Footer, OrderButton, MessengerDialog, DessertCard, LabelChip, HowToOrderShort, SeasonalBanner, Reviews, MapEmbed, VideoEmbed, ...
   layouts/
@@ -149,6 +143,68 @@ Measured with Lighthouse in mobile mode and checked on a real phone before launc
 - Client JavaScript ≤ 30 KB gzipped per page, excluding opt-in third-party embeds.
 - First-screen image ≤ 250 KB in AVIF at the largest served size; other images lazy-loaded.
 - Only the font weights and styles actually used are loaded, with the Cyrillic subset.
+
+## Testing (planned)
+
+Status: **planned. No tests, test tools or configuration exist.** Rules for writing, running and maintaining tests are in `AGENTS.md`, section 6. This section holds the tools and the priority scenarios.
+
+### Tools
+
+Set up together with the first code that needs them:
+
+| Purpose | Tool |
+| --- | --- |
+| Formatting | Prettier with the Astro plugin |
+| Type and template checks | `astro check` |
+| Common mistakes | ESLint with the Astro plugin |
+| Content data validation | Astro content collection schemas: the production build fails on invalid data |
+| Browser scenarios | Playwright, run against the production build |
+| Automated accessibility | axe, run inside the Playwright scenarios |
+
+The unit test runner for pure functions in `src/lib/` is chosen at setup, preferring what the stack already provides (Vitest is the usual choice with Astro's Vite; not verified for Astro 7 yet). Exact versions and commands are recorded here and in `README.md` once verified.
+
+### Priority scenarios
+
+Derived from `docs/REQUIREMENTS.md`. None of these tests exist yet.
+
+1. **Ordering via messenger** (critical; browser):
+   - every order button opens the messenger dialog;
+   - from a dessert page the request text contains the dessert name and weight, and "Обсудить торт" uses the special-occasion text;
+   - Telegram opens with the encoded text;
+   - VK and MAX copy the text, show the confirmation, and show the text for manual copying if the clipboard fails;
+   - the dialog is keyboard-operable: focus moves into it, Esc closes it, focus returns;
+   - without JavaScript, order buttons lead to the contacts block.
+2. **Request text and messenger URLs** (business logic; unit): text format, URL encoding, Cyrillic and special characters, a leading "@", missing weight.
+3. **Dessert data validation** (data; schema plus fixtures):
+   - required fields are present;
+   - categories, labels, sweeteners and allergens use known values;
+   - the short description is at most 60 characters;
+   - price formats are valid;
+   - **"можно при диабете" is rejected unless every sweetener is allulose or stevia**, including mixed-sweetener cases;
+   - invalid fixtures fail the build or the validation.
+4. **Menu filters** (critical; browser):
+   - category, "suitable for" and "without allergen" filters work alone and combined;
+   - the state round-trips through the URL, so the home page scenario cards open the right pre-filtered view;
+   - the empty result shows the defined copy and the order button;
+   - without JavaScript all desserts are shown.
+5. **Dessert pages and catalog rendering** (data retrieval; build output or browser):
+   - a page exists for every published dessert and not for unpublished ones;
+   - each page shows sweetener, allergens, labels and price per kg or per item;
+   - desserts marked "do not freeze" show the storage exception;
+   - related desserts are shown.
+6. **Agreed content values** (business rules; build output):
+   - shared values come from `site.ts` and render correctly: 4000 ₽/kg, 2–3 days, 5 days / 30 days storage, Krasnodar-only delivery, address;
+   - no "В наличии" label or filter is rendered;
+   - the "Available now" block links to the Telegram channel.
+7. **SEO and page set** (build output):
+   - each page has the title and description from the structure document;
+   - the sitemap lists all public pages;
+   - `/privacy` and Metrica are absent unless analytics is enabled.
+8. **Third-party embeds** (failure paths and privacy; browser): no requests to Yandex Maps or Rutube before the user clicks, and the page still works if the embed fails to load.
+9. **Accessibility and layout** (browser): axe checks on home, menu, a dessert page, about, order, and the open dialog. A manual visual check at 360 px and desktop widths for every interface change.
+10. **Before release**: the full automated suite, an end-to-end walk through scenarios 1 and 4 on a real phone, and a Lighthouse mobile run against "Performance targets".
+
+Access rights: not applicable in version 1 (no accounts or forms).
 
 ## Deferred decisions
 
