@@ -47,8 +47,8 @@ describe('isNutFree', () => {
 
 describe('labelsFor', () => {
   it('adds derived labels in the fixed order', () => {
-    expect(labelsFor({ labels: ['kids'], sweeteners: ['allulose'], allergens: [] })).toEqual([
-      'kids',
+    expect(labelsFor({ labels: ['fasting'], sweeteners: ['allulose'], allergens: [] })).toEqual([
+      'fasting',
       'nutFree',
       'diabetes',
     ]);

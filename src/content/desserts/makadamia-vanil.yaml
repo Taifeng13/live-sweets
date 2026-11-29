@@ -21,7 +21,7 @@ ingredients:
   ]
 sweeteners: [jerusalemArtichokeSyrup, allulose, stevia]
 allergens: [almond, macadamia, cashew]
-price: { type: perItem, rub: 320, minQty: 3 }
+price: { type: perItem, rub: 400, weightG: 100, minQty: 4 }
 photos: [../../assets/desserts/makadamia-vanil-1.jpg]
 photoAlt: Пирожное с белым кремом и листиком на тарелке
 order: 220

@@ -22,7 +22,7 @@ ingredients:
   ]
 sweeteners: [allulose, stevia]
 allergens: [almond, soy]
-price: { type: perItem, rub: 250, weightG: 60, minQty: 4 }
+price: { type: perItem, rub: 400, weightG: 100, minQty: 4 }
 nutrition: { per: piece, kcal: 105, protein: 2.3, fat: 9.5, carbs: 2.8 }
 photos:
   [

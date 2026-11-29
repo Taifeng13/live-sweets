@@ -21,6 +21,7 @@ ingredients:
 sweeteners: [jerusalemArtichokeSyrup]
 allergens: [almond, cashew]
 labels: [fasting]
+storage: noFreeze
 price: { type: perKg }
 photos: [../../assets/desserts/ptichye-moloko-1.jpg]
 photoAlt: Торт Птичье молоко с шоколадной глазурью и цветами из крема

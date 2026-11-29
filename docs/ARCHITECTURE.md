@@ -1,16 +1,18 @@
 # Architecture — Live Sweets website
 
-Status: **stage 1 implemented**:
+Status: **stage 2 in progress**:
 
 - project setup and tooling;
 - shared layout, header, footer and messenger dialog;
 - dessert data schema and draft catalog;
 - Menu and dessert pages;
 - How to order;
-- home page (partial).
+- home page blocks 1–7, 9–11 of the structure document;
+- About page.
 
 Items marked _planned_ are not built yet.
-Last updated: 2026-11-19.
+
+_Last updated: 2026-11-29._
 
 Requirements live in `docs/REQUIREMENTS.md`. Visual rules live in `docs/DESIGN.md`. Commands are in `README.md`.
 
@@ -69,6 +71,7 @@ src/
   data/
     site.ts                # contacts, messenger and channel links, order conditions, seasonal banner switch
     taxonomy.ts            # categories, labels, sweeteners, allergens: the single source of names and rules
+    process.ts             # the "От сада до десерта" steps, shared by the home page and About
   lib/
     dessert-schema.ts      # Zod schema without images (unit-tested with fixtures)
     dessert-rules.ts       # derived labels, allergen flags, price and ruble formatting
@@ -78,12 +81,14 @@ src/
   components/              # Header, Footer, OrderButton, MessengerDialog, DessertCard, LabelChips, HowToOrderShort, ContactsBlock
   layouts/BaseLayout.astro # <head>, SEO tags, fonts, header, footer, dialog, floating mobile order button, seasonal banner
   pages/
-    index.astro            # partial: first screen, "Available now", how to order, contacts
+    index.astro            # home: blocks 1–7, 9–11 of the structure document
+    about.astro            # About: Elena, history, principles, process, ingredients, experience, CTA
     menu/index.astro       # filters, cards by category, occasion cake block
     menu/[slug].astro      # dessert page
     order.astro            # how to order
   scripts/                 # order-dialog.ts, menu-filters.ts
   styles/                  # tokens.css, global.css
+  assets/                  # dessert photos plus Elena's photos (processed at build)
   assets/desserts/         # dessert photos (processed at build)
 public/                    # favicon.svg (placeholder), robots.txt
 tests/
@@ -91,7 +96,7 @@ tests/
   e2e/                     # Playwright + axe
 ```
 
-_Planned_: `pages/about.astro`; home blocks 2, 4–8 and 10 of the structure document; reviews carousel; `privacy.astro` (only if analytics is enabled); video embeds.
+_Planned_: home block 8 «Отзывы» (reviews carousel) — waits for the review screenshots, see [Deferred decisions](#deferred-decisions); `privacy.astro` (only if analytics is enabled); video embeds.
 
 ### Responsibilities
 
@@ -117,7 +122,7 @@ _Planned_: `pages/about.astro`; home blocks 2, 4–8 and 10 of the structure doc
 ### Menu filters (implemented)
 
 - All published desserts are rendered into `/menu` as static HTML, grouped by category. Labels and "without allergen" flags are data attributes.
-- `src/scripts/menu-filters.ts` hides non-matching cards and empty groups, shows the empty-state message, and keeps the state in the URL: `?category=bento&for=fasting,kids&free=soy`.
+- `src/scripts/menu-filters.ts` hides non-matching cards and empty groups, shows the empty-state message, and keeps the state in the URL: `?category=bento&for=fasting,nutFree&free=soy`.
 - Without JavaScript, all desserts are visible.
 
 ### "Available now" (implemented)
@@ -159,7 +164,7 @@ Measured with Lighthouse in mobile mode and checked on a real phone before launc
 Measured on 2026-11-19 (stage 1 build):
 
 - inline client JS: 1.1 KB gzipped on home, 1.6 KB on menu, 1.0 KB on a dessert page;
-- first-screen AVIF images: at most 21 KB each. The sources are 600×800 Telegram copies, so this will grow with original photos.
+- first-screen AVIF images: at most 21 KB each. The dessert sources are 600×800 Telegram copies, so this will grow with original photos; the Elena's photo on the home and About pages is a 2400 px AI-extended original and produces larger AVIFs. Recheck the LCP target before launch.
 
 Lighthouse and real-phone checks: **not run yet**.
 
@@ -183,27 +188,29 @@ Note: Astro 7 allows only one `astro preview` per project. Stop any other previe
 
 ### Coverage of the priority scenarios
 
-| #   | Scenario                                                                                                        | Status                                                                                                                                                                |
-| --- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Ordering via messenger: dialog, dessert/occasion/general text, Telegram URL, keyboard and focus, no-JS fallback | `tests/e2e/order.spec.ts`. VK/MAX clipboard path: not testable until the links exist. Real Telegram apps: manual check pending                                        |
-| 2   | Request text and messenger URLs                                                                                 | `tests/unit/order-message.test.ts`                                                                                                                                    |
-| 3   | Dessert data validation, including the diabetes rule                                                            | `tests/unit/dessert-schema.test.ts` (fixtures and every catalog file), `tests/unit/dessert-rules.test.ts`                                                             |
-| 4   | Menu filters, URL state, empty result, no-JS                                                                    | `tests/unit/menu-filter.test.ts`, `tests/e2e/menu.spec.ts`                                                                                                            |
-| 5   | Dessert pages: composition, labels, storage exception, related desserts, draft notice                           | `tests/e2e/pages.spec.ts`                                                                                                                                             |
-| 6   | Agreed values: price per kg, 2017, Krasnodar-only delivery, no "В наличии" label/filter, Telegram link          | `tests/e2e/pages.spec.ts`, `tests/e2e/menu.spec.ts`                                                                                                                   |
-| 7   | SEO: title, description, no Metrica                                                                             | `tests/e2e/pages.spec.ts`. Sitemap: not tested (needs `SITE_URL`)                                                                                                     |
-| 8   | Third-party embeds load only on click                                                                           | `tests/e2e/pages.spec.ts` (map). Embed failure path and Rutube: not yet                                                                                               |
-| 9   | Accessibility: axe on home, menu, dessert page, order, open dialog                                              | `tests/e2e/a11y.spec.ts` (waits for reveal animations to finish). About page: when it exists. Manual check at 360 px and desktop: done with screenshots on 2026-11-19 |
-| 10  | Before release: full suite, real-phone walk-through, Lighthouse                                                 | Not run                                                                                                                                                               |
+| #   | Scenario                                                                                                        | Status                                                                                                                                    |
+| --- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Ordering via messenger: dialog, dessert/occasion/general text, Telegram URL, keyboard and focus, no-JS fallback | `tests/e2e/order.spec.ts`. VK/MAX clipboard path: not testable until the links exist. Real Telegram apps: manual check pending            |
+| 2   | Request text and messenger URLs                                                                                 | `tests/unit/order-message.test.ts`                                                                                                        |
+| 3   | Dessert data validation, including the diabetes rule                                                            | `tests/unit/dessert-schema.test.ts` (fixtures and every catalog file), `tests/unit/dessert-rules.test.ts`                                 |
+| 4   | Menu filters, URL state, empty result, no-JS                                                                    | `tests/unit/menu-filter.test.ts`, `tests/e2e/menu.spec.ts`                                                                                |
+| 5   | Dessert pages: composition, labels, storage exception, related desserts, draft notice                           | `tests/e2e/pages.spec.ts`                                                                                                                 |
+| 6   | Agreed values: price per kg, 2017, Krasnodar-only delivery, no "В наличии" label/filter, Telegram link          | `tests/e2e/pages.spec.ts`, `tests/e2e/menu.spec.ts`                                                                                       |
+| 7   | SEO: title, description, no Metrica                                                                             | `tests/e2e/pages.spec.ts`. Sitemap: not tested (needs `SITE_URL`)                                                                         |
+| 8   | Third-party embeds load only on click                                                                           | `tests/e2e/pages.spec.ts` (map). Embed failure path and Rutube: not yet                                                                   |
+| 9   | Accessibility: axe on home, menu, dessert page, order, about, open dialog                                       | `tests/e2e/a11y.spec.ts` (waits for reveal animations to finish). Manual check at 360 px and desktop: done with screenshots on 2026-11-19 |
+| 10  | Home page blocks and About page render with agreed copy, links and SEO                                          | `tests/e2e/pages.spec.ts`                                                                                                                 |
+| 11  | Before release: full suite, real-phone walk-through, Lighthouse                                                 | Not run                                                                                                                                   |
 
 Access rights: not applicable in version 1 (no accounts or forms).
 
 ## Deferred decisions
 
-| Decision                    | Trigger                          | Notes                                                                                                                                                                                    |
-| --------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Blog with recipes           | Client starts the blog           | Add a `blog` content collection (Markdown) and pages. If Elena writes posts herself, consider a Git-based editor (e.g. Decap CMS, Keystatic, Sveltia CMS): not evaluated or verified yet |
-| Courses                     | Client defines how they are sold | Landing pages fit the static setup. Payments or accounts need an external platform or server rendering (Astro adapter) and a new architecture review                                     |
-| Hosting provider and domain | Client confirms                  | See table above                                                                                                                                                                          |
-| Analytics                   | Client decides on Metrica        | Adds `/privacy` and a cookie notice                                                                                                                                                      |
-| Deploy automation           | Hosting chosen                   |                                                                                                                                                                                          |
+| Decision                    | Trigger                   | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reviews carousel            | Screenshots are prepared  | Home block 8. The screenshots in the owner's folder are raw: surnames and avatars are visible and some are not about raw desserts. They need selection and redaction first (open question 9 in docs/REQUIREMENTS.md)                                                                                                                                                                                                                           |
+| Blog with recipes           | Client starts the blog    | Add a `blog` content collection (Markdown) and pages. Elena writes the posts herself (client decision of 2026-11-23), so consider a Git-based editor (e.g. Decap CMS, Keystatic, Sveltia CMS): not evaluated or verified yet                                                                                                                                                                                                                   |
+| Courses                     | Client starts the courses | Client decision (2026-11-23): payment directly on the site, no student accounts. A hosted payment page or payment link of a Russian payment service keeps the site static; automatic delivery of course materials after payment needs a payment notification handler (a server function or Astro adapter). Requires the registered self-employed status and a new architecture review. Payment service and content delivery are not chosen yet |
+| Hosting provider and domain | Client confirms           | See table above                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Analytics                   | Client decides on Metrica | Adds `/privacy` and a cookie notice                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Deploy automation           | Hosting chosen            |                                                                                                                                                                                                                                                                                                                                                                                                                                                |

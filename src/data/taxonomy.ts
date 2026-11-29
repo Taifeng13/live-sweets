@@ -13,9 +13,10 @@ export type Category = keyof typeof categories;
 export const categoryIds = Object.keys(categories) as [Category, ...Category[]];
 
 // Labels stored in content files. Only set them when Elena's own materials say so.
+// "Можно детям" is not a label: all desserts suit children, so a general note is shown
+// instead (kidsNote in src/data/site.ts; client decision of 2026-11-23).
 export const storedLabels = {
   fasting: 'Постное',
-  kids: 'Можно детям',
 } as const;
 export type StoredLabel = keyof typeof storedLabels;
 export const storedLabelIds = Object.keys(storedLabels) as [StoredLabel, ...StoredLabel[]];
@@ -30,7 +31,7 @@ export type DerivedLabel = keyof typeof derivedLabels;
 export type Label = StoredLabel | DerivedLabel;
 export const labels: Record<Label, string> = { ...storedLabels, ...derivedLabels };
 /** Order of the "suitable for" filter and of chips on cards. */
-export const labelOrder: Label[] = ['fasting', 'kids', 'nutFree', 'diabetes'];
+export const labelOrder: Label[] = ['fasting', 'nutFree', 'diabetes'];
 
 export const sweeteners = {
   dates: 'финики',

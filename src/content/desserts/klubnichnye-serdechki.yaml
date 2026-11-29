@@ -17,7 +17,7 @@ ingredients:
   ]
 sweeteners: [allulose, stevia]
 allergens: []
-price: { type: perItem, rub: 300, weightG: 35, minQty: 2 }
+price: { type: perItem, rub: 400, weightG: 100, minQty: 4 }
 photos: [../../assets/desserts/klubnichnye-serdechki-1.jpg]
 photoAlt: Шоколадные пирожные-сердечки, одно разрезано
 order: 240

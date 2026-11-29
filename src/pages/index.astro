@@ -1,16 +1,22 @@
 ---
-// Home page, stage 1: first screen, "Available now", how to order, contacts.
-// Other blocks from the structure document are added in later stages.
+// Home page. Blocks follow the structure document v3; reviews (block 08) are added
+// when the review screenshots are prepared (docs/REQUIREMENTS.md, open questions).
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import HowToOrderShort from '../components/HowToOrderShort.astro';
 import ContactsBlock from '../components/ContactsBlock.astro';
-import { business, channels, orderTerms } from '../data/site';
+import { business, orderTerms, telegramChannelUrl } from '../data/site';
+import { processSteps } from '../data/process';
+import { categories, type Category } from '../data/taxonomy';
 import { formatRub } from '../lib/dessert-rules';
+import { getDesserts, groupByCategory, type Dessert } from '../lib/catalog';
+import { serializeFilterState } from '../lib/menu-filter';
 import heroMain from '../assets/desserts/malina-slivki-1.jpg';
 import heroSide1 from '../assets/desserts/praga-2.jpg';
 import heroSide2 from '../assets/desserts/tiramisu-1.jpg';
+import elenaWide from '../assets/elena-wide.jpg';
+import cutCloseup from '../assets/desserts/pancho-2.jpg';
 
 const rub = formatRub(orderTerms.cakePricePerKg);
 const facts = [
@@ -18,6 +24,105 @@ const facts = [
   `На заказ — за ${orderTerms.leadTimeDays} дня`,
   `Торты — ${rub} за кг`,
   'Самовывоз и Яндекс Go по Краснодару',
+];
+
+const desserts = await getDesserts();
+const groups = groupByCategory(desserts);
+
+/** Short truthful price line for a category card, computed from the catalog. */
+function priceLine(items: Dessert[]): string {
+  const nums = items.flatMap((d) =>
+    d.price.type === 'box'
+      ? d.price.options.map((o) => o.rub)
+      : [d.price.type === 'perKg' ? orderTerms.cakePricePerKg : d.price.rub],
+  );
+  const min = Math.min(...nums);
+  const max = Math.max(...nums);
+  return min === max ? formatRub(min) : `${formatRub(min)}–${formatRub(max)}`;
+}
+
+const categoryLines: Record<Category, string> = {
+  cakes: '«Прага», «Красный бархат», «Птичье молоко» и другие. Целиком, от 1 кг',
+  bento: `Бенто-торты ${orderTerms.bentoWeight} — на двоих-троих`,
+  pastries: `Пирожные по ${orderTerms.pastryWeightG} г, на заказ — от ${orderTerms.pastryMinQty} шт.`,
+  sweets: 'Конфеты и подарочные коробки ручной работы',
+  chocolate: 'Шоколад, фадж и десерты с какао',
+  seasonal: 'Raw-куличи, торт-кулич и новогодние десерты',
+};
+
+const occasions = [
+  {
+    title: 'Если есть аллергия',
+    text: 'Без молока, яиц и пшеничной муки. Почти во всех десертах есть орехи, но есть и десерты без орехов — у них своя метка.',
+    href: `/menu${serializeFilterState({ category: '', for: ['nutFree'], free: [] })}`,
+  },
+  {
+    title: 'В пост',
+    text: 'Всё меню растительное, а у постных десертов есть метка — в том числе у пасхальных raw-куличей.',
+    href: `/menu${serializeFilterState({ category: '', for: ['fasting'], free: [] })}`,
+  },
+  {
+    title: 'На детский праздник',
+    text: 'Бенто и пирожные со знакомым вкусом — без белого сахара. Тирамису готовлю на цикории, без кофе.',
+    href: `/menu${serializeFilterState({ category: 'bento', for: [], free: [] })}`,
+  },
+  {
+    title: 'Если следите за сахаром',
+    text: 'Десерты на аллюлозе и стевии отмечены «можно при диабете». Подсластитель указан в каждой карточке.',
+    href: `/menu${serializeFilterState({ category: '', for: ['diabetes'], free: [] })}`,
+  },
+  {
+    title: 'Если считаете КБЖУ',
+    text: 'У многих десертов указана пищевая ценность на 100 г.',
+    href: '/menu',
+  },
+  {
+    title: 'В подарок',
+    text: 'Коробка из 9 или 12 конфет ручной работы — красиво и подходит тем, кому нельзя обычных сладостей.',
+    href: `/menu${serializeFilterState({ category: 'sweets', for: [], free: [] })}`,
+  },
+];
+
+const faq = [
+  {
+    q: 'Сколько весит и стоит торт?',
+    a: `Торты я готовлю целиком, от 1 кг, — ${rub} за килограмм. Если нужно меньше — возьмите бенто ${orderTerms.bentoWeight} или половинку из наличия.`,
+  },
+  {
+    q: 'Где посмотреть, что есть в наличии?',
+    a: 'В блоке «В наличии сейчас» и в моём Telegram-канале — там я публикую готовые десерты первыми.',
+  },
+  {
+    q: 'Сколько стоит доставка по Краснодару?',
+    a: 'Доставка — Яндекс Go, по тарифу сервиса. Можно забрать самому с ул. Седина, 23/1.',
+  },
+  {
+    q: 'Доставляете в другие города?',
+    a: 'Пока нет — только Краснодар.',
+  },
+  {
+    q: 'Сколько хранится десерт?',
+    a: 'В холодильнике — до 5 суток, в морозилке — до 30 дней.',
+  },
+];
+
+const rawCards = [
+  {
+    title: 'Без выпечки',
+    text: 'Продукты не нагреваются выше 45 °C.',
+  },
+  {
+    title: 'Без сахара',
+    text: 'Сладость дают финики, фрукты, сиропы топинамбура и цикория, аллюлоза или стевия. Что именно — написано в каждой карточке.',
+  },
+  {
+    title: 'Без муки',
+    text: 'Основа — из орехов, семян и фиников.',
+  },
+  {
+    title: 'Без яиц и молочного',
+    text: 'Кремы — на орехах, молоко — миндальное, фундучное, фисташковое — готовлю сама.',
+  },
 ];
 ---
 
@@ -85,6 +190,41 @@ const facts = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="raw-title">
+    <div class="container raw-grid">
+      <div class="reveal">
+        <h2 id="raw-title">Что такое raw-десерт</h2>
+        <p class="lead">
+          Raw — значит «живой». Такие десерты не пекут: основа — замоченные и подсушенные орехи и
+          семена, финики, ягоды, какао. Нежный крем я делаю из ферментированного кешью — по вкусу он
+          напоминает сметану или маскарпоне. Вкус — как у любимой классики, состав — короткий и
+          понятный.
+        </p>
+        <ul class="raw-cards" role="list">
+          {rawCards.map((c) => (
+            <li>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/about#how">Как я готовлю</a>
+        </p>
+      </div>
+      <figure class="raw-photo reveal">
+        <Picture
+          src={cutCloseup}
+          alt="Торт Панчо в разрезе — видны слои основы и крема"
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 900px) 42vw, 100vw"
+          formats={['avif', 'webp']}
+          class="raw-img"
+        />
+      </figure>
+    </div>
+  </section>
+
   <section id="available" class="section" aria-labelledby="available-title">
     <div class="container available">
       <h2 id="available-title">В наличии сейчас</h2>
@@ -92,13 +232,151 @@ const facts = [
         Готовые десерты, которые можно забрать сегодня, я сразу публикую в Telegram-канале. Там же
         бывают половинки тортов: на заказ я готовлю только целые.
       </p>
-      <a class="btn btn-primary" href={channels.telegram} target="_blank" rel="noopener">
+      <a class="btn btn-primary" href={telegramChannelUrl} target="_blank" rel="noopener">
         Следить за наличием в Telegram
       </a>
     </div>
   </section>
 
+  <section class="section" aria-labelledby="cooking-title">
+    <div class="container">
+      <h2 id="cooking-title">Что я готовлю</h2>
+      <ul class="cat-grid" role="list">
+        {groups.map((g) => (
+          <li class="cat-card">
+            <a href={`/menu${serializeFilterState({ category: g.category, for: [], free: [] })}`}>
+              <Picture
+                src={g.items[0]!.photos[0]!}
+                alt={g.items[0]!.photoAlt}
+                widths={[320, 480, 640]}
+                sizes="(min-width: 1100px) 352px, (min-width: 700px) 45vw, 100vw"
+                formats={['avif', 'webp']}
+                class="cat-img"
+              />
+              <span class="cat-body">
+                <h3>{categories[g.category].name}</h3>
+                <span class="cat-line">{categoryLines[g.category]}</span>
+                <span class="cat-price">
+                  {g.category === 'cakes' ? `${rub} за кг` : priceLine(g.items)}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="occasion reveal">
+        <div>
+          <h3>Торт на праздник и свадьбу</h3>
+          <p>
+            По вашему поводу: на свадьбу, юбилей или детский праздник. Обсудим вкус и оформление в
+            переписке.
+          </p>
+        </div>
+        <OrderButton label="Обсудить торт" kind="occasion" />
+      </div>
+      <p class="to-menu">
+        <a class="btn btn-secondary" href="/menu">
+          Смотреть всё меню
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="elena-title">
+    <div class="container elena-grid">
+      <figure class="elena-photo reveal">
+        <Picture
+          src={elenaWide}
+          alt="Елена за столом режет торт, рядом цветы и чашки с чаем"
+          widths={[600, 1000, 1600]}
+          sizes="(min-width: 900px) 46vw, 100vw"
+          formats={['avif', 'webp']}
+          class="elena-img"
+        />
+      </figure>
+      <div class="reveal">
+        <h2 id="elena-title">Здравствуйте, я Елена</h2>
+        <p>
+          С 1987 года я питаюсь растительно, сейчас — с уклоном в сыроедение. Пришла к этому после
+          серьёзной болезни — и быстро поняла, как не хватает сладкого, от которого не нужно
+          отказываться.
+        </p>
+        <p>
+          В 2017 году я открыла онлайн raw vegan кафе, а потом оставила главное — десерты. Училась у
+          raw-кондитеров и мастера шоколада, окончила курс «Магистр RAW десертов». Готовлю дома, в
+          Краснодаре, — рядом сад, где растут инжир, абрикосы, малина и травы для моих тортов.
+        </p>
+        <blockquote>
+          «Хочу, чтобы жизнь людей с ограничениями в питании была вкусной, здоровой и радостной».
+        </blockquote>
+        <ul class="elena-facts" role="list">
+          <li>С 1987 года на растительном питании</li>
+          <li>Live Sweets — с 2017 года</li>
+          <li>Два эфира на местном ТВ, в том числе ГТРК «Краснодар»</li>
+          <li>Курсы «Магистр RAW десертов» и «Сладкое можно»</li>
+        </ul>
+        <p>
+          <a href="/about">Моя история</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="occasions-title">
+    <div class="container">
+      <h2 id="occasions-title">Когда мои десерты особенно кстати</h2>
+      <ul class="occasion-grid" role="list">
+        {occasions.map((o) => (
+          <li class="occasion-card">
+            <h3>{o.title}</h3>
+            <p>{o.text}</p>
+            <a class="btn btn-secondary" href={o.href}>
+              Выбрать
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section garden" aria-labelledby="garden-title">
+    <div class="container">
+      <h2 id="garden-title">От сада до десерта</h2>
+      <p class="lead">
+        Raw-десерт нельзя сделать быстро. Поэтому торт на заказ я готовлю за{' '}
+        {orderTerms.leadTimeDays} дня: только на стабилизацию уходит 8 часов.
+      </p>
+      <ol class="garden-steps">
+        {processSteps.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p>
+        <a href="/about#how">Подробнее о том, как я готовлю</a>
+      </p>
+    </div>
+  </section>
+
   <HowToOrderShort />
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container narrow">
+      <h2 id="faq-title">Частые вопросы</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <p>
+        <a href="/order#faq">Все вопросы</a>
+      </p>
+    </div>
+  </section>
+
   <ContactsBlock />
 </BaseLayout>
 
@@ -164,9 +442,237 @@ const facts = [
   .available p {
     max-width: 40rem;
   }
+  .raw-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .raw-cards {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .raw-cards li {
+    padding: 1.25rem;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+  }
+  .raw-cards h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+  }
+  .raw-cards p {
+    margin: 0;
+    font-size: var(--text-small);
+  }
+  .raw-photo {
+    margin: 0;
+  }
+  .raw-photo :global(.raw-img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+  }
+  .cat-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cat-card > a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+    color: var(--color-text);
+    text-decoration: none;
+    overflow: hidden;
+    transition: box-shadow 200ms;
+  }
+  .cat-card > a:hover {
+    box-shadow: var(--shadow-soft);
+  }
+  .cat-card :global(.cat-img) {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .cat-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .cat-body h3 {
+    margin: 0;
+  }
+  .cat-line {
+    font-size: var(--text-small);
+  }
+  .cat-price {
+    margin-top: auto;
+    font-weight: 500;
+  }
+  .occasion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+  .occasion h3 {
+    margin-bottom: 0.25rem;
+  }
+  .occasion p {
+    max-width: 40rem;
+    margin: 0;
+  }
+  .to-menu {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+  .elena-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .elena-photo {
+    margin: 0;
+  }
+  .elena-photo :global(.elena-img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+  }
+  blockquote {
+    margin: 1.25rem 0;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-left: 3px solid var(--color-accent);
+    font-family: var(--font-heading-stack);
+    font-size: 1.25rem;
+    font-style: italic;
+  }
+  .elena-facts {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .elena-facts li {
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .elena-facts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-accent-2);
+  }
+  .occasion-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .occasion-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+  }
+  .occasion-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .occasion-card p {
+    flex: 1;
+    margin: 0;
+    font-size: var(--text-small);
+  }
+  .occasion-card .btn {
+    align-self: flex-start;
+    min-height: 2.5rem;
+  }
+  .garden-steps {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .garden-steps li {
+    counter-increment: step;
+    padding: 1.25rem;
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+  }
+  .garden-steps li::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--font-heading-stack);
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    color: var(--color-accent);
+  }
+  .garden-steps h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.125rem;
+  }
+  .garden-steps p {
+    margin: 0;
+    font-size: var(--text-small);
+  }
+  details {
+    margin-bottom: 0.75rem;
+    padding: 1rem 1.25rem;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+  details p {
+    margin: 0.75rem 0 0;
+  }
   @media (max-width: 900px) {
-    .hero-grid {
+    .hero-grid,
+    .raw-grid,
+    .elena-grid {
       grid-template-columns: 1fr;
+    }
+    .raw-photo {
+      order: -1;
     }
   }
 </style>

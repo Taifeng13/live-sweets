@@ -13,7 +13,7 @@ describe('matches', () => {
   });
   it('requires all selected labels', () => {
     expect(matches(item, { category: '', for: ['nutFree', 'diabetes'], free: [] })).toBe(true);
-    expect(matches(item, { category: '', for: ['nutFree', 'kids'], free: [] })).toBe(false);
+    expect(matches(item, { category: '', for: ['nutFree', 'fasting'], free: [] })).toBe(false);
   });
   it('requires all selected allergen-free flags', () => {
     expect(matches(item, { category: '', for: [], free: ['peanut'] })).toBe(true);
@@ -26,13 +26,13 @@ describe('matches', () => {
 
 describe('URL state', () => {
   it('round-trips through the query string', () => {
-    const state = { category: 'bento', for: ['fasting', 'kids'], free: ['soy'] };
+    const state = { category: 'bento', for: ['fasting', 'nutFree'], free: ['soy'] };
     expect(parseFilterState(serializeFilterState(state))).toEqual(state);
   });
   it('produces an empty query for the default state', () => {
     expect(serializeFilterState({ category: '', for: [], free: [] })).toBe('');
   });
   it('ignores empty list items', () => {
-    expect(parseFilterState('?for=,kids,&free=').for).toEqual(['kids']);
+    expect(parseFilterState('?for=,fasting,&free=').for).toEqual(['fasting']);
   });
 });

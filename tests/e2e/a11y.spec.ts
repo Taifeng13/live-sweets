@@ -11,7 +11,7 @@ const describe = (violations: Violation[]) =>
         .join(' | ')}`,
   );
 
-const pages = ['/', '/menu', '/menu/praga', '/order'];
+const pages = ['/', '/menu', '/menu/praga', '/order', '/about'];
 
 for (const path of pages) {
   test(`no automatic accessibility violations on ${path}`, async ({ page }) => {

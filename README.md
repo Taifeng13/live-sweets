@@ -4,12 +4,14 @@ Website for Live Sweets, the home raw dessert business of Elena Androsova in Kra
 
 ## Current stage
 
-**Development, stage 1.** Built so far:
+**Development, stage 2 in progress.** Stage 1 built:
 
 - shared layout, header, footer and the messenger order dialog;
 - Menu with filters and 25 dessert pages;
 - How to order;
 - the first blocks of the home page.
+
+Stage 2 so far added the rest of the home page («Что такое raw-десерт», «Что я готовлю», «Знакомьтесь, Елена», «Когда мои десерты особенно кстати», «От сада до десерта», «Частые вопросы») and the About page. The reviews block waits for prepared review screenshots; details in `docs/ARCHITECTURE.md`.
 
 The catalog is a draft taken from the Telegram channel and is not yet confirmed by Elena. Details and the list of what is still planned are in `docs/ARCHITECTURE.md`.
 

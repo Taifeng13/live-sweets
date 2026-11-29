@@ -28,13 +28,15 @@ const chats = messengers.filter((m) => m.chatUrl);
           </li>
         ))}
       </ul>
-      <p class="title">Новинки и наличие</p>
-      <ul role="list">
-        <li>
-          <a href={channels.telegram} target="_blank" rel="noopener">
-            Telegram-канал
-          </a>
-        </li>
+      <p class="title">Каналы: новинки и наличие</p>
+      <ul role="list" data-channels>
+        {channels.map((c) => (
+          <li>
+            <a href={c.url} target="_blank" rel="noopener">
+              {c.name}
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
     <div>

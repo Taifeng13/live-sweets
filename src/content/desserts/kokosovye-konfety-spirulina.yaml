@@ -15,7 +15,7 @@ ingredients:
   ]
 sweeteners: [jerusalemArtichokeSyrup]
 allergens: [cashew]
-price: { type: box, options: [{ pieces: 12, rub: 1200 }] }
+price: { type: box, options: [{ pieces: 12, rub: 1800 }] }
 photos: [../../assets/desserts/kokosovye-konfety-spirulina-1.jpg]
 photoAlt: Коробка голубых и белых кокосовых конфет
 order: 330

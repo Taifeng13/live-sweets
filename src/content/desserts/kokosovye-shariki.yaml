@@ -20,7 +20,7 @@ ingredients:
   ]
 sweeteners: [erythritol]
 allergens: []
-price: { type: box, options: [{ pieces: 9, rub: 1000 }] }
+price: { type: box, options: [{ pieces: 9, rub: 1350 }] }
 photos:
   [../../assets/desserts/kokosovye-shariki-1.jpg, ../../assets/desserts/kokosovye-shariki-2.jpg]
 photoAlt: Кокосовые шарики в шоколаде с цветными начинками

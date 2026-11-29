@@ -5,7 +5,7 @@ import HowToOrderShort from '../../components/HowToOrderShort.astro';
 import OrderButton from '../../components/OrderButton.astro';
 import { getDesserts, groupByCategory } from '../../lib/catalog';
 import { allergenFilters, categories, labelOrder, labels } from '../../data/taxonomy';
-import { orderTerms } from '../../data/site';
+import { kidsNote, orderTerms } from '../../data/site';
 
 const desserts = await getDesserts();
 const groups = groupByCategory(desserts);
@@ -21,6 +21,9 @@ const groups = groupByCategory(desserts);
       <p class="lead">
         Торты на заказ готовлю целиком, за {orderTerms.leadTimeDays} дня. Что уже готово — смотрите
         в Telegram-канале.
+      </p>
+      <p class="kids-note" data-kids-note>
+        {kidsNote}
       </p>
 
       <form class="filters" data-filters aria-label="Фильтры меню">

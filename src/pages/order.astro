@@ -4,7 +4,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import HowToOrderShort from '../components/HowToOrderShort.astro';
-import { business, channels, orderTerms } from '../data/site';
+import { business, kidsNote, orderTerms, telegramChannelUrl } from '../data/site';
 import { formatRub } from '../lib/dessert-rules';
 
 const rub = formatRub(orderTerms.cakePricePerKg);
@@ -19,8 +19,17 @@ const faq = [
   },
   {
     q: 'Сколько стоит доставка по Краснодару?',
-    a: 'Доставка — Яндекс Go, по тарифу сервиса. Можно забрать самому с ул. Седина, 23/1.',
+    a: 'Доставка — Яндекс Go, по тарифу сервиса, её оплачиваете вы. Можно забрать самому с ул. Седина, 23/1.',
   },
+  {
+    q: 'Можно отправить десерт в подарок?',
+    a: 'Да, курьер привезёт десерт любому человеку по Краснодару. Адрес и время получателя согласуем в переписке.',
+  },
+  {
+    q: 'Можно перенести или отменить заказ?',
+    a: 'Дату мы согласуем сразу, при заказе, и заказ под неё готовится. Перенести его нельзя, предоплата не возвращается.',
+  },
+  { q: 'Можно ли детям?', a: kidsNote },
   { q: 'Доставляете в другие города?', a: 'Пока нет — только Краснодар.' },
   {
     q: 'Сколько хранится десерт?',
@@ -44,7 +53,7 @@ const faq = [
 
 <BaseLayout
   title="Как заказать raw-десерт: сроки, доставка, хранение | Live Sweets"
-  description="Заказ за 2–3 дня в ВК, Telegram или MAX. Самовывоз с ул. Седина или Яндекс Go по Краснодару, предоплата 100%. Хранение и разморозка."
+  description="Заказ за 3 дня в ВК, Telegram или MAX. Самовывоз с ул. Седина или Яндекс Go по Краснодару, предоплата 100%. Хранение и разморозка."
 >
   <section class="section">
     <div class="container narrow">
@@ -65,11 +74,15 @@ const faq = [
         <li>
           На заказ — за {orderTerms.leadTimeDays} дня: торту нужно 8 часов, чтобы стабилизироваться.
         </li>
+        <li>К праздникам — за {orderTerms.holidayLeadTimeDays} дней.</li>
         <li>
           Торты — на заказ только целые, от {orderTerms.cakeMinKg} кг, {rub} за кг. Половинки бывают
           только в наличии. Меньше килограмма — бенто {orderTerms.bentoWeight}.
         </li>
-        <li>Пирожные и конфеты — минимальное количество указано в карточке десерта.</li>
+        <li>
+          Пирожные — от {orderTerms.pastryMinQty} шт. Для конфет минимальное количество указано в
+          карточке десерта.
+        </li>
       </ul>
     </section>
 
@@ -80,17 +93,21 @@ const faq = [
           Самовывоз — {business.pickupAddress}, {business.pickupNote}. Время согласуем в переписке.{' '}
           <a href="/#contacts">Карта и контакты</a>
         </li>
-        <li>Доставка Яндекс Go — по Краснодару, по тарифу сервиса.</li>
+        <li>Доставка Яндекс Go — по Краснодару, по тарифу сервиса. Доставку оплачиваете вы.</li>
+        <li>Десерт можно отправить в подарок любому человеку в Краснодаре.</li>
         <li>Другие города — пока не доставляю.</li>
       </ul>
     </section>
 
     <section aria-labelledby="payment-title">
       <h2 id="payment-title">Оплата</h2>
-      <p>
-        Работаю по {orderTerms.prepaymentPercent}% предоплате: после того как обсудим заказ, пришлю
-        реквизиты в переписке.
-      </p>
+      <ul>
+        <li>
+          Работаю по {orderTerms.prepaymentPercent}% предоплате: после того как обсудим заказ,
+          оплатите его {orderTerms.prepaymentMethod}. Номер пришлю в переписке.
+        </li>
+        <li>Дату получения согласуем сразу. Перенести заказ нельзя, предоплата не возвращается.</li>
+      </ul>
     </section>
 
     <section aria-labelledby="storage-title">
@@ -111,9 +128,10 @@ const faq = [
         десерты без орехов — у них метка «Без орехов». Полный состав, подсластитель и аллергены
         указаны в карточке каждого десерта. При серьёзной аллергии напишите мне до заказа.
       </p>
+      <p data-kids-note>{kidsNote}</p>
     </section>
 
-    <section aria-labelledby="faq-title">
+    <section id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Вопросы и ответы</h2>
       {faq.map((item) => (
         <details class="faq">
@@ -122,7 +140,7 @@ const faq = [
         </details>
       ))}
       <p>
-        <a href={channels.telegram} target="_blank" rel="noopener">
+        <a href={telegramChannelUrl} target="_blank" rel="noopener">
           Новые десерты и наличие — в Telegram-канале
         </a>
       </p>

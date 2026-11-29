@@ -21,7 +21,7 @@ ingredients:
   ]
 sweeteners: [dates, jerusalemArtichokeSyrup]
 allergens: [cashew, almond]
-price: { type: perItem, rub: 300, weightG: 80, minQty: 6 }
+price: { type: perItem, rub: 400, weightG: 100, minQty: 4 }
 photos: [../../assets/desserts/vanilnye-pirozhnye-1.jpg]
 photoAlt: Ванильное пирожное с клубникой и голубикой
 order: 230

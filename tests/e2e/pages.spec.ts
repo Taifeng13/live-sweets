@@ -13,13 +13,17 @@ test.describe('dessert pages', () => {
     await expect(
       page.getByText('В холодильнике — до 5 суток, в морозилке — до 30 дней'),
     ).toBeVisible();
-    await expect(page.locator('.info .chip', { hasText: 'Можно детям' })).toBeVisible();
+    // "Можно детям" is a general note, not a label (client decision of 2026-11-23).
+    await expect(page.locator('.chip', { hasText: 'Можно детям' })).toHaveCount(0);
   });
 
   test('"do not freeze" desserts show the storage exception', async ({ page }) => {
     await page.goto('/menu/ptichye-moloko-allulose');
     await expect(page.getByText('Замораживать этот десерт не советую.')).toBeVisible();
     await expect(page.locator('.info .chip', { hasText: 'Можно при диабете' })).toBeVisible();
+    // Agar dessert named by the client.
+    await page.goto('/menu/ptichye-moloko');
+    await expect(page.getByText('Замораживать этот десерт не советую.')).toBeVisible();
   });
 
   test('desserts with syrup never get the diabetes label', async ({ page }) => {
@@ -50,14 +54,120 @@ test.describe('agreed content values and SEO', () => {
       page.locator('#available').getByRole('link', { name: 'Следить за наличием в Telegram' }),
     ).toHaveAttribute('href', 'https://t.me/rawvegan_desert_krd');
     await expect(page.locator('footer')).toContainText('только по Краснодару');
+    const channels = page.locator('footer [data-channels] a');
+    await expect(channels).toHaveCount(3);
+    await expect(channels.getByText('ВКонтакте')).toHaveAttribute('href', /^https:\/\/vk\.ru\//);
+    await expect(channels.getByText('MAX')).toHaveAttribute('href', /^https:\/\/max\.ru\//);
+  });
+
+  test('order page shows the agreed payment and cancellation terms', async ({ page }) => {
+    await page.goto('/order');
+    await expect(page.getByText('через СБП')).toBeVisible();
+    await expect(
+      page.getByText('Перенести заказ нельзя, предоплата не возвращается.').first(),
+    ).toBeVisible();
+    await expect(page.getByText('К праздникам — за 5 дней.')).toBeVisible();
+    await expect(page.locator('[data-kids-note]')).toContainText('детям с 3 лет');
+  });
+
+  test('menu has no "children" filter and shows the general note', async ({ page }) => {
+    await page.goto('/menu');
+    await expect(page.locator('input[name="for"][value="kids"]')).toHaveCount(0);
+    await expect(page.locator('[data-kids-note]')).toContainText('если нет аллергии на орехи');
   });
 
   test('pages have descriptions and no analytics', async ({ page }) => {
-    for (const path of ['/', '/menu', '/order', '/menu/praga']) {
+    for (const path of ['/', '/menu', '/order', '/menu/praga', '/about']) {
       await page.goto(path);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{40,}/);
       await expect(page.locator('script[src*="mc.yandex"]')).toHaveCount(0);
     }
+  });
+});
+
+test.describe('home page blocks', () => {
+  test('structure blocks are rendered in order', async ({ page }) => {
+    await page.goto('/');
+    for (const heading of [
+      'Что такое raw-десерт',
+      'В наличии сейчас',
+      'Что я готовлю',
+      'Здравствуйте, я Елена',
+      'Когда мои десерты особенно кстати',
+      'От сада до десерта',
+      'Как заказать',
+      'Частые вопросы',
+    ]) {
+      await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    }
+  });
+
+  test('category cards link to the menu with the category filter', async ({ page }) => {
+    await page.goto('/');
+    const cards = page.locator('.cat-card');
+    await expect(cards).toHaveCount(6);
+    await expect(cards.first()).toContainText('Торты и чизкейки');
+    await expect(cards.first().locator('a')).toHaveAttribute('href', '/menu?category=cakes');
+    await expect(page.getByRole('link', { name: 'Смотреть всё меню' })).toHaveAttribute(
+      'href',
+      '/menu',
+    );
+  });
+
+  test('occasion cards link to the filtered menu', async ({ page }) => {
+    await page.goto('/');
+    const grid = page.locator('.occasion-grid');
+    await expect(grid.getByRole('heading', { name: 'Если следите за сахаром' })).toBeVisible();
+    await expect(
+      grid.getByRole('link', { name: 'Выбрать' }).nth(3), // "Если следите за сахаром"
+    ).toHaveAttribute('href', '/menu?for=diabetes');
+    await expect(grid.getByRole('link', { name: 'Выбрать' }).nth(0)).toHaveAttribute(
+      'href',
+      '/menu?for=nutFree',
+    );
+    await expect(grid.getByRole('link', { name: 'Выбрать' }).nth(5)).toHaveAttribute(
+      'href',
+      '/menu?category=sweets',
+    );
+  });
+
+  test('FAQ links to the full questions on the order page', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Все вопросы' })).toHaveAttribute(
+      'href',
+      '/order#faq',
+    );
+  });
+});
+
+test.describe('about page', () => {
+  test('renders the structure blocks and SEO tags', async ({ page }) => {
+    await page.goto('/about');
+    await expect(page).toHaveTitle(/Елена Андросова — raw vegan кондитер/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Елена Андросова');
+    for (const heading of [
+      'Как я пришла к десертам',
+      'Вкус + польза',
+      'Как я готовлю',
+      'Из чего я готовлю',
+      'Опыт и обучение',
+      'Попробуйте сами',
+    ]) {
+      await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    }
+  });
+
+  test('the header links to it and the page shows the agreed facts', async ({ page, isMobile }) => {
+    await page.goto('/');
+    if (isMobile) {
+      await page.getByRole('button', { name: 'Меню' }).click();
+    }
+    await page.getByRole('navigation').getByRole('link', { name: 'Обо мне' }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(page.getByText('Перешла на растительное питание', { exact: true })).toBeVisible();
+    await expect(
+      page.getByText('Основала онлайн raw vegan кафе, позже — Live Sweets'),
+    ).toBeVisible();
   });
 });
 

@@ -1,5 +1,5 @@
 ---
-import { business, channels, messengers } from '../data/site';
+import { business, messengers, telegramChannelUrl } from '../data/site';
 const chats = messengers.filter((m) => m.chatUrl);
 const mapSrc = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent('Краснодар, улица Седина, 23/1')}&z=16`;
 ---
@@ -22,7 +22,7 @@ const mapSrc = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent('Кр
         ))}
       </ul>
       <p>
-        <a href={channels.telegram} target="_blank" rel="noopener">
+        <a href={telegramChannelUrl} target="_blank" rel="noopener">
           Новинки и десерты в наличии — в Telegram-канале
         </a>
       </p>

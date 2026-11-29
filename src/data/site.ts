@@ -23,11 +23,16 @@ export const messengers: Messenger[] = [
   { id: 'max', name: 'MAX', chatUrl: null }, // open: MAX chat link
 ];
 
-export const channels = {
-  telegram: 'https://t.me/rawvegan_desert_krd',
-  vk: null as string | null, // open
-  max: null as string | null, // open
-};
+/** Elena's public channels (client answer of 2026-11-23). */
+export const channels: { id: MessengerId; name: string; url: string }[] = [
+  { id: 'telegram', name: 'Telegram', url: 'https://t.me/rawvegan_desert_krd' },
+  // The client wrote "desrt" in this link, unlike the other two; confirm before launch.
+  { id: 'vk', name: 'ВКонтакте', url: 'https://vk.ru/rawvegan_desrt_krd' },
+  { id: 'max', name: 'MAX', url: 'https://max.ru/rawvegan_desert_krd' },
+];
+
+/** Telegram channel: Elena publishes ready desserts there first ("Available now"). */
+export const telegramChannelUrl = 'https://t.me/rawvegan_desert_krd';
 
 export const business = {
   brand: 'Live Sweets',
@@ -41,16 +46,24 @@ export const business = {
 };
 
 export const orderTerms = {
-  leadTimeDays: '2–3',
+  leadTimeDays: 3,
+  holidayLeadTimeDays: 5,
   cakePricePerKg: 4000,
   cakeMinKg: 1,
   bentoWeight: '240–340 г',
+  pastryMinQty: 4,
+  pastryWeightG: 100,
   prepaymentPercent: 100,
+  prepaymentMethod: 'переводом по номеру телефона через СБП',
   delivery: 'Яндекс Go — только по Краснодару',
   storageFridgeDays: 5,
   storageFreezerDays: 30,
   thawHours: '2–3',
 };
+
+/** General note instead of a "Можно детям" label (client decision of 2026-11-23). */
+export const kidsNote =
+  'Все десерты подходят детям с 3 лет, если нет аллергии на орехи. Состав всегда обсуждаем с вами индивидуально.';
 
 /** Seasonal banner above the header; switched on manually. */
 export const seasonalBanner: { enabled: boolean; text: string } = {
