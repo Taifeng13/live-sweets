@@ -180,3 +180,16 @@ test('Yandex map loads only after a click', async ({ page }) => {
   await page.getByRole('button', { name: 'Показать карту' }).click();
   await expect(page.locator('#contacts iframe')).toHaveAttribute('src', /yandex\.ru\/map-widget/);
 });
+
+test('Rutube video loads only after a click', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+  await page.goto('/about');
+  await page.waitForLoadState('networkidle');
+  expect(requests.filter((u) => u.includes('rutube'))).toHaveLength(0);
+  await page.getByRole('button', { name: 'Смотреть сюжет ГТРК «Краснодар»' }).click();
+  await expect(page.locator('[data-video] iframe')).toHaveAttribute(
+    'src',
+    /rutube\.ru\/play\/embed\//,
+  );
+});

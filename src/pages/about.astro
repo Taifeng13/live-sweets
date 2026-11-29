@@ -1,14 +1,13 @@
 ---
 // About page (structure document v3, section «Страница: Обо мне»).
-// The GTRK video embed and certificate scans are not added yet: permission and
-// scans are open questions (docs/REQUIREMENTS.md).
+// The GTRK video is embedded on owner instruction of 2026-11-29, click-to-load;
+// certificate scans are still pending (docs/REQUIREMENTS.md, open questions).
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import { processSteps } from '../data/process';
 import elenaWide from '../assets/elena-wide.jpg';
-import elenaTable1 from '../assets/elena-table-1.jpg';
-import elenaTable2 from '../assets/elena-table-2.jpg';
+import elenaTeaCeremony from '../assets/elena-tea-ceremony.jpg';
 
 const principles = [
   {
@@ -112,30 +111,17 @@ const timeline = [
         Долго работала с чаем: прошла курсы чайных мастеров, проводила чайные церемонии. Чай научил
         меня не спешить и прислушиваться к вкусу.
       </p>
-      <div class="story-photos">
-        <figure>
-          <Picture
-            src={elenaTable1}
-            alt="Елена за столом с тортом и чашками с чаем"
-            widths={[320, 480, 700]}
-            sizes="(min-width: 700px) 320px, 100vw"
-            formats={['avif', 'webp']}
-            class="story-img"
-          />
-          <figcaption>Елена за работой</figcaption>
-        </figure>
-        <figure>
-          <Picture
-            src={elenaTable2}
-            alt="Елена улыбается рядом с тортом за праздничным столом"
-            widths={[320, 480, 700]}
-            sizes="(min-width: 700px) 320px, 100vw"
-            formats={['avif', 'webp']}
-            class="story-img"
-          />
-          <figcaption>Торт к чаю</figcaption>
-        </figure>
-      </div>
+      <figure class="story-photo">
+        <Picture
+          src={elenaTeaCeremony}
+          alt="Елена проводит чайную церемонию за чайным столом со свечами"
+          widths={[320, 480, 604]}
+          sizes="(min-width: 700px) 30rem, 100vw"
+          formats={['avif', 'webp']}
+          class="story-img"
+        />
+        <figcaption>Чайная церемония</figcaption>
+      </figure>
       <p>
         В 2017 году я открыла онлайн raw vegan кафе: готовила сыроедный хлеб, хлебцы, пиццу. Но
         больше всего людей радовали десерты — и я оставила только их. Так появилась Live Sweets.
@@ -211,6 +197,18 @@ const timeline = [
         До открытия кафе долго работала с чаем: чайные мастера, чайные церемонии; училась у
         raw-кондитеров и мастера шоколада. Участница клуба «Вкус здоровья».
       </p>
+      <div
+        class="video"
+        data-video
+        data-src="https://rutube.ru/play/embed/be10c4fa815bd45a74676c8e85f02e7d"
+      >
+        <p>
+          Сюжет ГТРК «Краснодар» с чизкейком «Клубника со сливками» загрузится только по нажатию.
+        </p>
+        <button type="button" class="btn btn-secondary" data-video-load>
+          Смотреть сюжет ГТРК «Краснодар»
+        </button>
+      </div>
     </div>
   </section>
 
@@ -227,6 +225,20 @@ const timeline = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  for (const video of document.querySelectorAll<HTMLElement>('[data-video]')) {
+    video.querySelector('[data-video-load]')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = video.dataset.src!;
+      iframe.title = 'Сюжет ГТРК «Краснодар» о raw-десертах';
+      iframe.loading = 'lazy';
+      iframe.allowFullscreen = true;
+      video.replaceChildren(iframe);
+      video.dataset.loaded = 'true';
+    });
+  }
+</script>
 
 <style>
   .about-hero {
@@ -251,22 +263,15 @@ const timeline = [
   .narrow {
     max-width: 52rem;
   }
-  .story-photos {
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  .story-photo {
+    max-width: 30rem;
     margin: 1.5rem 0;
   }
-  .story-photos figure {
-    margin: 0;
-  }
-  .story-photos :global(.story-img) {
+  .story-photo :global(.story-img) {
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
     border-radius: var(--radius-card);
   }
-  .story-photos figcaption {
+  .story-photo figcaption {
     margin-top: 0.5rem;
     font-size: var(--text-small);
     color: var(--color-text-muted);
@@ -358,6 +363,28 @@ const timeline = [
   .ingredient-grid p {
     margin: 0;
     font-size: var(--text-small);
+  }
+  .video {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-align: center;
+  }
+  .video[data-loaded] {
+    padding: 0;
+    overflow: hidden;
+  }
+  .video :global(iframe) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
   }
   .timeline {
     margin: 1.5rem 0;

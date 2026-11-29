@@ -194,7 +194,7 @@ Contradictions found in the Telegram data:
 - **Horizontal photos will be produced by AI-extending vertical photos [Client]**, following the rules in the horizontal shots spreadsheet: the dessert and Elena's face and hands must not be altered; check small details after extending; every wide photo must still crop to 4:5 for mobile.
 - Required sizes: from 2400 px wide for first screens and backgrounds, from 1600 px for other wide images, from 1600 px on the long side for vertical and square images **[Source]**.
 - Do not use the 2023 photos on dark slate. Crop out or replace shots with a black-gloved hand **[Source]**.
-- Rutube video from GTRK Krasnodar may be embedded on About; permission to embed: **[Open]**.
+- The GTRK «Краснодар» segment (cheesecake «Клубника со сливками») is embedded on About with a click-to-load widget **[Client]** (owner instruction of 2026-11-29).
 
 ## Hosting, domain, maintenance
 
@@ -239,6 +239,6 @@ Each question lists what it blocks. Remove a question once it is answered, and m
 | 6   | Legal details after self-employment registration                                                                                     | Footer                                          |
 | 7   | Domain; final hosting provider                                                                                                       | Launch                                          |
 | 8   | Yandex Metrica: yes or no                                                                                                            | `/privacy`, cookie notice                       |
-| 9   | Original photos and videos; AI-extended horizontal photos; review screenshots; certificate scans; permission to embed the GTRK video | Media, About, Reviews                           |
+| 9   | Original photos and videos; AI-extended horizontal photos; review screenshots; certificate scans                                     | Media, About, Reviews                           |
 | 10  | Courses: payment service; how students get the content without accounts                                                              | Future only; does not block v1                  |
 | 11  | Elena confirms the 25 draft catalog items, adds the missing ones; status of 2024–early 2025 items (e.g. coconut balls on erythritol) | Launch; removes the "Черновик" notice           |

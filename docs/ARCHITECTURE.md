@@ -132,7 +132,7 @@ Static text and a Telegram channel link on the home page. No stock data in the r
 ### Third-party embeds
 
 - **Yandex map** (implemented): loads only after a click on "Показать карту"; "Построить маршрут" links to Yandex Maps. The iframe uses the Yandex map widget URL `yandex.ru/map-widget/v1/?text=…`. **Not verified** against official documentation or terms. Replace it with the Map Constructor embed code before launch, and check the terms.
-- **Rutube video** (_planned_): the same click-to-load approach.
+- **Rutube video** (implemented, owner instruction of 2026-11-29): the GTRK «Краснодар» segment on About, the same click-to-load approach.
 - **Yandex Metrica**: not installed until the client decides. If enabled, add it in the base layout together with `/privacy` and a cookie notice.
 
 ### Video (_planned_)
@@ -197,7 +197,7 @@ Note: Astro 7 allows only one `astro preview` per project. Stop any other previe
 | 5   | Dessert pages: composition, labels, storage exception, related desserts, draft notice                           | `tests/e2e/pages.spec.ts`                                                                                                                 |
 | 6   | Agreed values: price per kg, 2017, Krasnodar-only delivery, no "В наличии" label/filter, Telegram link          | `tests/e2e/pages.spec.ts`, `tests/e2e/menu.spec.ts`                                                                                       |
 | 7   | SEO: title, description, no Metrica                                                                             | `tests/e2e/pages.spec.ts`. Sitemap: not tested (needs `SITE_URL`)                                                                         |
-| 8   | Third-party embeds load only on click                                                                           | `tests/e2e/pages.spec.ts` (map). Embed failure path and Rutube: not yet                                                                   |
+| 8   | Third-party embeds load only on click                                                                           | `tests/e2e/pages.spec.ts` (map, Rutube video). Embed failure path: not yet                                                                |
 | 9   | Accessibility: axe on home, menu, dessert page, order, about, open dialog                                       | `tests/e2e/a11y.spec.ts` (waits for reveal animations to finish). Manual check at 360 px and desktop: done with screenshots on 2026-11-19 |
 | 10  | Home page blocks and About page render with agreed copy, links and SEO                                          | `tests/e2e/pages.spec.ts`                                                                                                                 |
 | 11  | Before release: full suite, real-phone walk-through, Lighthouse                                                 | Not run                                                                                                                                   |
