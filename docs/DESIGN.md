@@ -84,6 +84,8 @@ Raleway from the client's original wish list is **not used**: the approved conce
 - Header logo: text placeholder "Live Sweets" in the heading font. Favicon: a terracotta "LS" placeholder.
 - Home first screen: until AI-extended wide photos are ready, three vertical photos are composed on a bamboo background, as the concept allows for missing wide photos.
 - Home block «Знакомьтесь, Елена» and the About page first screen use the AI-extended horizontal photo of Elena at the table (`src/assets/elena-wide.jpg`, 2400 px). The About history uses the tea ceremony photo (604×403).
+- Reading measure: prose containers use `.narrow` (44rem in `global.css`, ~74 characters in Lora). Display h1 line-height is 1.25 so wrapped headlines keep room; body copy wraps with `text-wrap: pretty`.
+- Browser surfaces are themed from the palette: text selection is terracotta (`::selection`), scrollbars use bamboo-on-tablecloth colors.
 - The home block «От сада до десерта» has no garden photo yet; it is a plain section on the background, without a photo background.
 - Pen drawings, linen texture, sprig dividers and their draw-on animation are **not implemented yet**: the drawings do not exist.
 - Mobile layouts, the menu, the dessert page, the home page blocks and the dialog were built from these rules and need the client's review.
