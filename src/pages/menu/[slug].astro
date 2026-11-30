@@ -40,35 +40,62 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
     </nav>
 
     <div class="top">
-      <div class="gallery">
-        {d.photos.map((photo, i) => (
-          <Picture
-            src={photo}
-            alt={i === 0 ? d.photoAlt : `${d.name}, фото ${i + 1}`}
-            widths={[400, 600]}
-            sizes={i === 0 ? '(min-width: 900px) 560px, 100vw' : '(min-width: 900px) 270px, 50vw'}
-            formats={['avif', 'webp']}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            fetchpriority={i === 0 ? 'high' : 'auto'}
-            class="photo"
-            pictureAttributes={{ class: i === 0 ? 'cell cell-main' : 'cell' }}
-          />
-        ))}
-        {videoPoster && (
-          <div class="cell cell-video" data-video data-src={d.video}>
-            <button
-              type="button"
-              class="video-btn"
-              style={`background-image: url('${videoPoster.src}')`}
-              data-video-load
-              aria-label={`Смотреть видео: ${d.name}`}
-            >
-              <svg class="play" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
-                <circle cx="28" cy="28" r="27" fill="var(--color-bg)" />
-                <path d="M23 18l16 10-16 10z" fill="var(--color-accent)" />
-              </svg>
-              <span class="video-hint">Видео загрузится после нажатия</span>
-            </button>
+      <div class="gallery" data-gallery>
+        <div class="main">
+          {d.photos.map((photo, i) => (
+            <Picture
+              src={photo}
+              alt={i === 0 ? d.photoAlt : `${d.name}, фото ${i + 1}`}
+              widths={[400, 600]}
+              sizes="(min-width: 900px) 560px, 100vw"
+              formats={['avif', 'webp']}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              class="photo"
+              pictureAttributes={{
+                class: `main-slot${i === 0 ? ' is-active' : ''}`,
+                'data-photo': i,
+              }}
+            />
+          ))}
+        </div>
+        {(d.photos.length > 1 || d.video) && (
+          <div class="strip">
+            {d.photos.map((photo, i) => (
+              <button
+                type="button"
+                class="thumb"
+                data-photo={i}
+                aria-label={`Показать фото ${i + 1}: ${d.name}`}
+              >
+                <Picture
+                  src={photo}
+                  alt=""
+                  widths={[140, 280]}
+                  sizes="(min-width: 900px) 140px, 22vw"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                  class="photo"
+                />
+              </button>
+            ))}
+            {videoPoster && (
+              <div class="thumb cell-video" data-video data-src={d.video}>
+                <button
+                  type="button"
+                  class="video-btn"
+                  style={`background-image: url('${videoPoster.src}')`}
+                  data-video-load
+                  aria-label={`Смотреть видео: ${d.name}`}
+                >
+                  <svg class="play" width="40" height="40" viewBox="0 0 56 56" aria-hidden="true">
+                    <circle cx="28" cy="28" r="27" fill="var(--color-bg)" />
+                    <path d="M23 18l16 10-16 10z" fill="var(--color-accent)" />
+                  </svg>
+                  <span class="video-hint">Видео</span>
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -172,6 +199,27 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
 </BaseLayout>
 
 <script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const mains = [...gallery.querySelectorAll<HTMLElement>('.main-slot')];
+    const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('.thumb[data-photo]')];
+    const count = mains.length;
+    let current = 0;
+    const render = () => {
+      mains.forEach((el, i) => el.classList.toggle('is-active', i === current));
+      thumbs.forEach((el, i) => {
+        const isNext = i === (current + 1) % count || i === (current + 2) % count;
+        el.hidden = i === current || !isNext;
+      });
+    };
+    thumbs.forEach((el, i) =>
+      el.addEventListener('click', () => {
+        current = i;
+        render();
+      }),
+    );
+    render();
+  }
+
   for (const video of document.querySelectorAll<HTMLElement>('[data-video]')) {
     video.querySelector('[data-video-load]')?.addEventListener('click', () => {
       const el = document.createElement('video');
@@ -198,9 +246,9 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
     align-items: start;
   }
   .gallery {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.75rem;
-    grid-template-columns: 1fr 1fr;
   }
   .gallery :global(.photo) {
     width: 100%;
@@ -208,13 +256,42 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
     object-fit: cover;
     border-radius: var(--radius-card);
   }
-  .gallery :global(.cell-main) {
-    grid-column: 1 / -1;
+  .gallery .main {
+    display: grid;
+  }
+  .gallery :global(.main-slot) {
+    display: none;
+    grid-area: 1 / 1;
+  }
+  .gallery :global(.main-slot.is-active) {
+    display: block;
+  }
+  .gallery .strip {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .gallery .strip:not(:has(*:not([hidden]))) {
+    display: none;
+  }
+  .gallery .thumb {
+    flex: 0 0 auto;
+    width: calc((100% - 1.5rem) / 4);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .gallery .thumb:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .gallery .thumb:hover :global(.photo) {
+    filter: brightness(0.95);
   }
   .gallery .cell-video {
     aspect-ratio: 4 / 5;
-    border-radius: var(--radius-card);
-    overflow: hidden;
   }
   .gallery .video-btn {
     position: relative;
@@ -222,10 +299,10 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     width: 100%;
     height: 100%;
-    padding: 1rem;
+    padding: 0.5rem;
     border: 0;
     border-radius: inherit;
     background-color: var(--color-surface);
@@ -247,15 +324,16 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
   .gallery .video-btn:focus-visible::before {
     background: rgb(59 42 32 / 0.55);
   }
+  .gallery .video-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
   .gallery .video-btn > * {
     position: relative;
   }
   .gallery .play {
     border-radius: var(--radius-pill);
     box-shadow: var(--shadow-soft);
-  }
-  .gallery .video-hint {
-    max-width: 12rem;
   }
   .gallery :global(video) {
     display: block;

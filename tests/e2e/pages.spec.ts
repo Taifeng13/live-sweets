@@ -41,14 +41,21 @@ test.describe('dessert pages', () => {
     await expect(page.getByRole('heading', { name: 'Вам может понравиться' })).toBeVisible();
   });
 
-  test('gallery shows every photo and a video cell that loads the mp4 only on click', async ({
+  test('gallery shows a main photo, two thumbnails and a video cell that loads the mp4 only on click', async ({
     page,
   }) => {
     const requests: string[] = [];
     page.on('request', (r) => requests.push(r.url()));
     await page.goto('/menu/krasny-barhat');
-    await expect(page.locator('.gallery .cell')).toHaveCount(4); // 3 photos + 1 video cell
-    await expect(page.locator('.gallery img')).toHaveCount(3);
+    await expect(page.locator('.main-slot.is-active')).toHaveAttribute('data-photo', '0');
+    const thumbs = page.locator('.strip .thumb[data-photo]');
+    await expect(thumbs.filter({ visible: true })).toHaveCount(2);
+    // clicking a thumbnail moves it to the main slot
+    await page.locator('.strip .thumb[data-photo="2"]').click();
+    await expect(page.locator('.main-slot.is-active')).toHaveAttribute('data-photo', '2');
+    await expect(page.locator('.strip .thumb[data-photo="0"]')).toBeVisible();
+    await expect(page.locator('.strip .thumb[data-photo="1"]')).toBeVisible();
+    // the video file loads only after clicking the video cell
     const video = page.locator('[data-video]');
     await expect(video).toBeVisible();
     await page.waitForLoadState('networkidle');
@@ -56,6 +63,14 @@ test.describe('dessert pages', () => {
     await page.getByRole('button', { name: 'Смотреть видео: Красный бархат' }).click();
     await expect(video).toHaveAttribute('data-loaded', 'true');
     await expect(video.locator('video')).toHaveAttribute('src', '/video/krasny-barhat.mp4');
+  });
+
+  test('desserts with many photos still show only two thumbnails', async ({ page }) => {
+    await page.goto('/menu/morkovny');
+    await expect(page.locator('.main-slot.is-active')).toHaveAttribute('data-photo', '0');
+    await expect(page.locator('.strip .thumb[data-photo]').filter({ visible: true })).toHaveCount(
+      2,
+    );
   });
 
   test('dessert without a video has no video cell', async ({ page }) => {
