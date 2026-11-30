@@ -40,6 +40,28 @@ test.describe('dessert pages', () => {
     await page.goto('/menu/praga');
     await expect(page.getByRole('heading', { name: 'Вам может понравиться' })).toBeVisible();
   });
+
+  test('gallery shows every photo and a video cell that loads the mp4 only on click', async ({
+    page,
+  }) => {
+    const requests: string[] = [];
+    page.on('request', (r) => requests.push(r.url()));
+    await page.goto('/menu/krasny-barhat');
+    await expect(page.locator('.gallery .cell')).toHaveCount(4); // 3 photos + 1 video cell
+    await expect(page.locator('.gallery img')).toHaveCount(3);
+    const video = page.locator('[data-video]');
+    await expect(video).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    expect(requests.filter((u) => u.includes('.mp4'))).toHaveLength(0);
+    await page.getByRole('button', { name: 'Смотреть видео: Красный бархат' }).click();
+    await expect(video).toHaveAttribute('data-loaded', 'true');
+    await expect(video.locator('video')).toHaveAttribute('src', '/video/krasny-barhat.mp4');
+  });
+
+  test('dessert without a video has no video cell', async ({ page }) => {
+    await page.goto('/menu/praga');
+    await expect(page.locator('[data-video]')).toHaveCount(0);
+  });
 });
 
 test.describe('agreed content values and SEO', () => {

@@ -25,7 +25,15 @@ ingredients:
 sweeteners: [dates, chicorySyrup]
 allergens: [almond, pecan, cashew, pistachio]
 price: { type: perKg }
-photos: [../../assets/desserts/morkovny-1.jpg, ../../assets/desserts/morkovny-2.jpg]
+photos:
+  [
+    ../../assets/desserts/morkovny-1.jpg,
+    ../../assets/desserts/morkovny-2.jpg,
+    ../../assets/desserts/morkovny-3.jpg,
+    ../../assets/desserts/morkovny-4.jpg,
+    ../../assets/desserts/morkovny-5.jpg,
+  ]
+video: /video/morkovny.mp4
 photoAlt: Морковный торт с кремом и морковками из крема
 order: 50
 source:

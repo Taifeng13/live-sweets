@@ -50,6 +50,8 @@ export const dessertFields = z.object({
     })
     .optional(),
   storage: z.enum(['standard', 'noFreeze', 'keepFrozen']).default('standard'),
+  /** Local video file from public/, shown in the gallery and loaded on user click. */
+  video: z.string().startsWith('/video/').optional(),
   photoAlt: z.string().min(1),
   order: z.number().int().default(100),
   published: z.boolean().default(true),

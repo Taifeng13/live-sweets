@@ -24,7 +24,13 @@ ingredients:
 sweeteners: [dates, chicorySyrup]
 allergens: [almond, cashew, soy]
 price: { type: perKg }
-photos: [../../assets/desserts/krasny-barhat-1.jpg]
+photos:
+  [
+    ../../assets/desserts/krasny-barhat-1.jpg,
+    ../../assets/desserts/krasny-barhat-2.jpg,
+    ../../assets/desserts/krasny-barhat-3.jpg,
+  ]
+video: /video/krasny-barhat.mp4
 photoAlt: Торт Красный бархат с малиновой обсыпкой
 order: 40
 source:

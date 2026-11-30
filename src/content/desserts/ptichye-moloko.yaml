@@ -23,7 +23,13 @@ allergens: [almond, cashew]
 labels: [fasting]
 storage: noFreeze
 price: { type: perKg }
-photos: [../../assets/desserts/ptichye-moloko-1.jpg]
+photos:
+  [
+    ../../assets/desserts/ptichye-moloko-1.jpg,
+    ../../assets/desserts/ptichye-moloko-2.jpg,
+    ../../assets/desserts/ptichye-moloko-3.jpg,
+  ]
+video: /video/ptichye-moloko.mp4
 photoAlt: Торт Птичье молоко с шоколадной глазурью и цветами из крема
 order: 20
 source:

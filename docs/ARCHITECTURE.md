@@ -132,12 +132,19 @@ Static text and a Telegram channel link on the home page. No stock data in the r
 ### Third-party embeds
 
 - **Yandex map** (implemented): loads only after a click on "Показать карту"; "Построить маршрут" links to Yandex Maps. The iframe uses the Yandex map widget URL `yandex.ru/map-widget/v1/?text=…`. **Not verified** against official documentation or terms. Replace it with the Map Constructor embed code before launch, and check the terms.
-- **Rutube video** (implemented, owner instruction of 2026-11-29): the GTRK «Краснодар» segment on About, the same click-to-load approach.
-- **Yandex Metrica**: not installed until the client decides. If enabled, add it in the base layout together with `/privacy` and a cookie notice.
 
-### Video (_planned_)
+### Video
 
-Short self-hosted MP4 loops (H.264, muted), compressed, with a poster image and `preload="none"` except for first-screen video. Rutube for the long TV segment.
+- **Dessert gallery videos** (implemented, owner instruction of 2026-11-30): self-hosted MP4 files
+  in `public/video/<slug>.mp4`, linked from the dessert's `video` field. The gallery shows a
+  click-to-load cell (poster = first dessert photo); the file starts downloading only after the
+  click, then plays with controls. Sources: the owner's local archive of the Telegram channel
+  photos/videos, matched to catalog desserts visually. Files are not re-compressed (no ffmpeg on
+  the dev machine), ~3–9 MB each.
+- **Rutube video** (implemented, owner instruction of 2026-11-29): the GTRK «Краснодар» segment on
+  About, the same click-to-load approach.
+- _Deferred_: short muted MP4 loops with generated poster frames (`preload="none"`) — requires a
+  video encoder; revisit before launch if the videos feel heavy.
 
 ## Hosting and deployment (conditional)
 
@@ -197,7 +204,7 @@ Note: Astro 7 allows only one `astro preview` per project. Stop any other previe
 | 5   | Dessert pages: composition, labels, storage exception, related desserts, draft notice                           | `tests/e2e/pages.spec.ts`                                                                                                                 |
 | 6   | Agreed values: price per kg, 2017, Krasnodar-only delivery, no "В наличии" label/filter, Telegram link          | `tests/e2e/pages.spec.ts`, `tests/e2e/menu.spec.ts`                                                                                       |
 | 7   | SEO: title, description, no Metrica                                                                             | `tests/e2e/pages.spec.ts`. Sitemap: not tested (needs `SITE_URL`)                                                                         |
-| 8   | Third-party embeds load only on click                                                                           | `tests/e2e/pages.spec.ts` (map, Rutube video). Embed failure path: not yet                                                                |
+| 8   | Third-party embeds and dessert videos load only on click                                                        | `tests/e2e/pages.spec.ts` (map, Rutube video, dessert gallery mp4). Embed failure path: not yet                                           |
 | 9   | Accessibility: axe on home, menu, dessert page, order, about, open dialog                                       | `tests/e2e/a11y.spec.ts` (waits for reveal animations to finish). Manual check at 360 px and desktop: done with screenshots on 2026-11-19 |
 | 10  | Home page blocks and About page render with agreed copy, links and SEO                                          | `tests/e2e/pages.spec.ts`                                                                                                                 |
 | 11  | Before release: full suite, real-phone walk-through, Lighthouse                                                 | Not run                                                                                                                                   |

@@ -21,6 +21,9 @@ interface Props {
 const { dessert: d, all } = Astro.props;
 const related = relatedDesserts(d, all);
 const og = await getImage({ src: d.photos[0]!, width: 1200, format: 'jpg' });
+const videoPoster = d.video
+  ? await getImage({ src: d.photos[0]!, width: 600, format: 'jpg' })
+  : null;
 const nutritionPer = d.nutrition?.per === 'piece' ? 'на 1 шт.' : 'на 100 г';
 const fmt = (n: number) => n.toLocaleString('ru-RU');
 ---
@@ -51,6 +54,23 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
             pictureAttributes={{ class: i === 0 ? 'cell cell-main' : 'cell' }}
           />
         ))}
+        {videoPoster && (
+          <div class="cell cell-video" data-video data-src={d.video}>
+            <button
+              type="button"
+              class="video-btn"
+              style={`background-image: url('${videoPoster.src}')`}
+              data-video-load
+              aria-label={`Смотреть видео: ${d.name}`}
+            >
+              <svg class="play" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+                <circle cx="28" cy="28" r="27" fill="var(--color-bg)" />
+                <path d="M23 18l16 10-16 10z" fill="var(--color-accent)" />
+              </svg>
+              <span class="video-hint">Видео загрузится после нажатия</span>
+            </button>
+          </div>
+        )}
       </div>
 
       <div class="info">
@@ -151,6 +171,20 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
   )}
 </BaseLayout>
 
+<script>
+  for (const video of document.querySelectorAll<HTMLElement>('[data-video]')) {
+    video.querySelector('[data-video-load]')?.addEventListener('click', () => {
+      const el = document.createElement('video');
+      el.src = video.dataset.src!;
+      el.controls = true;
+      el.autoplay = true;
+      el.playsInline = true;
+      video.replaceChildren(el);
+      video.dataset.loaded = 'true';
+    });
+  }
+</script>
+
 <style>
   .crumbs {
     margin-bottom: 1.5rem;
@@ -176,6 +210,58 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
   }
   .gallery :global(.cell-main) {
     grid-column: 1 / -1;
+  }
+  .gallery .cell-video {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .gallery .video-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    border: 0;
+    border-radius: inherit;
+    background-color: var(--color-surface);
+    background-size: cover;
+    background-position: center;
+    color: var(--color-on-accent);
+    font: inherit;
+    font-size: var(--text-small);
+    text-align: center;
+    cursor: pointer;
+  }
+  .gallery .video-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(59 42 32 / 0.45);
+  }
+  .gallery .video-btn:hover::before,
+  .gallery .video-btn:focus-visible::before {
+    background: rgb(59 42 32 / 0.55);
+  }
+  .gallery .video-btn > * {
+    position: relative;
+  }
+  .gallery .play {
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-soft);
+  }
+  .gallery .video-hint {
+    max-width: 12rem;
+  }
+  .gallery :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .info {
     display: flex;

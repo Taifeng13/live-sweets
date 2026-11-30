@@ -21,7 +21,13 @@ ingredients:
 sweeteners: [dates, jerusalemArtichokeSyrup]
 allergens: [almond, cashew]
 price: { type: perKg }
-photos: [../../assets/desserts/tiramisu-1.jpg]
+photos:
+  [
+    ../../assets/desserts/tiramisu-1.jpg,
+    ../../assets/desserts/tiramisu-2.jpg,
+    ../../assets/desserts/tiramisu-3.jpg,
+  ]
+video: /video/tiramisu.mp4
 photoAlt: Торт тирамису с узором из какао на деревянной доске
 order: 10
 source:
