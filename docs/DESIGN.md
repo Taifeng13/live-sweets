@@ -48,14 +48,14 @@ Proportions: white and linen about 85% of the area, bamboo at most 5–7%. Pink 
 
 ### Typography
 
-| Role                              | Font             | Settings                                                 |
-| --------------------------------- | ---------------- | -------------------------------------------------------- |
-| Headings                          | Playfair Display | 500–600; italic on one or two words; 44–64 px on desktop |
-| Body and interface                | Lora             | 400/500; 17–18 px; line height 1.6                       |
-| Signature "С любовью, Елена" only | Great Vibes      | Never for headings or labels                             |
-| Small overlines                   | Lora             | Uppercase, letter spacing +6%                            |
+| Role                              | Font             | Settings                                                                    |
+| --------------------------------- | ---------------- | --------------------------------------------------------------------------- |
+| Headings                          | Playfair Display | 500–600; italic on one or two words; 44–64 px on desktop; line height 110 % |
+| Body and interface                | Roboto           | 400/500; 17–18 px; line height 120 %                                        |
+| Signature "С любовью, Елена" only | Great Vibes      | Never for headings or labels                                                |
+| Small overlines                   | Roboto           | Uppercase, letter spacing +6%                                               |
 
-Raleway from the client's original wish list is **not used**: the approved concept drops it because of old-style figures in prices. Check Playfair and Lora italics on Russian text during implementation.
+Raleway from the client's original wish list is **not used**: the approved concept drops it because of old-style figures in prices. Check Playfair italics on Russian text during implementation. Body and interface font changed from Lora to Roboto, body line height from 1.6 to 120 % and heading line height to 110 % by the owner's instruction of 2026-12-01.
 
 ### Shapes, depth, spacing
 
@@ -80,11 +80,11 @@ Raleway from the client's original wish list is **not used**: the approved conce
 
 ## Implementation notes
 
-- Tokens are implemented in `src/styles/tokens.css`. Fonts are loaded through Astro's Fonts API: Playfair Display, Lora, Great Vibes.
+- Tokens are implemented in `src/styles/tokens.css`. Fonts are loaded through Astro's Fonts API: Playfair Display, Roboto, Great Vibes.
 - Header logo: text placeholder "Live Sweets" in the heading font. Favicon: a terracotta "LS" placeholder.
 - Home first screen: until AI-extended wide photos are ready, three vertical photos are composed on a bamboo background, as the concept allows for missing wide photos.
 - Home block «Знакомьтесь, Елена» and the About page first screen use the AI-extended horizontal photo of Elena at the table (`src/assets/elena-wide.jpg`, 2400 px). The About history uses the tea ceremony photo (604×403).
-- Reading measure: prose containers use `.narrow` (44rem in `global.css`, ~74 characters in Lora). Display h1 line-height is 1.25 so wrapped headlines keep room; body copy wraps with `text-wrap: pretty`.
+- Reading measure: prose containers use `.narrow` (44rem in `global.css`). Body copy wraps with `text-wrap: pretty` and uses `--leading-body` (120 %); headings use 110 %.
 - Browser surfaces are themed from the palette: text selection is terracotta (`::selection`), scrollbars use bamboo-on-tablecloth colors.
 - The home block «От сада до десерта» has no garden photo yet; it is a plain section on the background, without a photo background.
 - Pen drawings, linen texture, sprig dividers and their draw-on animation are **not implemented yet**: the drawings do not exist.

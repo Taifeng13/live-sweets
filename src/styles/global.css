@@ -35,14 +35,12 @@ h2,
 h3 {
   font-family: var(--font-heading-stack);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.1;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
 h1 {
   font-size: var(--text-h1);
-  /* Room to breathe when the display headline wraps on narrow screens. */
-  line-height: 1.25;
 }
 h2 {
   font-size: var(--text-h2);
@@ -89,7 +87,7 @@ a:hover {
   padding-inline: var(--gutter);
 }
 
-/* Prose measure for reading pages and long text blocks (~74 chars in Lora). */
+/* Prose measure for reading pages and long text blocks. */
 .narrow {
   max-width: 44rem;
 }

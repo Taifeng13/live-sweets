@@ -24,13 +24,13 @@ export default defineConfig({
       fallbacks: ['Georgia', 'serif'],
     },
     {
-      name: 'Lora',
+      name: 'Roboto',
       cssVariable: '--font-body',
       provider: fontProviders.fontsource(),
       weights: [400, 500],
       styles: ['normal', 'italic'],
       subsets: ['latin', 'cyrillic'],
-      fallbacks: ['Georgia', 'serif'],
+      fallbacks: ['Arial', 'sans-serif'],
     },
     {
       name: 'Great Vibes',
