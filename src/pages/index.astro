@@ -12,9 +12,7 @@ import { categories, type Category } from '../data/taxonomy';
 import { formatRub } from '../lib/dessert-rules';
 import { getDesserts, groupByCategory, type Dessert } from '../lib/catalog';
 import { serializeFilterState } from '../lib/menu-filter';
-import heroMain from '../assets/desserts/malina-slivki-1.jpg';
-import heroSide1 from '../assets/desserts/praga-2.jpg';
-import heroSide2 from '../assets/desserts/tiramisu-1.jpg';
+import heroPhoto from '../assets/hero-main.png';
 import elenaWide from '../assets/elena-wide.jpg';
 import cutCloseup from '../assets/desserts/pancho-2.jpg';
 
@@ -148,36 +146,17 @@ const rawCards = [
           </a>
         </div>
       </div>
-      <!-- Vertical photos side by side until AI-extended wide photos are ready (docs/DESIGN.md). -->
+      <!-- Full-width photo bleeding to the right screen edge, per the approved concept (docs/DESIGN.md). -->
       <div class="hero-photos">
         <Picture
-          src={heroMain}
-          alt="Торт с малиной и сливками, украшенный бутонами роз"
-          widths={[400, 600]}
-          sizes="(min-width: 900px) 34vw, 60vw"
+          src={heroPhoto}
+          alt="Торт с жёлтым кремом и дольками персика, украшенный ягодами физалиса, рядом глиняный чайник и пиала"
+          widths={[600, 900, 1200]}
+          sizes="(min-width: 900px) 44vw, 100vw"
           formats={['avif', 'webp']}
           loading="eager"
           fetchpriority="high"
           class="hero-photo"
-          pictureAttributes={{ class: 'hero-cell hero-main' }}
-        />
-        <Picture
-          src={heroSide1}
-          alt="Кусочки торта Прага в разрезе"
-          widths={[300, 500]}
-          sizes="(min-width: 900px) 20vw, 40vw"
-          formats={['avif', 'webp']}
-          class="hero-photo"
-          pictureAttributes={{ class: 'hero-cell' }}
-        />
-        <Picture
-          src={heroSide2}
-          alt="Торт тирамису с узором из какао"
-          widths={[300, 500]}
-          sizes="(min-width: 900px) 20vw, 40vw"
-          formats={['avif', 'webp']}
-          class="hero-photo"
-          pictureAttributes={{ class: 'hero-cell' }}
         />
       </div>
     </div>
@@ -387,8 +366,11 @@ const rawCards = [
   .hero-grid {
     display: grid;
     gap: 2rem;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     align-items: center;
+  }
+  .hero {
+    overflow-x: clip;
   }
   .lead {
     max-width: 34rem;
@@ -401,28 +383,13 @@ const rawCards = [
     margin-top: 1.5rem;
   }
   .hero-photos {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: 1.4fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    padding: 0.75rem;
-    border-radius: var(--radius-card);
-    background: var(--color-surface-strong);
-  }
-  .hero-photos :global(.hero-cell) {
-    min-height: 0;
-  }
-  .hero-photos :global(.hero-main) {
-    grid-row: 1 / 3;
+    /* Bleed to the right screen edge: past the container gutter on wide screens. */
+    margin-right: calc(-1 * max(var(--gutter), (100vw - var(--content-width)) / 2 + var(--gutter)));
   }
   .hero-photos :global(.hero-photo) {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 12px;
-  }
-  .hero-photos {
-    aspect-ratio: 5 / 4;
+    height: auto;
   }
   .facts {
     display: grid;
@@ -670,6 +637,9 @@ const rawCards = [
     .raw-grid,
     .elena-grid {
       grid-template-columns: 1fr;
+    }
+    .hero-photos {
+      margin-right: 0;
     }
     .raw-photo {
       order: -1;

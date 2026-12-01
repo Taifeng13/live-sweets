@@ -76,13 +76,13 @@ Raleway from the client's original wish list is **not used**: the approved conce
 
 - Warm white balance shift so grey-white walls read warm-light. Moderate saturation, so raspberry tones do not dominate.
 - Crops 4:5 and 1:1, dessert centered. Keep the bamboo board at the bottom of the frame.
-- Wide photos are AI-extended per `docs/REQUIREMENTS.md`, "Media". If a wide photo is missing, compose two or three vertical photos side by side on a bamboo or linen background.
+- Wide photos are AI-extended per `docs/REQUIREMENTS.md`, "Media". The home first screen uses a single owner-provided horizontal photo instead of a composition (see Implementation notes).
 
 ## Implementation notes
 
 - Tokens are implemented in `src/styles/tokens.css`. Fonts are loaded through Astro's Fonts API: Playfair Display, Roboto, Great Vibes.
 - Header logo: text placeholder "Live Sweets" in the heading font. Favicon: a terracotta "LS" placeholder.
-- Home first screen: until AI-extended wide photos are ready, three vertical photos are composed on a bamboo background, as the concept allows for missing wide photos.
+- Home first screen: a single horizontal photo (`src/assets/hero-main.png`, the owner's «Заглавное фото-2» of 2026-12-01) on the right, bleeding to the right screen edge, no frame or background pad — per the approved reference `Концепции/GPT/1.png`. Replaces the interim composition of three vertical photos on a bamboo background.
 - Home block «Знакомьтесь, Елена» and the About page first screen use the AI-extended horizontal photo of Elena at the table (`src/assets/elena-wide.jpg`, 2400 px). The About history uses the tea ceremony photo (604×403).
 - Reading measure: prose containers use `.narrow` (44rem in `global.css`). Body copy wraps with `text-wrap: pretty` and uses `--leading-body` (120 %); headings use 110 %.
 - Browser surfaces are themed from the palette: text selection is terracotta (`::selection`), scrollbars use bamboo-on-tablecloth colors.
