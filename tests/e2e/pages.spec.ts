@@ -89,6 +89,25 @@ test.describe('dessert pages', () => {
   });
 });
 
+test.describe('menu dessert cards', () => {
+  test('order buttons stay at the right edge of the card, even on a wrapped row', async ({
+    page,
+  }) => {
+    await page.goto('/menu');
+    const cards = page.locator('[data-dessert-card]');
+    await expect(cards.first()).toBeVisible();
+    const count = await cards.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+      const buy = await cards.nth(i).locator('.buy').boundingBox();
+      const btn = await cards.nth(i).getByRole('link', { name: 'Заказать' }).boundingBox();
+      expect(buy).not.toBeNull();
+      expect(btn).not.toBeNull();
+      expect(Math.abs(buy!.x + buy!.width - (btn!.x + btn!.width))).toBeLessThanOrEqual(2);
+    }
+  });
+});
+
 test.describe('agreed content values and SEO', () => {
   test('home page shows agreed facts and the Telegram link', async ({ page }) => {
     await page.goto('/');
