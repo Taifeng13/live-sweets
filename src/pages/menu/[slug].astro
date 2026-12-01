@@ -58,6 +58,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
               }}
             />
           ))}
+          {d.video && <div class="main-slot main-video" data-video-slot />}
         </div>
         {(d.photos.length > 1 || d.video) && (
           <div class="strip">
@@ -80,12 +81,16 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
               </button>
             ))}
             {videoPoster && (
-              <div class="thumb cell-video" data-video data-src={d.video}>
+              <div
+                class="thumb cell-video"
+                data-video
+                data-src={d.video}
+                data-video-title={`Видео: ${d.name}`}
+              >
                 <button
                   type="button"
                   class="video-btn"
                   style={`background-image: url('${videoPoster.src}')`}
-                  data-video-load
                   aria-label={`Смотреть видео: ${d.name}`}
                 >
                   <svg class="play" width="40" height="40" viewBox="0 0 56 56" aria-hidden="true">
@@ -200,36 +205,58 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
 
 <script>
   for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
-    const mains = [...gallery.querySelectorAll<HTMLElement>('.main-slot')];
+    const mains = [...gallery.querySelectorAll<HTMLElement>('.main-slot[data-photo]')];
+    const mainVideo = gallery.querySelector<HTMLElement>('[data-video-slot]');
+    const videoCell = gallery.querySelector<HTMLElement>('.cell-video');
     const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('.thumb[data-photo]')];
     const count = mains.length;
     let current = 0;
+    let videoActive = false;
+    let videoEl: HTMLVideoElement | null = null;
+
     const render = () => {
-      mains.forEach((el, i) => el.classList.toggle('is-active', i === current));
+      mains.forEach((el, i) => el.classList.toggle('is-active', !videoActive && i === current));
+      if (mainVideo && videoCell) {
+        mainVideo.classList.toggle('is-active', videoActive);
+        videoCell.hidden = videoActive;
+        if (videoEl) {
+          const host = videoActive ? mainVideo : videoCell;
+          if (videoEl.parentElement !== host) host.replaceChildren(videoEl);
+          if (videoActive) void videoEl.play().catch(() => {});
+          else videoEl.pause();
+        }
+      }
       thumbs.forEach((el, i) => {
-        const isNext = i === (current + 1) % count || i === (current + 2) % count;
-        el.hidden = i === current || !isNext;
+        const next1 = (current + 1) % count;
+        const next2 = (current + 2) % count;
+        const inStrip = videoActive
+          ? i === current || i === next1 || i === next2
+          : i !== current && (i === next1 || i === next2);
+        el.hidden = !inStrip;
       });
     };
+
     thumbs.forEach((el, i) =>
       el.addEventListener('click', () => {
         current = i;
+        videoActive = false;
         render();
       }),
     );
-    render();
-  }
 
-  for (const video of document.querySelectorAll<HTMLElement>('[data-video]')) {
-    video.querySelector('[data-video-load]')?.addEventListener('click', () => {
-      const el = document.createElement('video');
-      el.src = video.dataset.src!;
-      el.controls = true;
-      el.autoplay = true;
-      el.playsInline = true;
-      video.replaceChildren(el);
-      video.dataset.loaded = 'true';
+    videoCell?.addEventListener('click', () => {
+      if (!videoEl) {
+        videoEl = document.createElement('video');
+        videoEl.src = videoCell.dataset.src!;
+        videoEl.controls = true;
+        videoEl.playsInline = true;
+        videoEl.setAttribute('aria-label', videoCell.dataset.videoTitle ?? 'Видео десерта');
+      }
+      videoActive = true;
+      render();
     });
+
+    render();
   }
 </script>
 
@@ -265,6 +292,9 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
   }
   .gallery :global(.main-slot.is-active) {
     display: block;
+  }
+  .gallery :global(.main-video) {
+    aspect-ratio: 4 / 5;
   }
   .gallery .strip {
     display: flex;

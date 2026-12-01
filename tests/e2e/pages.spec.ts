@@ -41,7 +41,7 @@ test.describe('dessert pages', () => {
     await expect(page.getByRole('heading', { name: 'Вам может понравиться' })).toBeVisible();
   });
 
-  test('gallery shows a main photo, two thumbnails and a video cell that loads the mp4 only on click', async ({
+  test('gallery shows a main photo, two thumbnails and a video cell that swaps with the main photo', async ({
     page,
   }) => {
     const requests: string[] = [];
@@ -55,14 +55,24 @@ test.describe('dessert pages', () => {
     await expect(page.locator('.main-slot.is-active')).toHaveAttribute('data-photo', '2');
     await expect(page.locator('.strip .thumb[data-photo="0"]')).toBeVisible();
     await expect(page.locator('.strip .thumb[data-photo="1"]')).toBeVisible();
-    // the video file loads only after clicking the video cell
-    const video = page.locator('[data-video]');
-    await expect(video).toBeVisible();
+    // the video file loads only after clicking the video cell; the video then takes the main slot
+    const videoCell = page.locator('.cell-video');
+    await expect(videoCell).toBeVisible();
     await page.waitForLoadState('networkidle');
     expect(requests.filter((u) => u.includes('.mp4'))).toHaveLength(0);
     await page.getByRole('button', { name: 'Смотреть видео: Красный бархат' }).click();
-    await expect(video).toHaveAttribute('data-loaded', 'true');
-    await expect(video.locator('video')).toHaveAttribute('src', '/video/krasny-barhat.mp4');
+    const mainVideo = page.locator('.main-slot[data-video-slot]');
+    await expect(mainVideo).toHaveClass(/is-active/);
+    await expect(mainVideo.locator('video')).toHaveAttribute('src', '/video/krasny-barhat.mp4');
+    // while the video is in the main slot, the strip shows three photos and no video cell
+    await expect(videoCell).toBeHidden();
+    await expect(thumbs.filter({ visible: true })).toHaveCount(3);
+    // clicking a photo swaps back: the photo becomes main, the video cell returns to the strip
+    await page.locator('.strip .thumb[data-photo="1"]').click();
+    await expect(page.locator('.main-slot.is-active')).toHaveAttribute('data-photo', '1');
+    await expect(videoCell).toBeVisible();
+    await expect(videoCell.locator('video')).toHaveAttribute('src', '/video/krasny-barhat.mp4');
+    await expect(thumbs.filter({ visible: true })).toHaveCount(2);
   });
 
   test('desserts with many photos still show only two thumbnails', async ({ page }) => {

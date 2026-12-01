@@ -136,11 +136,17 @@ Static text and a Telegram channel link on the home page. No stock data in the r
 ### Video
 
 - **Dessert gallery videos** (implemented, owner instruction of 2026-11-30): self-hosted MP4 files
-  in `public/video/<slug>.mp4`, linked from the dessert's `video` field. The gallery shows a
-  click-to-load cell (poster = first dessert photo); the file starts downloading only after the
-  click, then plays with controls. Sources: the owner's local archive of the Telegram channel
-  photos/videos, matched to catalog desserts visually. Files are not re-compressed (no ffmpeg on
-  the dev machine), ~3–9 MB each.
+  in `public/video/<slug>.mp4`, linked from the dessert's `video` field. The gallery strip under the
+  main photo shows thumbnails sized ¼ of the main photo (always two photo thumbnails in a row; the
+  third cell is the video when the dessert has one). Clicking any cell swaps it with the main
+  photo: the clicked photo becomes main and the strip shows the next photos in rotation, while the
+  clicked video moves into the main slot (the file starts downloading only on this click, then
+  plays with controls); the previously main photo returns to the strip. Clicking a photo while the
+  video is main swaps back and pauses the video. The loaded `<video>` element is kept and moved
+  between the slots, so it does not re-download. Without JavaScript the main photo, all thumbnails
+  and the video cell stay visible but do not swap. Sources: the owner's local archive of the
+  Telegram channel photos/videos, matched to catalog desserts visually. Files are not re-compressed
+  (no ffmpeg on the dev machine), ~3–9 MB each.
 - **Rutube video** (implemented, owner instruction of 2026-11-29): the GTRK «Краснодар» segment on
   About, the same click-to-load approach.
 - _Deferred_: short muted MP4 loops with generated poster frames (`preload="none"`) — requires a
