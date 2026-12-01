@@ -34,6 +34,9 @@ export const channels: { id: MessengerId; name: string; url: string }[] = [
 /** Telegram channel: Elena publishes ready desserts there first ("Available now"). */
 export const telegramChannelUrl = 'https://t.me/rawvegan_desert_krd';
 
+/** MAX channel: the same "Available now" publications for MAX subscribers (checked 2026-12-01). */
+export const maxChannelUrl = 'https://max.ru/rawvegan_desert_krd';
+
 export const business = {
   brand: 'Live Sweets',
   tagline: 'Домашняя raw-кондитерская · Краснодар',

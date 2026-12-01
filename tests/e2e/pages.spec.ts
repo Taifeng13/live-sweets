@@ -143,6 +143,9 @@ test.describe('agreed content values and SEO', () => {
     await expect(
       page.locator('#available').getByRole('link', { name: 'Следить за наличием в Telegram' }),
     ).toHaveAttribute('href', 'https://t.me/rawvegan_desert_krd');
+    await expect(
+      page.locator('#available').getByRole('link', { name: 'Следить за наличием в MAX' }),
+    ).toHaveAttribute('href', 'https://max.ru/rawvegan_desert_krd');
     await expect(page.locator('footer')).toContainText('только по Краснодару');
     const channels = page.locator('footer [data-channels] a');
     await expect(channels).toHaveCount(3);

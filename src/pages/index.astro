@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import HowToOrderShort from '../components/HowToOrderShort.astro';
 import ContactsBlock from '../components/ContactsBlock.astro';
-import { business, orderTerms, telegramChannelUrl } from '../data/site';
+import { business, orderTerms, telegramChannelUrl, maxChannelUrl } from '../data/site';
 import { processSteps } from '../data/process';
 import { categories, type Category } from '../data/taxonomy';
 import { formatRub } from '../lib/dessert-rules';
@@ -208,12 +208,17 @@ const rawCards = [
     <div class="container available">
       <h2 id="available-title">В наличии сейчас</h2>
       <p>
-        Готовые десерты, которые можно забрать сегодня, я сразу публикую в Telegram-канале. Там же
-        бывают половинки тортов: на заказ я готовлю только целые.
+        Готовые десерты, которые можно забрать сегодня, я сразу публикую в Telegram-канале и в MAX.
+        Там же бывают половинки тортов: на заказ я готовлю только целые.
       </p>
-      <a class="btn btn-primary" href={telegramChannelUrl} target="_blank" rel="noopener">
-        Следить за наличием в Telegram
-      </a>
+      <div class="actions">
+        <a class="btn btn-primary" href={telegramChannelUrl} target="_blank" rel="noopener">
+          Следить за наличием в Telegram
+        </a>
+        <a class="btn btn-secondary" href={maxChannelUrl} target="_blank" rel="noopener">
+          Следить за наличием в MAX
+        </a>
+      </div>
     </div>
   </section>
 
@@ -409,6 +414,12 @@ const rawCards = [
   }
   .available p {
     max-width: 40rem;
+  }
+  .available .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
   }
   .raw-grid {
     display: grid;
