@@ -1,0 +1,125 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OrderButton from '../components/OrderButton.astro';
+import review01 from '../assets/reviews/review-01.jpg';
+import review02 from '../assets/reviews/review-02.jpg';
+import review03 from '../assets/reviews/review-03.jpg';
+import review04 from '../assets/reviews/review-04.jpg';
+import review05 from '../assets/reviews/review-05.jpg';
+import review06 from '../assets/reviews/review-06.jpg';
+import review07 from '../assets/reviews/review-07.jpg';
+import review08 from '../assets/reviews/review-08.jpg';
+import review09 from '../assets/reviews/review-09.jpg';
+import review10 from '../assets/reviews/review-10.jpg';
+import review11 from '../assets/reviews/review-11.jpg';
+import review12 from '../assets/reviews/review-12.jpg';
+import review13 from '../assets/reviews/review-13.jpg';
+
+// Screenshots of client messages, newest first where the date is visible.
+// Names, avatars and people's photos are blurred; only raw-dessert reviews are used
+// (docs/REQUIREMENTS.md, content rules).
+const reviews = [
+  { img: review01, alt: 'Отзыв: кейки полностью соответствуют внешнему виду по вкусу — 5 звёзд' },
+  { img: review02, alt: 'Отзыв: конфеты восхитительные' },
+  { img: review03, alt: 'Отзыв: конфеты замечательные, очень нежные' },
+  { img: review04, alt: 'Отзыв: торт прекрасен, кедровый орех даёт великолепную ноту' },
+  { img: review05, alt: 'Отзыв: огромная благодарность за тортик, дети были в восторге' },
+  { img: review06, alt: 'Отзыв: raw-пироженки — божественная вкуснятина' },
+  {
+    img: review07,
+    alt: 'Отзыв: тортик на день рождения был безумно вкусным, кокосовые конфеты — отдельный вид наслаждения',
+  },
+  {
+    img: review08,
+    alt: 'Отзыв: съели все сладости, мишленовские рестораны отдыхают по сравнению с вашим рукоделием',
+  },
+  { img: review09, alt: 'Отзыв: божественный, после вашего инжира никакой другой есть не могу' },
+  { img: review10, alt: 'Отзыв: каждое пирожное невероятно вкусное' },
+  { img: review11, alt: 'Отзыв: за прошлые не поблагодарили — они божественные' },
+  { img: review12, alt: 'Отзыв: пирожные божественные, спасибо' },
+  { img: review13, alt: 'Отзыв: спасибо, очень вкусно, пальчики оближешь' },
+];
+---
+
+<BaseLayout
+  title="Отзывы — Live Sweets"
+  description="Отзывы клиентов о raw-десертах Live Sweets: торты, пирожные и конфеты без сахара на заказ в Краснодаре. Скриншоты из переписки, имена скрыты."
+>
+  <div class="container section">
+    <h1>Отзывы</h1>
+    <p class="lead">
+      Скриншоты из переписки с клиентами — без правок текста. Имена и фотографии скрыты.
+    </p>
+
+    <div class="reviews-grid">
+      {reviews.map((r, i) => (
+        <a class="review-item" href={r.img.src}>
+          <Picture
+            src={r.img}
+            alt={r.alt}
+            widths={[360, 608]}
+            sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 100vw"
+            formats={['avif', 'webp']}
+            loading={i < 2 ? 'eager' : 'lazy'}
+            class="shot"
+          />
+        </a>
+      ))}
+    </div>
+
+    <div class="cta">
+      <p>Попробуйте сами — и, может быть, ваш отзыв тоже попадёт сюда.</p>
+      <div class="actions">
+        <OrderButton />
+        <a class="btn btn-secondary" href="/menu">
+          Смотреть меню
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .lead {
+    max-width: 40rem;
+  }
+  .reviews-grid {
+    columns: 3 16rem;
+    column-gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .review-item {
+    display: block;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    line-height: 0;
+  }
+  .review-item:hover {
+    box-shadow: var(--shadow-soft);
+  }
+  .reviews-grid :global(.shot) {
+    width: 100%;
+    height: auto;
+  }
+  .cta {
+    margin-top: 2.5rem;
+    padding: 2rem;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-align: center;
+  }
+  .cta p {
+    margin: 0 0 1rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+</style>

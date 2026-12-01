@@ -2,12 +2,13 @@
 import { business } from '../data/site';
 import OrderButton from './OrderButton.astro';
 
-// Pages that are not built yet (Reviews) are added to the menu when they exist.
+// Site sections; the Reviews page exists (src/pages/reviews.astro).
 const nav = [
   { href: '/menu', label: 'Меню' },
   { href: '/#available', label: 'В наличии' },
   { href: '/about', label: 'Обо мне' },
   { href: '/order', label: 'Как заказать' },
+  { href: '/reviews', label: 'Отзывы' },
   { href: '/#contacts', label: 'Контакты' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';

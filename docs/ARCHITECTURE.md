@@ -86,17 +86,23 @@ src/
     menu/index.astro       # filters, cards by category, occasion cake block
     menu/[slug].astro      # dessert page
     order.astro            # how to order
+    reviews.astro          # anonymized client review screenshots (masonry grid)
   scripts/                 # order-dialog.ts, menu-filters.ts
   styles/                  # tokens.css, global.css
   assets/                  # dessert photos plus Elena's photos (processed at build)
   assets/desserts/         # dessert photos (processed at build)
+  assets/reviews/          # blurred review screenshots (processed at build)
 public/                    # favicon.svg (placeholder), robots.txt
 tests/
   unit/                    # Vitest
   e2e/                     # Playwright + axe
 ```
 
-_Planned_: home block 8 «Отзывы» (reviews carousel) — waits for the review screenshots, see [Deferred decisions](#deferred-decisions); `privacy.astro` (only if analytics is enabled); video embeds.
+_Planned_: home block 8 «Отзывы» (reviews carousel teaser on the home page, linking to /reviews) — the screenshots are ready, the block itself is not built yet; `privacy.astro` (only if analytics is enabled); video embeds.
+
+### Reviews page
+
+`/reviews` (implemented 2026-12-01): a masonry grid of client review screenshots. Rules per `docs/REQUIREMENTS.md`, content rules: screenshots only, raw-dessert reviews only, no comments from fellow confectioners, newest first where the date is visible. Names, avatars and people's photos are blurred before publishing (client-side blur by the developer, 2026-12-01); screenshots with faces of children, non-dessert products (bread crisps, sauce, oil), duplicates and UI noise (keyboard, taxi map) are excluded. Source originals: `Отзывы\` in the client's archive; processed copies: `Отзывы\без имён\`; published copies: `src/assets/reviews/review-01…13.jpg`.
 
 ### Responsibilities
 

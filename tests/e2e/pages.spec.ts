@@ -108,6 +108,31 @@ test.describe('menu dessert cards', () => {
   });
 });
 
+test.describe('reviews page', () => {
+  test('shows anonymized dessert review screenshots and the notice', async ({ page }) => {
+    await page.goto('/reviews');
+    await expect(page).toHaveTitle(/Отзывы — Live Sweets/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Отзывы');
+    await expect(page.getByText('Имена и фотографии скрыты')).toBeVisible();
+    const shots = page.locator('.reviews-grid img');
+    await expect(shots).toHaveCount(13);
+    await expect(shots.first()).toHaveAttribute('alt', /Отзыв/);
+  });
+
+  test('the header and the footer link to it', async ({ page, isMobile }) => {
+    await page.goto('/');
+    if (isMobile) {
+      await page.getByRole('button', { name: 'Меню' }).click();
+    }
+    await page.getByRole('navigation').getByRole('link', { name: 'Отзывы' }).click();
+    await expect(page).toHaveURL(/\/reviews$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Отзывы');
+    await page.goto('/');
+    await page.locator('footer').getByRole('link', { name: 'Отзывы' }).click();
+    await expect(page).toHaveURL(/\/reviews$/);
+  });
+});
+
 test.describe('agreed content values and SEO', () => {
   test('home page shows agreed facts and the Telegram link', async ({ page }) => {
     await page.goto('/');
