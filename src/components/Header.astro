@@ -111,7 +111,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   .nav a {
     color: var(--color-text);
     text-decoration: none;
-    padding-block: 0.5rem;
+    padding-block: 0.8rem; /* ~44px touch/click target */
   }
   .nav a:hover,
   .nav a[aria-current='page'] {
