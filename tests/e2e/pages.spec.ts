@@ -109,11 +109,10 @@ test.describe('menu dessert cards', () => {
 });
 
 test.describe('reviews page', () => {
-  test('shows anonymized dessert review screenshots and the notice', async ({ page }) => {
+  test('shows anonymized dessert review screenshots', async ({ page }) => {
     await page.goto('/reviews');
     await expect(page).toHaveTitle(/Отзывы — Live Sweets/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Отзывы');
-    await expect(page.getByText('Имена и фотографии скрыты')).toBeVisible();
     const shots = page.locator('.reviews-grid img');
     await expect(shots).toHaveCount(13);
     await expect(shots.first()).toHaveAttribute('alt', /Отзыв/);
@@ -147,8 +146,15 @@ test.describe('agreed content values and SEO', () => {
     await expect(page.locator('footer')).toContainText('только по Краснодару');
     const channels = page.locator('footer [data-channels] a');
     await expect(channels).toHaveCount(3);
-    await expect(channels.getByText('ВКонтакте')).toHaveAttribute('href', /^https:\/\/vk\.ru\//);
+    await expect(channels.getByText('ВКонтакте')).toHaveAttribute(
+      'href',
+      'https://vk.ru/rawvegan_desert_krd',
+    );
     await expect(channels.getByText('MAX')).toHaveAttribute('href', /^https:\/\/max\.ru\//);
+    // "Написать Елене" lists the messengers with chat links, including MAX.
+    const chats = page.locator('footer [data-chats] a');
+    await expect(chats.getByText('Telegram')).toHaveAttribute('href', 'https://t.me/elen_raw');
+    await expect(chats.getByText('MAX')).toHaveAttribute('href', /^https:\/\/max\.ru\//);
   });
 
   test('order page shows the agreed payment and cancellation terms', async ({ page }) => {

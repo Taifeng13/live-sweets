@@ -112,10 +112,10 @@ All **[Client]** unless marked otherwise.
 **[Client]**: the footer links to Elena's three channels:
 
 - Telegram: `http://t.me/rawvegan_desert_krd`;
-- VK: `http://vk.ru/rawvegan_desrt_krd`;
+- VK: `http://vk.ru/rawvegan_desert_krd`;
 - MAX: `http://max.ru/rawvegan_desert_krd`.
 
-The VK address is spelled "desrt", unlike the other two; whether that is a typo is **[Open]**. The site uses the `https://` form of these addresses.
+The client's "desrt" spelling in the VK address was a typo: it returns 404, the "desert" spelling works (checked 2026-12-01), and the site uses the corrected `https://` address. For "Написать Елене" the MAX link points to the same MAX channel; only the VK chat link with Elena is still **[Open]**.
 
 ## Pages and blocks
 
@@ -229,16 +229,16 @@ How students get the course content without accounts, and which payment service 
 
 Each question lists what it blocks. Remove a question once it is answered, and move the answer into the relevant section above.
 
-| #   | Question                                                                                                                             | Blocks                                          |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| 1   | Logo (not yet approved)                                                                                                              | Header, footer, favicon; placeholder until then |
-| 2   | VK and MAX chat links with Elena; is "desrt" in the VK channel address a typo?                                                       | Messenger dialog, footer, contacts              |
-| 3   | Cake sizes: does "1 кг, 500 гр" mean 1 kg and 500 g, or 1.5 kg?                                                                      | Cake prices, order request weight               |
-| 4   | Nama price: 400 ₽ per 100 g of cubes, or 400 ₽ per piece? Fudge, bento and seasonal prices                                           | Menu and dessert pages content                  |
-| 5   | Which other agar desserts get "do not freeze" (tiramisu, bento tiramisu, strawberry pastries)?                                       | Dessert pages                                   |
-| 6   | Legal details after self-employment registration                                                                                     | Footer                                          |
-| 7   | Domain; final hosting provider                                                                                                       | Launch                                          |
-| 8   | Yandex Metrica: yes or no                                                                                                            | `/privacy`, cookie notice                       |
-| 9   | Original photos and videos; AI-extended horizontal photos; review screenshots; certificate scans                                     | Media, About, Reviews                           |
-| 10  | Courses: payment service; how students get the content without accounts                                                              | Future only; does not block v1                  |
-| 11  | Elena confirms the 25 draft catalog items, adds the missing ones; status of 2024–early 2025 items (e.g. coconut balls on erythritol) | Launch; removes the "Черновик" notice           |
+| #   | Question                                                                                                                                  | Blocks                                          |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 1   | Logo (not yet approved)                                                                                                                   | Header, footer, favicon; placeholder until then |
+| 2   | VK chat link with Elena (MAX added 2026-12-01, pointing to the MAX channel; the "desrt" typo answered — fixed to "desert")                | Messenger dialog, footer, contacts              |
+| 3   | Cake sizes: does "1 кг, 500 гр" mean 1 kg and 500 g, or 1.5 kg?                                                                           | Cake prices, order request weight               |
+| 4   | Nama price: 400 ₽ per 100 g of cubes, or 400 ₽ per piece? Fudge, bento and seasonal prices                                                | Menu and dessert pages content                  |
+| 5   | Which other agar desserts get "do not freeze" (tiramisu, bento tiramisu, strawberry pastries)?                                            | Dessert pages                                   |
+| 6   | Legal details after self-employment registration                                                                                          | Footer                                          |
+| 7   | Domain; final hosting provider                                                                                                            | Launch                                          |
+| 8   | Yandex Metrica: yes or no                                                                                                                 | `/privacy`, cookie notice                       |
+| 9   | Original photos and videos; AI-extended horizontal photos; certificate scans (review screenshots received 2026-12-01, /reviews published) | Media, About                                    |
+| 10  | Courses: payment service; how students get the content without accounts                                                                   | Future only; does not block v1                  |
+| 11  | Elena confirms the 25 draft catalog items, adds the missing ones; status of 2024–early 2025 items (e.g. coconut balls on erythritol)      | Launch; removes the "Черновик" notice           |

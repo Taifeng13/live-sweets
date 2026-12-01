@@ -20,14 +20,14 @@ export const messengers: Messenger[] = [
     chatUrl: 'https://t.me/elen_raw',
     telegramUsername: 'elen_raw',
   },
-  { id: 'max', name: 'MAX', chatUrl: null }, // open: MAX chat link
+  { id: 'max', name: 'MAX', chatUrl: 'https://max.ru/rawvegan_desert_krd' }, // Elena's MAX channel (checked 2026-12-01); a direct MAX chat link is not provided
 ];
 
 /** Elena's public channels (client answer of 2026-11-23). */
 export const channels: { id: MessengerId; name: string; url: string }[] = [
   { id: 'telegram', name: 'Telegram', url: 'https://t.me/rawvegan_desert_krd' },
-  // The client wrote "desrt" in this link, unlike the other two; confirm before launch.
-  { id: 'vk', name: 'ВКонтакте', url: 'https://vk.ru/rawvegan_desrt_krd' },
+  // The client's "desrt" spelling returned 404; the working address uses "desert" (checked 2026-12-01).
+  { id: 'vk', name: 'ВКонтакте', url: 'https://vk.ru/rawvegan_desert_krd' },
   { id: 'max', name: 'MAX', url: 'https://max.ru/rawvegan_desert_krd' },
 ];
 

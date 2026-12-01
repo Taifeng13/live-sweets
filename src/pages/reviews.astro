@@ -48,9 +48,6 @@ const reviews = [
 >
   <div class="container section">
     <h1>Отзывы</h1>
-    <p class="lead">
-      Скриншоты из переписки с клиентами — без правок текста. Имена и фотографии скрыты.
-    </p>
 
     <div class="reviews-grid">
       {reviews.map((r, i) => (
@@ -81,9 +78,6 @@ const reviews = [
 </BaseLayout>
 
 <style>
-  .lead {
-    max-width: 40rem;
-  }
   .reviews-grid {
     columns: 3 16rem;
     column-gap: 1.5rem;

@@ -19,7 +19,7 @@ const chats = messengers.filter((m) => m.chatUrl);
     </div>
     <div>
       <p class="title">Написать Елене</p>
-      <ul role="list">
+      <ul role="list" data-chats>
         {chats.map((m) => (
           <li>
             <a href={m.chatUrl} target="_blank" rel="noopener">
