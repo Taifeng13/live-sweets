@@ -71,7 +71,7 @@ export function formatPrice(p: Price): PriceText {
       const perKg = p.rubPerKg ?? orderTerms.cakePricePerKg;
       const minKg = p.minKg ?? orderTerms.cakeMinKg;
       return {
-        price: `${rub(perKg)} за кг`,
+        price: `${rub(perKg)}\u00A0за\u00A0кг`,
         amount: `целый торт от ${minKg} кг`,
         orderWeight: `${minKg} кг`,
       };
@@ -84,7 +84,7 @@ export function formatPrice(p: Price): PriceText {
       };
     case 'perItem':
       return {
-        price: `${rub(p.rub)} за шт.`,
+        price: `${rub(p.rub)}\u00A0за\u00A0шт.`,
         amount: [p.weightG ? `${p.weightG} г` : '', `от ${p.minQty} шт.`]
           .filter(Boolean)
           .join(' · '),

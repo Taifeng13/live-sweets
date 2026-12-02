@@ -7,7 +7,7 @@ interface Props {
   showTermsLink?: boolean;
   title?: string;
 }
-const { showTermsLink = true, title = 'Как заказать' } = Astro.props;
+const { showTermsLink = true, title = 'Как\u00A0заказать' } = Astro.props;
 const rub = formatRub(orderTerms.cakePricePerKg);
 ---
 
@@ -15,23 +15,30 @@ const rub = formatRub(orderTerms.cakePricePerKg);
   <div class="container">
     <h2 id="how-title">{title}</h2>
     <ol class="steps">
-      <li>Выберите десерт в меню.</li>
-      <li>Нажмите «Заказать» и выберите, где удобно писать: ВК, Telegram или MAX.</li>
+      <li>Выберите десерт в&nbsp;меню.</li>
       <li>
-        Договоримся о деталях — дата, вес, самовывоз или доставка. Предоплата —{' '}
+        Нажмите «Заказать» и&nbsp;выберите, где&nbsp;удобно писать: ВК, Telegram или&nbsp;MAX.
+      </li>
+      <li>
+        Договоримся о деталях — дата, вес, самовывоз или доставка. Предоплата —{'\u00A0'}
         {orderTerms.prepaymentPercent}%.
       </li>
-      <li>Заберите десерт или встречайте курьера.</li>
+      <li>Заберите десерт или&nbsp;встречайте курьера.</li>
     </ol>
     <p class="terms muted">
-      На заказ — за {orderTerms.leadTimeDays} дня, только целые торты · торты — {rub} за кг, от{' '}
-      {orderTerms.cakeMinKg} кг · доставка только по Краснодару
+      На заказ — за{'\u00A0'}
+      {orderTerms.leadTimeDays}
+      {'\u00A0'}дня, только целые торты · торты — {rub}
+      {'\u00A0'}за{'\u00A0'}
+      кг, от{'\u00A0'}
+      {orderTerms.cakeMinKg}
+      {'\u00A0'}кг · доставка только по{'\u00A0'}Краснодару
     </p>
     <div class="actions">
       <OrderButton />
       {showTermsLink && (
         <a class="btn btn-secondary" href="/order">
-          Все условия
+          Все&nbsp;условия
         </a>
       )}
     </div>

@@ -1,6 +1,6 @@
-name: Малина и сливки
+name: Малина и сливки
 category: cakes
-summary: Ванильный крем с малиной на шоколадном красте
+summary: Ванильный крем с малиной на шоколадном красте
 description: >-
   Миндально-ванильный крем с прослойками малинового на хрустящем шоколадном красте.
 ingredients:
@@ -20,7 +20,7 @@ sweeteners: [jerusalemArtichokeSyrup, dates]
 allergens: [cashew, almond]
 price: { type: perKg }
 photos: [../../assets/desserts/malina-slivki-1.jpg]
-photoAlt: Торт Малина и сливки, украшенный бутонами роз
+photoAlt: Торт Малина и сливки, украшенный бутонами роз
 order: 70
 source:
   telegramPosts: [585]

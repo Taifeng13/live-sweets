@@ -30,7 +30,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
 
 <BaseLayout
   title={`${d.name} без сахара — raw-десерт на заказ в Краснодаре | Live Sweets`}
-  description={`${d.summary}. Без выпечки, сахара, муки, яиц и молочного. ${d.priceText.price}. Состав и подсластитель.`}
+  description={`${d.summary}. Без\u00A0выпечки, сахара, муки, яиц и молочного. ${d.priceText.price}. Состав и подсластитель.`}
   ogImage={og.src}
 >
   <div class="container section">
@@ -109,7 +109,11 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
         <LabelChips labels={d.derivedLabels} />
         <h1>{d.name}</h1>
         <p class="summary">{d.summary}</p>
-        <p class="status">На заказ — за {orderTerms.leadTimeDays} дня</p>
+        <p class="status">
+          На заказ — за{'\u00A0'}
+          {orderTerms.leadTimeDays}
+          {'\u00A0'}дня
+        </p>
         <p class="price">
           <span class="price-main">{d.priceText.price}</span>
           {d.priceText.amount && <span class="muted">{d.priceText.amount}</span>}
@@ -120,7 +124,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
         </p>
         {!d.source.confirmedByOwner && (
           <p class="draft" role="note">
-            Черновик: данные взяты из Telegram-канала и ждут подтверждения Елены.
+            Черновик: данные взяты из\u00A0Telegram-канала и\u00A0ждут подтверждения Елены.
           </p>
         )}
       </div>
@@ -128,7 +132,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
 
     <div class="details">
       <section aria-labelledby="about-title">
-        <h2 id="about-title">О десерте</h2>
+        <h2 id="about-title">О&nbsp;десерте</h2>
         <p>{d.description}</p>
       </section>
 
@@ -145,8 +149,8 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
             <dd>
               {d.allergens.length
                 ? listAllergens(d.allergens)
-                : 'нет орехов, арахиса, сои, овса и кунжута'}
-              {isNutFree(d.allergens) && d.allergens.length > 0 && ' (без орехов)'}
+                : 'нет\u00A0орехов, арахиса, сои, овса и\u00A0кунжута'}
+              {isNutFree(d.allergens) && d.allergens.length > 0 && ' (без\u00A0орехов)'}
             </dd>
           </div>
           {d.nutrition && (
@@ -162,7 +166,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
       </section>
 
       <section aria-labelledby="storage-title">
-        <h2 id="storage-title">Как хранить</h2>
+        <h2 id="storage-title">Как&nbsp;хранить</h2>
         {d.storage === 'noFreeze' ? (
           <p>
             Храните в холодильнике до {orderTerms.storageFridgeDays} суток. Замораживать этот десерт
@@ -180,11 +184,15 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
       <section aria-labelledby="delivery-title">
         <h2 id="delivery-title">Получение</h2>
         <ul class="delivery-list">
-          <li>На заказ — за {orderTerms.leadTimeDays} дня</li>
+          <li>
+            На заказ — за{'\u00A0'}
+            {orderTerms.leadTimeDays}
+            {'\u00A0'}дня
+          </li>
           <li>Самовывоз с ул. Седина или Яндекс Go по Краснодару</li>
           <li>Предоплата {orderTerms.prepaymentPercent}%, дату согласуем сразу</li>
         </ul>
-        <a href="/order">Подробнее о заказе</a>
+        <a href="/order">Подробнее о&nbsp;заказе</a>
       </section>
     </div>
   </div>
@@ -192,7 +200,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
   {related.length > 0 && (
     <section class="section" aria-labelledby="related-title">
       <div class="container">
-        <h2 id="related-title">Вам может понравиться</h2>
+        <h2 id="related-title">Вам&nbsp;может понравиться</h2>
         <div class="related">
           {related.map((r) => (
             <DessertCard dessert={r} />

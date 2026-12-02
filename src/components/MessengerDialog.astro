@@ -9,8 +9,8 @@ const available = messengers.filter((m) => m.chatUrl);
       ×
     </button>
   </form>
-  <h2 id="order-dialog-title">Где вам удобно написать?</h2>
-  <p class="muted">Отвечаю лично. Предоплата и детали — в переписке.</p>
+  <h2 id="order-dialog-title">Где&nbsp;вам&nbsp;удобно написать?</h2>
+  <p class="muted">Отвечаю лично. Предоплата и&nbsp;детали&nbsp;— в&nbsp;переписке.</p>
 
   <ul class="messengers" role="list">
     {available.map((m) => (
@@ -36,7 +36,9 @@ const available = messengers.filter((m) => m.chatUrl);
   </div>
 
   <p class="terms muted">
-    На заказ — за {orderTerms.leadTimeDays} дня · доставка только по Краснодару
+    На заказ — за{' '}
+    {orderTerms.leadTimeDays}
+    {' '}дня · доставка только по{' '}Краснодару
   </p>
 </dialog>
 

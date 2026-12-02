@@ -18,10 +18,10 @@ import cutCloseup from '../assets/desserts/pancho-2.jpg';
 
 const rub = formatRub(orderTerms.cakePricePerKg);
 const facts = [
-  `С ${business.since} года`,
-  `На заказ — за ${orderTerms.leadTimeDays} дня`,
-  `Торты — ${rub} за кг`,
-  'Самовывоз и Яндекс Go по Краснодару',
+  `С\u00A0${business.since}\u00A0года`,
+  `На заказ — за\u00A0${orderTerms.leadTimeDays}\u00A0дня`,
+  `Торты — ${rub}\u00A0за\u00A0кг`,
+  'Самовывоз и\u00A0Яндекс Go по\u00A0Краснодару',
 ];
 
 const desserts = await getDesserts();
@@ -40,86 +40,86 @@ function priceLine(items: Dessert[]): string {
 }
 
 const categoryLines: Record<Category, string> = {
-  cakes: '«Прага», «Красный бархат», «Птичье молоко» и другие. Целиком, от 1 кг',
+  cakes: '«Прага», «Красный бархат», «Птичье молоко» и\u00A0другие. Целиком, от\u00A01\u00A0кг',
   bento: `Бенто-торты ${orderTerms.bentoWeight} — на двоих-троих`,
   pastries: `Пирожные по ${orderTerms.pastryWeightG} г, на заказ — от ${orderTerms.pastryMinQty} шт.`,
-  sweets: 'Конфеты и подарочные коробки ручной работы',
-  chocolate: 'Шоколад, фадж и десерты с какао',
-  seasonal: 'Raw-куличи, торт-кулич и новогодние десерты',
+  sweets: 'Конфеты и\u00A0подарочные коробки ручной работы',
+  chocolate: 'Шоколад, фадж и\u00A0десерты с\u00A0какао',
+  seasonal: 'Raw-куличи, торт-кулич и\u00A0новогодние десерты',
 };
 
 const occasions = [
   {
-    title: 'Если есть аллергия',
-    text: 'Без молока, яиц и пшеничной муки. Почти во всех десертах есть орехи, но есть и десерты без орехов — у них своя метка.',
+    title: 'Если\u00A0есть аллергия',
+    text: 'Без\u00A0молока, яиц\u00A0и\u00A0пшеничной муки. Почти во\u00A0всех десертах есть\u00A0орехи, но\u00A0есть и\u00A0десерты без\u00A0орехов\u00A0— у\u00A0них\u00A0своя метка.',
     href: `/menu${serializeFilterState({ category: '', for: ['nutFree'], free: [] })}`,
   },
   {
-    title: 'В пост',
-    text: 'Всё меню растительное, а у постных десертов есть метка — в том числе у пасхальных raw-куличей.',
+    title: 'В\u00A0пост',
+    text: 'Всё\u00A0меню растительное, а\u00A0у\u00A0постных десертов есть\u00A0метка\u00A0— в\u00A0том\u00A0числе у\u00A0пасхальных raw-куличей.',
     href: `/menu${serializeFilterState({ category: '', for: ['fasting'], free: [] })}`,
   },
   {
-    title: 'На детский праздник',
-    text: 'Бенто и пирожные со знакомым вкусом — без белого сахара. Тирамису готовлю на цикории, без кофе.',
+    title: 'На\u00A0детский праздник',
+    text: 'Бенто и\u00A0пирожные со\u00A0знакомым вкусом\u00A0— без\u00A0белого сахара. Тирамису готовлю на\u00A0цикории, без\u00A0кофе.',
     href: `/menu${serializeFilterState({ category: 'bento', for: [], free: [] })}`,
   },
   {
-    title: 'Если следите за сахаром',
-    text: 'Десерты на аллюлозе и стевии отмечены «можно при диабете». Подсластитель указан в каждой карточке.',
+    title: 'Если\u00A0следите за\u00A0сахаром',
+    text: 'Десерты на\u00A0аллюлозе и\u00A0стевии отмечены «можно при\u00A0диабете». Подсластитель указан в\u00A0каждой карточке.',
     href: `/menu${serializeFilterState({ category: '', for: ['diabetes'], free: [] })}`,
   },
   {
-    title: 'Если считаете КБЖУ',
-    text: 'У многих десертов указана пищевая ценность на 100 г.',
+    title: 'Если\u00A0считаете КБЖУ',
+    text: 'У\u00A0многих десертов указана пищевая ценность на\u00A0100\u00A0г.',
     href: '/menu',
   },
   {
-    title: 'В подарок',
-    text: 'Коробка из 9 или 12 конфет ручной работы — красиво и подходит тем, кому нельзя обычных сладостей.',
+    title: 'В\u00A0подарок',
+    text: 'Коробка из\u00A09\u00A0или\u00A012\u00A0конфет ручной работы\u00A0— красиво и\u00A0подходит тем, кому нельзя обычных сладостей.',
     href: `/menu${serializeFilterState({ category: 'sweets', for: [], free: [] })}`,
   },
 ];
 
 const faq = [
   {
-    q: 'Сколько весит и стоит торт?',
+    q: 'Сколько весит и\u00A0стоит торт?',
     a: `Торты я готовлю целиком, от 1 кг, — ${rub} за килограмм. Если нужно меньше — возьмите бенто ${orderTerms.bentoWeight} или половинку из наличия.`,
   },
   {
-    q: 'Где посмотреть, что есть в наличии?',
-    a: 'В блоке «В наличии сейчас» и в моём Telegram-канале — там я публикую готовые десерты первыми.',
+    q: 'Где\u00A0посмотреть, что\u00A0есть в\u00A0наличии?',
+    a: 'В\u00A0блоке «В\u00A0наличии сейчас» и\u00A0в\u00A0моём Telegram-канале\u00A0— там\u00A0я\u00A0публикую готовые десерты первыми.',
   },
   {
-    q: 'Сколько стоит доставка по Краснодару?',
-    a: 'Доставка — Яндекс Go, по тарифу сервиса. Можно забрать самому с ул. Седина, 23/1.',
+    q: 'Сколько стоит доставка по\u00A0Краснодару?',
+    a: 'Доставка\u00A0— Яндекс Go, по\u00A0тарифу сервиса. Можно забрать самому с\u00A0ул. Седина, 23/1.',
   },
   {
-    q: 'Доставляете в другие города?',
-    a: 'Пока нет — только Краснодар.',
+    q: 'Доставляете в\u00A0другие города?',
+    a: 'Пока нет\u00A0— только Краснодар.',
   },
   {
     q: 'Сколько хранится десерт?',
-    a: 'В холодильнике — до 5 суток, в морозилке — до 30 дней.',
+    a: 'В\u00A0холодильнике\u00A0— до\u00A05\u00A0суток, в\u00A0морозилке\u00A0— до\u00A030\u00A0дней.',
   },
 ];
 
 const rawCards = [
   {
-    title: 'Без выпечки',
-    text: 'Продукты не нагреваются выше 45 °C.',
+    title: 'Без\u00A0выпечки',
+    text: 'Продукты не\u00A0нагреваются выше 45 °C.',
   },
   {
-    title: 'Без сахара',
-    text: 'Сладость дают финики, фрукты, сиропы топинамбура и цикория, аллюлоза или стевия. Что именно — написано в каждой карточке.',
+    title: 'Без\u00A0сахара',
+    text: 'Сладость дают финики, фрукты, сиропы топинамбура и\u00A0цикория, аллюлоза или\u00A0стевия. Что\u00A0именно\u00A0— написано в\u00A0каждой карточке.',
   },
   {
-    title: 'Без муки',
-    text: 'Основа — из орехов, семян и фиников.',
+    title: 'Без\u00A0муки',
+    text: 'Основа\u00A0— из\u00A0орехов, семян и\u00A0фиников.',
   },
   {
-    title: 'Без яиц и молочного',
-    text: 'Кремы — на орехах, молоко — миндальное, фундучное, фисташковое — готовлю сама.',
+    title: 'Без\u00A0яиц\u00A0и\u00A0молочного',
+    text: 'Кремы\u00A0— на\u00A0орехах, молоко\u00A0— миндальное, фундучное, фисташковое\u00A0— готовлю сама.',
   },
 ];
 ---
@@ -133,7 +133,7 @@ const rawCards = [
       <div class="hero-text reveal">
         <p class="overline">Домашняя raw-кондитерская Елены Андросовой · Краснодар</p>
         <h1>
-          Полезное — не значит <em>невкусное</em>
+          Полезное&nbsp;— не&nbsp;значит<em>невкусное</em>
         </h1>
         <p class="lead">
           Торты, пирожные и конфеты без выпечки, сахара, муки, яиц и молочного. Готовлю вручную, из
@@ -172,7 +172,7 @@ const rawCards = [
   <section class="section" aria-labelledby="raw-title">
     <div class="container raw-grid">
       <div class="reveal">
-        <h2 id="raw-title">Что такое raw-десерт</h2>
+        <h2 id="raw-title">Что&nbsp;такое raw-десерт</h2>
         <p class="lead">
           Raw — значит «живой». Такие десерты не пекут: основа — замоченные и подсушенные орехи и
           семена, финики, ягоды, какао. Нежный крем я делаю из ферментированного кешью — по вкусу он
@@ -188,7 +188,7 @@ const rawCards = [
           ))}
         </ul>
         <p>
-          <a href="/about#how">Как я готовлю</a>
+          <a href="/about#how">Как&nbsp;я&nbsp;готовлю</a>
         </p>
       </div>
       <figure class="raw-photo reveal">
@@ -206,17 +206,17 @@ const rawCards = [
 
   <section id="available" class="section" aria-labelledby="available-title">
     <div class="container available">
-      <h2 id="available-title">В наличии сейчас</h2>
+      <h2 id="available-title">В&nbsp;наличии сейчас</h2>
       <p>
         Готовые десерты, которые можно забрать сегодня, я сразу публикую в Telegram-канале и в MAX.
         Там же бывают половинки тортов: на заказ я готовлю только целые.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href={telegramChannelUrl} target="_blank" rel="noopener">
-          Следить за наличием в Telegram
+          Следить за&nbsp;наличием в&nbsp;Telegram
         </a>
         <a class="btn btn-secondary" href={maxChannelUrl} target="_blank" rel="noopener">
-          Следить за наличием в MAX
+          Следить за&nbsp;наличием в&nbsp;MAX
         </a>
       </div>
     </div>
@@ -224,7 +224,7 @@ const rawCards = [
 
   <section class="section" aria-labelledby="cooking-title">
     <div class="container">
-      <h2 id="cooking-title">Что я готовлю</h2>
+      <h2 id="cooking-title">Что&nbsp;я&nbsp;готовлю</h2>
       <ul class="cat-grid" role="list">
         {groups.map((g) => (
           <li class="cat-card">
@@ -241,7 +241,7 @@ const rawCards = [
                 <h3>{categories[g.category].name}</h3>
                 <span class="cat-line">{categoryLines[g.category]}</span>
                 <span class="cat-price">
-                  {g.category === 'cakes' ? `${rub} за кг` : priceLine(g.items)}
+                  {g.category === 'cakes' ? `${rub}\u00A0за\u00A0кг` : priceLine(g.items)}
                 </span>
               </span>
             </a>
@@ -250,7 +250,7 @@ const rawCards = [
       </ul>
       <div class="occasion reveal">
         <div>
-          <h3>Торт на праздник и свадьбу</h3>
+          <h3>Торт на&nbsp;праздник и&nbsp;свадьбу</h3>
           <p>
             По вашему поводу: на свадьбу, юбилей или детский праздник. Обсудим вкус и оформление в
             переписке.
@@ -260,7 +260,7 @@ const rawCards = [
       </div>
       <p class="to-menu">
         <a class="btn btn-secondary" href="/menu">
-          Смотреть всё меню
+          Смотреть всё&nbsp;меню
         </a>
       </p>
     </div>
@@ -279,7 +279,7 @@ const rawCards = [
         />
       </figure>
       <div class="reveal">
-        <h2 id="elena-title">Здравствуйте, я Елена</h2>
+        <h2 id="elena-title">Здравствуйте, я&nbsp;Елена</h2>
         <p>
           С 1987 года я питаюсь растительно, сейчас — с уклоном в сыроедение. Пришла к этому после
           серьёзной болезни — и быстро поняла, как не хватает сладкого, от которого не нужно
@@ -294,13 +294,13 @@ const rawCards = [
           «Хочу, чтобы жизнь людей с ограничениями в питании была вкусной, здоровой и радостной».
         </blockquote>
         <ul class="elena-facts" role="list">
-          <li>С 1987 года на растительном питании</li>
-          <li>Live Sweets — с 2017 года</li>
-          <li>Два эфира на местном ТВ, в том числе ГТРК «Краснодар»</li>
-          <li>Курсы «Магистр RAW десертов» и «Сладкое можно»</li>
+          <li>С&nbsp;1987&nbsp;года на&nbsp;растительном питании</li>
+          <li>Live Sweets — с&nbsp;2017&nbsp;года</li>
+          <li>Два&nbsp;эфира на&nbsp;местном ТВ, в&nbsp;том&nbsp;числе ГТРК «Краснодар»</li>
+          <li>Курсы «Магистр RAW десертов» и&nbsp;«Сладкое можно»</li>
         </ul>
         <p>
-          <a href="/about">Моя история</a>
+          <a href="/about">Моя&nbsp;история</a>
         </p>
       </div>
     </div>
@@ -308,7 +308,7 @@ const rawCards = [
 
   <section class="section" aria-labelledby="occasions-title">
     <div class="container">
-      <h2 id="occasions-title">Когда мои десерты особенно кстати</h2>
+      <h2 id="occasions-title">Когда мои&nbsp;десерты особенно кстати</h2>
       <ul class="occasion-grid" role="list">
         {occasions.map((o) => (
           <li class="occasion-card">
@@ -325,7 +325,7 @@ const rawCards = [
 
   <section class="section garden" aria-labelledby="garden-title">
     <div class="container">
-      <h2 id="garden-title">От сада до десерта</h2>
+      <h2 id="garden-title">От&nbsp;сада до&nbsp;десерта</h2>
       <p class="lead">
         Raw-десерт нельзя сделать быстро. Поэтому торт на заказ я готовлю за{' '}
         {orderTerms.leadTimeDays} дня: только на стабилизацию уходит 8 часов.
@@ -339,7 +339,7 @@ const rawCards = [
         ))}
       </ol>
       <p>
-        <a href="/about#how">Подробнее о том, как я готовлю</a>
+        <a href="/about#how">Подробнее о&nbsp;том, как&nbsp;я&nbsp;готовлю</a>
       </p>
     </div>
   </section>
@@ -356,7 +356,7 @@ const rawCards = [
         </details>
       ))}
       <p>
-        <a href="/order#faq">Все вопросы</a>
+        <a href="/order#faq">Все&nbsp;вопросы</a>
       </p>
     </div>
   </section>

@@ -75,14 +75,14 @@ describe('formatRub and formatPrice', () => {
 
   it('uses the shared cake price per kg by default', () => {
     const p = formatPrice({ type: 'perKg' });
-    expect(p.price).toBe(`4${NNBSP}000${NBSP}₽ за кг`);
+    expect(p.price).toBe(`4${NNBSP}000${NBSP}₽${NBSP}за${NBSP}кг`);
     expect(p.amount).toBe('целый торт от 1 кг');
     expect(p.orderWeight).toBe('1 кг');
   });
 
   it('formats per-item price with minimum quantity', () => {
     const p = formatPrice({ type: 'perItem', rub: 250, weightG: 60, minQty: 4 });
-    expect(p.price).toBe(`250${NBSP}₽ за шт.`);
+    expect(p.price).toBe(`250${NBSP}₽${NBSP}за${NBSP}шт.`);
     expect(p.amount).toBe('60 г · от 4 шт.');
   });
 

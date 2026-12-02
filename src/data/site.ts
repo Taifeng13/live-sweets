@@ -66,7 +66,7 @@ export const orderTerms = {
 
 /** General note instead of a "Можно детям" label (client decision of 2026-11-23). */
 export const kidsNote =
-  'Все десерты подходят детям с 3 лет, если нет аллергии на орехи. Состав всегда обсуждаем с вами индивидуально.';
+  'Все\u00A0десерты подходят детям с\u00A03\u00A0лет, если\u00A0нет\u00A0аллергии на\u00A0орехи. Состав всегда обсуждаем с\u00A0вами индивидуально.';
 
 /** Seasonal banner above the header; switched on manually. */
 export const seasonalBanner: { enabled: boolean; text: string } = {

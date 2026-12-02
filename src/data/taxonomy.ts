@@ -2,11 +2,11 @@
 // Cards, dessert pages, filters and content schemas all read from here.
 
 export const categories = {
-  cakes: { name: 'Торты и чизкейки', short: 'Торты' },
+  cakes: { name: 'Торты и\u00A0чизкейки', short: 'Торты' },
   bento: { name: 'Бенто', short: 'Бенто' },
   pastries: { name: 'Пирожные', short: 'Пирожные' },
-  sweets: { name: 'Конфеты и коробки', short: 'Конфеты' },
-  chocolate: { name: 'Шоколад и печенье', short: 'Шоколад' },
+  sweets: { name: 'Конфеты и\u00A0коробки', short: 'Конфеты' },
+  chocolate: { name: 'Шоколад и\u00A0печенье', short: 'Шоколад' },
   seasonal: { name: 'Сезонное', short: 'Сезонное' },
 } as const;
 export type Category = keyof typeof categories;
@@ -23,8 +23,8 @@ export const storedLabelIds = Object.keys(storedLabels) as [StoredLabel, ...Stor
 
 // Labels derived from data by rules in src/lib/dessert-rules.ts; never stored by hand.
 export const derivedLabels = {
-  nutFree: 'Без орехов',
-  diabetes: 'Можно при диабете',
+  nutFree: 'Без\u00A0орехов',
+  diabetes: 'Можно при\u00A0диабете',
 } as const;
 export type DerivedLabel = keyof typeof derivedLabels;
 
@@ -67,8 +67,8 @@ export const allergenIds = Object.keys(allergens) as [Allergen, ...Allergen[]];
 
 /** "Without allergen" filter options (docs/REQUIREMENTS.md). */
 export const allergenFilters = {
-  peanut: 'без арахиса',
-  soy: 'без сои',
-  oats: 'без овса',
+  peanut: 'без\u00A0арахиса',
+  soy: 'без\u00A0сои',
+  oats: 'без\u00A0овса',
 } as const;
 export type AllergenFilter = keyof typeof allergenFilters;

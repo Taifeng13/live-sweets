@@ -51,7 +51,7 @@ const groups = groupByCategory(desserts);
             ))}
           </fieldset>
           <fieldset>
-            <legend>Без аллергена</legend>
+            <legend>Без&nbsp;аллергена</legend>
             {Object.entries(allergenFilters).map(([id, name]) => (
               <label class="check">
                 <input type="checkbox" name="free" value={id} />
@@ -64,7 +64,10 @@ const groups = groupByCategory(desserts);
       </form>
 
       <div class="empty" data-empty hidden>
-        <p>Под такие условия в меню ничего нет. Напишите мне — подскажу, что можно приготовить.</p>
+        <p>
+          Под&nbsp;такие условия в&nbsp;меню ничего&nbsp;нет. Напишите мне&nbsp;— подскажу,
+          что&nbsp;можно приготовить.
+        </p>
         <OrderButton label="Написать Елене" />
       </div>
 
@@ -83,7 +86,7 @@ const groups = groupByCategory(desserts);
 
   <section class="section occasion" aria-labelledby="occasion-title">
     <div class="container occasion-box">
-      <h2 id="occasion-title">Нужен торт к особому дню?</h2>
+      <h2 id="occasion-title">Нужен торт к&nbsp;особому&nbsp;дню?</h2>
       <p>
         Готовлю торты к свадьбам, юбилеям и детским праздникам. Напишите, на сколько гостей, к какой
         дате и без каких продуктов, — предложу вкус и оформление.

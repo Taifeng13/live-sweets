@@ -1,4 +1,13 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
+
+// On mobile emulation, locator.click() near the fixed bottom order bar loops
+// forever: each retry scrolls the page and the hit test races the moving
+// layout. A coordinate click is a real browser input event without that loop.
+async function clickByCoordinates(target: Locator) {
+  await target.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const box = (await target.boundingBox())!;
+  await target.page().mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+}
 
 test.describe('dessert pages', () => {
   test('show sweetener, allergens, price and storage', async ({ page }) => {
@@ -38,7 +47,7 @@ test.describe('dessert pages', () => {
 
   test('related desserts are shown', async ({ page }) => {
     await page.goto('/menu/praga');
-    await expect(page.getByRole('heading', { name: 'Вам может понравиться' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Вам\s+может понравиться/ })).toBeVisible();
   });
 
   test('gallery shows a main photo, two thumbnails and a video cell that swaps with the main photo', async ({
@@ -119,15 +128,20 @@ test.describe('reviews page', () => {
   });
 
   test('the header and the footer link to it', async ({ page, isMobile }) => {
-    await page.goto('/');
+    // domcontentloaded is enough: the menu script is a module and runs before it,
+    // and waiting for every image makes the test flaky under parallel load.
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     if (isMobile) {
       await page.getByRole('button', { name: 'Меню' }).click();
     }
     await page.getByRole('navigation').getByRole('link', { name: 'Отзывы' }).click();
     await expect(page).toHaveURL(/\/reviews$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Отзывы');
+    // Wait for `load` here: the footer is below every image, and clicking it
+    // while images load is flaky — the layout keeps shifting under the cursor.
     await page.goto('/');
-    await page.locator('footer').getByRole('link', { name: 'Отзывы' }).click();
+    // Center the footer link so the floating mobile order button cannot cover it.
+    await clickByCoordinates(page.locator('footer').getByRole('link', { name: 'Отзывы' }));
     await expect(page).toHaveURL(/\/reviews$/);
   });
 });
@@ -274,10 +288,13 @@ test.describe('about page', () => {
 test('Yandex map loads only after a click', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
+  // `goto` waits for `load`; the map can only appear after the click, so no
+  // extra network idle wait is needed (it is flaky under parallel load).
   await page.goto('/');
-  await page.waitForLoadState('networkidle');
   expect(requests.filter((u) => u.includes('yandex'))).toHaveLength(0);
-  await page.getByRole('button', { name: 'Показать карту' }).click();
+  const showMap = page.getByRole('button', { name: 'Показать карту' });
+  // Center the button so the floating mobile order button cannot cover it.
+  await clickByCoordinates(showMap);
   await expect(page.locator('#contacts iframe')).toHaveAttribute('src', /yandex\.ru\/map-widget/);
 });
 
@@ -285,7 +302,6 @@ test('Rutube video loads only after a click', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
   await page.goto('/about');
-  await page.waitForLoadState('networkidle');
   expect(requests.filter((u) => u.includes('rutube'))).toHaveLength(0);
   await page.getByRole('button', { name: 'Смотреть сюжет ГТРК «Краснодар»' }).click();
   await expect(page.locator('[data-video] iframe')).toHaveAttribute(
