@@ -37,7 +37,9 @@ Requires Node.js 26 LTS (`.nvmrc`). All commands below were run and verified on 
 
 Only one `astro preview` can run per project. Stop any running preview server before `npm run test:e2e` or `npm run verify`.
 
-For a production build with sitemap and canonical URLs, set the domain: `SITE_URL=https://example.ru npm run build`. The domain is not decided yet. Deployment is not set up yet.
+For a production build with sitemap and canonical URLs, set the domain: `SITE_URL=https://example.ru npm run build`. The production domain is not decided yet.
+
+Demo deployment lives on Cloudflare Pages at <https://live-sweets.pages.dev> (project `live-sweets`). To update it: `npm run build`, then `npx wrangler pages deploy dist --project-name=live-sweets --branch=main` with `CLOUDFLARE_EMAIL` and `CLOUDFLARE_API_KEY` set in the environment (see `docs/ARCHITECTURE.md`, "Demo deployment"). Verified on 2026-12-03.
 
 ## Documentation
 

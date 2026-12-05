@@ -162,13 +162,27 @@ Static text and a Telegram channel link on the home page. No stock data in the r
 
 The client accepted "free or inexpensive static hosting chosen with availability from Russia in mind; the provider stays conditional until confirmed". The output in `dist/` is plain static files, so the choice can be made at launch without changing the code.
 
-| Option                                                                | Status                                                                                                                                               |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Yandex Cloud Object Storage static hosting**: recommended candidate | Official docs (checked 2026-11-17): supports static sites with own domain and HTTPS; no server-side code. Pay-as-you-go; **exact cost not verified** |
-| Russian shared hosting with file upload                               | Works for static files; usually a fixed monthly fee; provider not chosen                                                                             |
-| Foreign free hosts (GitHub Pages, Cloudflare Pages, Netlify)          | Free, but **reliable availability from Russia not verified**; not recommended as primary for a Krasnodar audience                                    |
+| Option                                                                | Status                                                                                                                                                                                                                                                                                |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Yandex Cloud Object Storage static hosting**: recommended candidate | Official docs (checked 2026-11-17): supports static sites with own domain and HTTPS; no server-side code. Pay-as-you-go; **exact cost not verified**                                                                                                                                  |
+| Russian shared hosting with file upload                               | Works for static files; usually a fixed monthly fee; provider not chosen                                                                                                                                                                                                              |
+| Foreign free hosts (GitHub Pages, Cloudflare Pages, Netlify)          | Free. Cloudflare Pages **verified from the owner's Krasnodar ISP on 2026-12-03: unreachable** — TLS to the edge IPs times out and quick-tunnel streams are killed within ~30 s. Not suitable as primary for a Krasnodar audience; usable as a demo link for viewers on other networks |
 
-Deployment for version 1: `SITE_URL=<domain> npm run build`, then upload `dist/`. Automating it is decided together with the hosting provider and Git remote.
+### Demo deployment (in use since 2026-12-03)
+
+For regular demos the owner created a free Cloudflare account and the build is deployed to **Cloudflare Pages**: project `live-sweets`, permanent URL <https://live-sweets.pages.dev>. This is a demo/staging address, not the confirmed production hosting (see the table above).
+
+Deploy after changes (build first):
+
+```bash
+export CLOUDFLARE_EMAIL=<account email>
+export CLOUDFLARE_API_KEY=<Global API Key from the Cloudflare dashboard>
+npx wrangler pages deploy dist --project-name=live-sweets --branch=main
+```
+
+The key is a secret: it is not stored in the repository and is entered per session. It can be revoked on the dashboard's API tokens page. wrangler runs through `npx`; it is not a project dependency.
+
+Deployment for version 1 production: `SITE_URL=<domain> npm run build`, then upload `dist/`. Automating it is decided together with the hosting provider and Git remote.
 
 ## Performance targets
 
