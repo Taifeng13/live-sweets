@@ -30,8 +30,6 @@ describe('dessert schema with fixtures', () => {
     ['no sweetener', { sweeteners: [] }],
     ['unknown sweetener', { sweeteners: ['sugar'] }],
     ['unknown allergen', { allergens: ['gluten'] }],
-    ['diabetes label stored by hand', { labels: ['diabetes'] }],
-    ['nut-free label stored by hand', { labels: ['nutFree'] }],
     ['per-item price without minimum', { price: { type: 'perItem', rub: 100 } }],
     ['box without options', { price: { type: 'box', options: [] } }],
     ['negative price', { price: { type: 'fixed', rub: -1 } }],

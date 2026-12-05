@@ -74,7 +74,7 @@ src/
     process.ts             # the "От сада до десерта" steps, shared by the home page and About
   lib/
     dessert-schema.ts      # Zod schema without images (unit-tested with fixtures)
-    dessert-rules.ts       # derived labels, allergen flags, price and ruble formatting
+    dessert-rules.ts       # derived labels, price and ruble formatting
     order-message.ts       # request text and Telegram URL
     menu-filter.ts         # filter state, URL serialization, matching
     catalog.ts             # reads the collection, adds derived fields, sorting, grouping, related desserts
@@ -127,7 +127,7 @@ _Planned_: home block 8 «Отзывы» (reviews carousel teaser on the home pa
 
 ### Menu filters (implemented)
 
-- All published desserts are rendered into `/menu` as static HTML, grouped by category. Labels and "without allergen" flags are data attributes.
+- All published desserts are rendered into `/menu` as static HTML, grouped by category. Labels are data attributes.
 - `src/scripts/menu-filters.ts` hides non-matching cards and empty groups, shows the empty-state message, and keeps the state in the URL: `?category=bento&for=fasting,nutFree&free=soy`.
 - Without JavaScript, all desserts are visible.
 

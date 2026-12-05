@@ -12,26 +12,20 @@ export const categories = {
 export type Category = keyof typeof categories;
 export const categoryIds = Object.keys(categories) as [Category, ...Category[]];
 
-// Labels stored in content files. Only set them when Elena's own materials say so.
-// "Можно детям" is not a label: all desserts suit children, so a general note is shown
-// instead (kidsNote in src/data/site.ts; client decision of 2026-11-23).
-export const storedLabels = {
-  fasting: 'Постное',
-} as const;
-export type StoredLabel = keyof typeof storedLabels;
-export const storedLabelIds = Object.keys(storedLabels) as [StoredLabel, ...StoredLabel[]];
-
 // Labels derived from data by rules in src/lib/dessert-rules.ts; never stored by hand.
+// "Постное" is not a label: all desserts are lean, so the chip and the filter carried
+// no information (client decision of 2026-12-05). "Можно детям" is a general note
+// instead (kidsNote in src/data/site.ts; client decision of 2026-11-23).
 export const derivedLabels = {
   nutFree: 'Без\u00A0орехов',
   diabetes: 'Можно при\u00A0диабете',
 } as const;
 export type DerivedLabel = keyof typeof derivedLabels;
 
-export type Label = StoredLabel | DerivedLabel;
-export const labels: Record<Label, string> = { ...storedLabels, ...derivedLabels };
+export type Label = DerivedLabel;
+export const labels: Record<Label, string> = { ...derivedLabels };
 /** Order of the "suitable for" filter and of chips on cards. */
-export const labelOrder: Label[] = ['fasting', 'nutFree', 'diabetes'];
+export const labelOrder: Label[] = ['nutFree', 'diabetes'];
 
 export const sweeteners = {
   dates: 'финики',
@@ -65,10 +59,7 @@ export const allergens = {
 export type Allergen = keyof typeof allergens;
 export const allergenIds = Object.keys(allergens) as [Allergen, ...Allergen[]];
 
-/** "Without allergen" filter options (docs/REQUIREMENTS.md). */
-export const allergenFilters = {
-  peanut: 'без\u00A0арахиса',
-  soy: 'без\u00A0сои',
-  oats: 'без\u00A0овса',
-} as const;
-export type AllergenFilter = keyof typeof allergenFilters;
+// No "without allergen" filters: allergens are negotiated individually, soy lecithin
+// is in every dessert (sunflower replacement on request) and all desserts are
+// oat-free, so those filters promised what the catalog cannot guarantee
+// (client decision of 2026-12-05). Allergen facts stay on cards and dessert pages.

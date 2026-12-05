@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  allergenFreeFlags,
   formatPrice,
   formatRub,
   isDiabetesFriendly,
@@ -47,23 +46,10 @@ describe('isNutFree', () => {
 
 describe('labelsFor', () => {
   it('adds derived labels in the fixed order', () => {
-    expect(labelsFor({ labels: ['fasting'], sweeteners: ['allulose'], allergens: [] })).toEqual([
-      'fasting',
-      'nutFree',
-      'diabetes',
-    ]);
+    expect(labelsFor({ sweeteners: ['allulose'], allergens: [] })).toEqual(['nutFree', 'diabetes']);
   });
-  it('keeps only stored labels when rules do not apply', () => {
-    expect(
-      labelsFor({ labels: ['fasting'], sweeteners: ['dates'], allergens: ['almond'] }),
-    ).toEqual(['fasting']);
-  });
-});
-
-describe('allergenFreeFlags', () => {
-  it('lists filters a dessert satisfies', () => {
-    expect(allergenFreeFlags(['almond', 'soy'])).toEqual(['peanut', 'oats']);
-    expect(allergenFreeFlags([])).toEqual(['peanut', 'soy', 'oats']);
+  it('is empty when no rule applies', () => {
+    expect(labelsFor({ sweeteners: ['dates'], allergens: ['almond'] })).toEqual([]);
   });
 });
 

@@ -17,7 +17,6 @@ function readForm(f: HTMLFormElement): FilterState {
   return {
     category: String(data.get('category') ?? ''),
     for: data.getAll('for').map(String),
-    free: data.getAll('free').map(String),
   };
 }
 
@@ -25,7 +24,6 @@ function writeForm(f: HTMLFormElement, state: FilterState) {
   for (const input of f.querySelectorAll<HTMLInputElement>('input')) {
     if (input.name === 'category') input.checked = input.value === state.category;
     if (input.name === 'for') input.checked = state.for.includes(input.value);
-    if (input.name === 'free') input.checked = state.free.includes(input.value);
   }
 }
 
@@ -36,7 +34,6 @@ function apply(state: FilterState) {
       {
         category: card.dataset.category ?? '',
         labels: (card.dataset.labels ?? '').split(' ').filter(Boolean),
-        free: (card.dataset.free ?? '').split(' ').filter(Boolean),
       },
       state,
     );

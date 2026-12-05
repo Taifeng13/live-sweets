@@ -1,7 +1,7 @@
 // Reads the dessert collection and adds derived fields. Used by pages, not by components.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { categoryIds, type Category } from '../data/taxonomy';
-import { allergenFreeFlags, formatPrice, labelsFor } from './dessert-rules';
+import { formatPrice, labelsFor } from './dessert-rules';
 
 export type DessertEntry = CollectionEntry<'desserts'>;
 
@@ -12,7 +12,6 @@ export function withDerived(entry: DessertEntry) {
     href: `/menu/${entry.id}`,
     ...d,
     derivedLabels: labelsFor(d),
-    allergenFree: allergenFreeFlags(d.allergens),
     priceText: formatPrice(d.price),
   };
 }

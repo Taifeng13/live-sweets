@@ -134,10 +134,13 @@ One shared label set for cards, dessert pages and filters **[Source]**:
 
 | Label                                     | Rule                                                                                                                                                                                             |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Постное (fasting-friendly)                | Per dessert, only where Elena's materials say so                                                                                                                                                 |
 | Без орехов (nut-free)                     | Derived from allergens: no tree nuts and no peanuts. Coconut does not count as a nut                                                                                                             |
 | Можно при диабете (suitable for diabetes) | **Only** desserts sweetened with allulose and/or stevia. Never for dates, Jerusalem artichoke syrup or chicory syrup **[Client]**. Inulin alongside allulose/stevia keeps the label **[Client]** |
 | Сезонное (seasonal)                       | Shown in season                                                                                                                                                                                  |
+
+"Постное" (fasting-friendly) is **not** a label or filter **[Client, 2026-12-05]**: all desserts are lean, so the mark carried no information.
+
+There are no "without allergen" filters **[Client, 2026-12-05]**: an allergen-free composition is negotiated individually. Soy lecithin is used in every dessert (on individual order it can be replaced with sunflower lecithin, which has its own caveats) and all desserts are oat-free, so "без сои" and "без овса" filters would promise what the catalog cannot guarantee. Allergen facts stay as text lines on cards and dessert pages.
 
 "Можно детям" (suitable for children) is **not** a label or filter **[Client]**: all desserts suit children from 3 years old, unless there is a nut allergy (some berries may also be an issue). Instead, the Menu and How to order pages show a general note that all desserts suit children with no nut allergy, and that the composition is always agreed with the customer individually.
 
@@ -146,7 +149,7 @@ Not labels; shown as text lines on every card:
 - Sweetener: dates, Jerusalem artichoke syrup, chicory syrup, allulose, stevia; in some Telegram items also erythritol, coconut sugar or dried fruit.
 - Allergens: nuts (which ones), peanuts, soy, oats, sesame. Sesame was added because it appears in the catalog; there is no filter for it.
 
-Menu filters: category tabs (All, Cakes and cheesecakes, Bento, Pastries, Sweets and boxes, Chocolate and cookies, Seasonal), "suitable for" (fasting, nut-free, diabetes), "without allergen" (peanuts, soy, oats). No sorting. Empty result uses the copy from the structure document **[Source]**.
+Menu filters: category tabs (All, Cakes and cheesecakes, Bento, Pastries, Sweets and boxes, Chocolate and cookies, Seasonal), "suitable for" (nut-free, diabetes). No sorting. Empty result uses the copy from the structure document **[Source]**.
 
 Data per dessert: name, category, one-line taste description (≤ 60 characters), description from Elena, photos (4:5 or 1:1), optional video, weight, price (per kg, per item or per box), minimum order, ingredients, sweetener(s), allergens, labels, optional nutrition per 100 g, storage exception: "do not freeze" applies to desserts made with **agar**, not to allulose desserts **[Client]**. The client named "Птичье молоко" as the agar dessert. The draft catalog also lists agar in "Тирамису на цикории", "Бенто тирамису" and "Клубничные пирожные"; whether they get "do not freeze" too is **[Open]**.
 

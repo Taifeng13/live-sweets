@@ -4,7 +4,7 @@ import DessertCard from '../../components/DessertCard.astro';
 import HowToOrderShort from '../../components/HowToOrderShort.astro';
 import OrderButton from '../../components/OrderButton.astro';
 import { getDesserts, groupByCategory } from '../../lib/catalog';
-import { allergenFilters, categories, labelOrder, labels } from '../../data/taxonomy';
+import { categories, labelOrder, labels } from '../../data/taxonomy';
 import { kidsNote, orderTerms } from '../../data/site';
 
 const desserts = await getDesserts();
@@ -47,15 +47,6 @@ const groups = groupByCategory(desserts);
               <label class="check">
                 <input type="checkbox" name="for" value={l} />
                 <span>{labels[l].toLowerCase()}</span>
-              </label>
-            ))}
-          </fieldset>
-          <fieldset>
-            <legend>Без&nbsp;аллергена</legend>
-            {Object.entries(allergenFilters).map(([id, name]) => (
-              <label class="check">
-                <input type="checkbox" name="free" value={id} />
-                <span>{name}</span>
               </label>
             ))}
           </fieldset>

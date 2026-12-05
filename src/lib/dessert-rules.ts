@@ -4,9 +4,7 @@ import {
   diabetesSweeteners,
   labelOrder,
   type Allergen,
-  type AllergenFilter,
   type Label,
-  type StoredLabel,
   type Sweetener,
 } from '../data/taxonomy';
 import { orderTerms } from '../data/site';
@@ -31,20 +29,13 @@ export function isNutFree(allergens: readonly Allergen[]): boolean {
 }
 
 export function labelsFor(d: {
-  labels: readonly StoredLabel[];
   sweeteners: readonly Sweetener[];
   allergens: readonly Allergen[];
 }): Label[] {
-  const set = new Set<Label>(d.labels);
+  const set = new Set<Label>();
   if (isNutFree(d.allergens)) set.add('nutFree');
   if (isDiabetesFriendly(d.sweeteners)) set.add('diabetes');
   return labelOrder.filter((l) => set.has(l));
-}
-
-/** Which "without allergen" filters a dessert satisfies. */
-export function allergenFreeFlags(allergens: readonly Allergen[]): AllergenFilter[] {
-  const groups = new Set(allergens.map((a) => allergenInfo[a].group));
-  return (['peanut', 'soy', 'oats'] as const).filter((g) => !groups.has(g));
 }
 
 const NBSP = String.fromCharCode(0x00a0);

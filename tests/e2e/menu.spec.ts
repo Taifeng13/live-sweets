@@ -33,13 +33,6 @@ test.describe('menu filters', () => {
     await expect(page.getByRole('link', { name: 'Написать Елене' })).toBeVisible();
   });
 
-  test('allergen-free filter hides desserts with that allergen', async ({ page }) => {
-    await page.goto('/menu?free=soy');
-    for (const card of await visibleCards(page).all()) {
-      await expect(card).toHaveAttribute('data-free', /soy/);
-    }
-  });
-
   test('no "in stock" label or filter is rendered', async ({ page }) => {
     await page.goto('/menu');
     await expect(page.getByText('Только в наличии')).toHaveCount(0);

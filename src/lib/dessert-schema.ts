@@ -1,7 +1,7 @@
 // Dessert data schema without the image field, so it can be unit-tested with fixtures.
 // src/content.config.ts adds `photos` (needs Astro's image() helper) on top of it.
 import { z } from 'astro/zod';
-import { allergenIds, categoryIds, storedLabelIds, sweetenerIds } from '../data/taxonomy';
+import { allergenIds, categoryIds, sweetenerIds } from '../data/taxonomy';
 
 const price = z.discriminatedUnion('type', [
   z.object({
@@ -37,8 +37,6 @@ export const dessertFields = z.object({
   ingredients: z.array(z.string().min(1)).min(1),
   sweeteners: z.array(z.enum(sweetenerIds)).min(1),
   allergens: z.array(z.enum(allergenIds)),
-  /** Only labels confirmed by Elena's materials. "Можно при диабете" and "Без орехов" are derived. */
-  labels: z.array(z.enum(storedLabelIds)).default([]),
   price,
   nutrition: z
     .object({

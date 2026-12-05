@@ -52,22 +52,22 @@ const occasions = [
   {
     title: 'Если\u00A0есть аллергия',
     text: 'Без\u00A0молока, яиц\u00A0и\u00A0пшеничной муки. Почти во\u00A0всех десертах есть\u00A0орехи, но\u00A0есть и\u00A0десерты без\u00A0орехов\u00A0— у\u00A0них\u00A0своя метка.',
-    href: `/menu${serializeFilterState({ category: '', for: ['nutFree'], free: [] })}`,
+    href: `/menu${serializeFilterState({ category: '', for: ['nutFree'] })}`,
   },
   {
     title: 'В\u00A0пост',
-    text: 'Всё\u00A0меню растительное, а\u00A0у\u00A0постных десертов есть\u00A0метка\u00A0— в\u00A0том\u00A0числе у\u00A0пасхальных raw-куличей.',
-    href: `/menu${serializeFilterState({ category: '', for: ['fasting'], free: [] })}`,
+    text: 'Всё\u00A0меню растительное: без\u00A0молока, яиц\u00A0и\u00A0белого сахара\u00A0— в\u00A0том\u00A0числе пасхальные raw-куличи.',
+    href: '/menu',
   },
   {
     title: 'На\u00A0детский праздник',
     text: 'Бенто и\u00A0пирожные со\u00A0знакомым вкусом\u00A0— без\u00A0белого сахара. Тирамису готовлю на\u00A0цикории, без\u00A0кофе.',
-    href: `/menu${serializeFilterState({ category: 'bento', for: [], free: [] })}`,
+    href: `/menu${serializeFilterState({ category: 'bento', for: [] })}`,
   },
   {
     title: 'Если\u00A0следите за\u00A0сахаром',
     text: 'Десерты на\u00A0аллюлозе и\u00A0стевии отмечены «можно при\u00A0диабете». Подсластитель указан в\u00A0каждой карточке.',
-    href: `/menu${serializeFilterState({ category: '', for: ['diabetes'], free: [] })}`,
+    href: `/menu${serializeFilterState({ category: '', for: ['diabetes'] })}`,
   },
   {
     title: 'Если\u00A0считаете КБЖУ',
@@ -77,7 +77,7 @@ const occasions = [
   {
     title: 'В\u00A0подарок',
     text: 'Коробка из\u00A09\u00A0или\u00A012\u00A0конфет ручной работы\u00A0— красиво и\u00A0подходит тем, кому нельзя обычных сладостей.',
-    href: `/menu${serializeFilterState({ category: 'sweets', for: [], free: [] })}`,
+    href: `/menu${serializeFilterState({ category: 'sweets', for: [] })}`,
   },
 ];
 
@@ -228,7 +228,7 @@ const rawCards = [
       <ul class="cat-grid" role="list">
         {groups.map((g) => (
           <li class="cat-card">
-            <a href={`/menu${serializeFilterState({ category: g.category, for: [], free: [] })}`}>
+            <a href={`/menu${serializeFilterState({ category: g.category, for: [] })}`}>
               <Picture
                 src={g.items[0]!.photos[0]!}
                 alt={g.items[0]!.photoAlt}
