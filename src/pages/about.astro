@@ -1,13 +1,15 @@
 ---
 // About page (structure document v3, section «Страница: Обо мне»).
 // The GTRK video is embedded on owner instruction of 2026-11-29, click-to-load;
-// certificate scans are still pending (docs/REQUIREMENTS.md, open questions).
+// the «Магистр RAW десертов» certificate was added 2026-12-05, other certificate
+// scans are still pending (docs/REQUIREMENTS.md, open questions).
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import { processSteps } from '../data/process';
 import elenaWide from '../assets/elena-wide.jpg';
 import elenaTeaCeremony from '../assets/elena-tea-ceremony.jpg';
+import certificateMagistrRaw from '../assets/certificate-magistr-raw.jpg';
 
 const principles = [
   {
@@ -193,6 +195,17 @@ const timeline = [
           </li>
         ))}
       </ol>
+      <figure class="certificate">
+        <Picture
+          src={certificateMagistrRaw}
+          alt="Сертификат Елены Андросовой за прохождение курса «Магистр RAW десертов», апрель 2024"
+          widths={[480, 720, 1080]}
+          sizes="(min-width: 700px) 36rem, 100vw"
+          formats={['avif', 'webp']}
+          class="certificate-img"
+        />
+        <figcaption>Сертификат курса&nbsp;«Магистр RAW десертов», апрель 2024</figcaption>
+      </figure>
       <p class="muted">
         До открытия кафе долго работала с чаем: чайные мастера, чайные церемонии; училась у
         raw-кондитеров и мастера шоколада. Участница клуба «Вкус здоровья».
@@ -270,6 +283,20 @@ const timeline = [
     border-radius: var(--radius-card);
   }
   .story-photo figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+  .certificate {
+    max-width: 36rem;
+    margin: 1.5rem 0;
+  }
+  .certificate :global(.certificate-img) {
+    width: 100%;
+    border: var(--border);
+    border-radius: var(--radius-card);
+  }
+  .certificate figcaption {
     margin-top: 0.5rem;
     font-size: var(--text-small);
     color: var(--color-text-muted);
