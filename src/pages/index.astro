@@ -6,6 +6,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import HowToOrderShort from '../components/HowToOrderShort.astro';
 import ContactsBlock from '../components/ContactsBlock.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../components/icon-paths';
 import { business, orderTerms, telegramChannelUrl, maxChannelUrl } from '../data/site';
 import { processSteps } from '../data/process';
 import { categories, type Category } from '../data/taxonomy';
@@ -17,11 +19,11 @@ import elenaWide from '../assets/elena-wide.jpg';
 import cutCloseup from '../assets/desserts/pancho-2.jpg';
 
 const rub = formatRub(orderTerms.cakePricePerKg);
-const facts = [
-  `С\u00A0${business.since}\u00A0года`,
-  `На заказ — за\u00A0${orderTerms.leadTimeDays}\u00A0дня`,
-  `Торты — ${rub}\u00A0за\u00A0кг`,
-  'Самовывоз и\u00A0Яндекс Go по\u00A0Краснодару',
+const facts: { icon: IconName; text: string }[] = [
+  { icon: 'calendar-blank', text: `С\u00A0${business.since}\u00A0года` },
+  { icon: 'timer', text: `На заказ — за\u00A0${orderTerms.leadTimeDays}\u00A0дня` },
+  { icon: 'scales', text: `Торты — ${rub}\u00A0за\u00A0кг` },
+  { icon: 'scooter', text: 'Самовывоз и\u00A0Яндекс Go по\u00A0Краснодару' },
 ];
 
 const desserts = await getDesserts();
@@ -48,33 +50,39 @@ const categoryLines: Record<Category, string> = {
   seasonal: 'Raw-куличи, торт-кулич и\u00A0новогодние десерты',
 };
 
-const occasions = [
+const occasions: { icon: IconName; title: string; text: string; href: string }[] = [
   {
+    icon: 'hand-heart',
     title: 'Если\u00A0есть аллергия',
     text: 'Без\u00A0молока, яиц\u00A0и\u00A0пшеничной муки. Почти во\u00A0всех десертах есть\u00A0орехи, но\u00A0есть и\u00A0десерты без\u00A0орехов\u00A0— у\u00A0них\u00A0своя метка.',
     href: `/menu${serializeFilterState({ category: '', for: ['nutFree'] })}`,
   },
   {
+    icon: 'leaf',
     title: 'В\u00A0пост',
     text: 'Всё\u00A0меню растительное: без\u00A0молока, яиц\u00A0и\u00A0белого сахара\u00A0— в\u00A0том\u00A0числе пасхальные raw-куличи.',
     href: '/menu',
   },
   {
+    icon: 'balloon',
     title: 'На\u00A0детский праздник',
     text: 'Бенто и\u00A0пирожные со\u00A0знакомым вкусом\u00A0— без\u00A0белого сахара. Тирамису готовлю на\u00A0цикории, без\u00A0кофе.',
     href: `/menu${serializeFilterState({ category: 'bento', for: [] })}`,
   },
   {
+    icon: 'drop',
     title: 'Если\u00A0следите за\u00A0сахаром',
     text: 'Десерты на\u00A0аллюлозе и\u00A0стевии отмечены «можно при\u00A0диабете». Подсластитель указан в\u00A0каждой карточке.',
     href: `/menu${serializeFilterState({ category: '', for: ['diabetes'] })}`,
   },
   {
+    icon: 'chart-donut',
     title: 'Если\u00A0считаете КБЖУ',
     text: 'У\u00A0многих десертов указана пищевая ценность на\u00A0100\u00A0г.',
     href: '/menu',
   },
   {
+    icon: 'gift',
     title: 'В\u00A0подарок',
     text: 'Коробка из\u00A09\u00A0или\u00A012\u00A0конфет ручной работы\u00A0— красиво и\u00A0подходит тем, кому нельзя обычных сладостей.',
     href: `/menu${serializeFilterState({ category: 'sweets', for: [] })}`,
@@ -104,20 +112,24 @@ const faq = [
   },
 ];
 
-const rawCards = [
+const rawCards: { icon: IconName; title: string; text: string }[] = [
   {
+    icon: 'thermometer-cold',
     title: 'Без\u00A0выпечки',
     text: 'Продукты не\u00A0нагреваются выше 45 °C.',
   },
   {
+    icon: 'cube',
     title: 'Без\u00A0сахара',
     text: 'Сладость дают финики, фрукты, сиропы топинамбура и\u00A0цикория, аллюлоза или\u00A0стевия. Что\u00A0именно\u00A0— написано в\u00A0каждой карточке.',
   },
   {
+    icon: 'grains-slash',
     title: 'Без\u00A0муки',
     text: 'Основа\u00A0— из\u00A0орехов, семян и\u00A0фиников.',
   },
   {
+    icon: 'egg-crack',
     title: 'Без\u00A0яиц\u00A0и\u00A0молочного',
     text: 'Кремы\u00A0— на\u00A0орехах, молоко\u00A0— миндальное, фундучное, фисташковое\u00A0— готовлю сама.',
   },
@@ -163,7 +175,10 @@ const rawCards = [
     <div class="container">
       <ul class="facts" role="list">
         {facts.map((f) => (
-          <li>{f}</li>
+          <li>
+            <Icon name={f.icon} size={22} />
+            <span>{f.text}</span>
+          </li>
         ))}
       </ul>
     </div>
@@ -182,7 +197,10 @@ const rawCards = [
         <ul class="raw-cards" role="list">
           {rawCards.map((c) => (
             <li>
-              <h3>{c.title}</h3>
+              <h3>
+                <Icon name={c.icon} size={22} />
+                {c.title}
+              </h3>
               <p>{c.text}</p>
             </li>
           ))}
@@ -206,7 +224,10 @@ const rawCards = [
 
   <section id="available" class="section" aria-labelledby="available-title">
     <div class="container available">
-      <h2 id="available-title">В&nbsp;наличии сейчас</h2>
+      <h2 id="available-title" class="heading-with-icon">
+        <Icon name="storefront" size={28} />
+        В&nbsp;наличии сейчас
+      </h2>
       <p>
         Готовые десерты, которые можно забрать сегодня, я сразу публикую в Telegram-канале и в MAX.
         Там же бывают половинки тортов: на заказ я готовлю только целые.
@@ -312,6 +333,7 @@ const rawCards = [
       <ul class="occasion-grid" role="list">
         {occasions.map((o) => (
           <li class="occasion-card">
+            <Icon name={o.icon} size={26} class="occasion-icon" />
             <h3>{o.title}</h3>
             <p>{o.text}</p>
             <a class="btn btn-secondary" href={o.href}>
@@ -351,7 +373,10 @@ const rawCards = [
       <h2 id="faq-title">Частые вопросы</h2>
       {faq.map((f) => (
         <details>
-          <summary>{f.q}</summary>
+          <summary>
+            {f.q}
+            <Icon name="caret-down" size={18} class="faq-caret" />
+          </summary>
           <p>{f.a}</p>
         </details>
       ))}
@@ -407,6 +432,25 @@ const rawCards = [
     list-style: none;
     text-align: center;
   }
+  .facts li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .facts svg {
+    flex-shrink: 0;
+    color: var(--color-accent);
+  }
+  .heading-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .heading-with-icon svg {
+    flex-shrink: 0;
+    color: var(--color-accent);
+  }
   .available {
     padding-block: 2.5rem;
     border-radius: var(--radius-card);
@@ -442,8 +486,15 @@ const rawCards = [
     background: var(--color-bg);
   }
   .raw-cards h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-bottom: 0.25rem;
     font-size: 1.25rem;
+  }
+  .raw-cards h3 svg {
+    flex-shrink: 0;
+    color: var(--color-accent);
   }
   .raw-cards p {
     margin: 0;
@@ -589,6 +640,9 @@ const rawCards = [
     margin: 0;
     font-size: 1.25rem;
   }
+  .occasion-icon {
+    color: var(--color-accent);
+  }
   .occasion-card p {
     flex: 1;
     margin: 0;
@@ -638,8 +692,23 @@ const rawCards = [
     background: var(--color-bg);
   }
   summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     cursor: pointer;
     font-weight: 500;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-caret {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    transition: transform 150ms;
+  }
+  details[open] .faq-caret {
+    transform: rotate(180deg);
   }
   details p {
     margin: 0.75rem 0 0;

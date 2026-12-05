@@ -87,12 +87,13 @@ Raleway from the client's original wish list is **not used**: the approved conce
 - Reading measure: prose containers use `.narrow` (44rem in `global.css`). Body copy wraps with `text-wrap: pretty` and uses `--leading-body` (120 %); headings use 110 %.
 - Browser surfaces are themed from the palette: text selection is terracotta (`::selection`), scrollbars use bamboo-on-tablecloth colors.
 - The home block «От сада до десерта» has no garden photo yet; it is a plain section on the background, without a photo background.
+- Icons (owner-approved 2026-12-05): [Phosphor](https://phosphoricons.com) regular weight, inline SVG via `src/components/Icon.astro` (path data in `icon-paths.ts`, MIT license, no runtime dependency). Icons are decorative (`aria-hidden`), sized 18–32 px, colored `var(--color-accent)` (accent) or `var(--color-text-muted)` (FAQ carets). Used in: home facts strip, «Что такое raw-десерт» cards, occasion cards, «В наличии сейчас» heading, FAQ disclosure carets, map placeholder, dessert storage heading and gallery play button, reviews heading. Process steps keep their numbers instead of icons — the sequence is the meaning there.
 - Pen drawings, linen texture, sprig dividers and their draw-on animation are **not implemented yet**: the drawings do not exist.
 - Mobile layouts, the menu, the dessert page, the home page blocks and the dialog were built from these rules and need the client's review.
 
 ## Open design items
 
 - Logo: not approved; placeholder in use.
-- Pen drawings and icons: to be produced.
+- Pen drawings: to be produced. UI icons: Phosphor (see Implementation notes).
 - Garden photo for the home block «От сада до десерта» and wide photos for other blocks: pending; the block ships without a photo background.
 - Mobile layouts, menu, dessert page, home blocks and dialog: built from these rules, then reviewed by the client.

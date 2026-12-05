@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
+import Icon from '../components/Icon.astro';
 import review01 from '../assets/reviews/review-01.jpg';
 import review02 from '../assets/reviews/review-02.jpg';
 import review03 from '../assets/reviews/review-03.jpg';
@@ -47,7 +48,10 @@ const reviews = [
   description="Отзывы клиентов о raw-десертах Live Sweets: торты, пирожные и конфеты без сахара на заказ в Краснодаре. Скриншоты из переписки, имена скрыты."
 >
   <div class="container section">
-    <h1>Отзывы</h1>
+    <h1 class="heading-with-icon">
+      <Icon name="quotes" size={32} />
+      Отзывы
+    </h1>
 
     <div class="reviews-grid">
       {reviews.map((r, i) => (
@@ -78,6 +82,15 @@ const reviews = [
 </BaseLayout>
 
 <style>
+  .heading-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .heading-with-icon svg {
+    flex-shrink: 0;
+    color: var(--color-accent);
+  }
   .reviews-grid {
     columns: 3 16rem;
     column-gap: 1.5rem;

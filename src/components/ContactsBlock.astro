@@ -1,5 +1,6 @@
 ---
 import { business, messengers, telegramChannelUrl } from '../data/site';
+import Icon from './Icon.astro';
 const chats = messengers.filter((m) => m.chatUrl);
 const mapSrc = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent('Краснодар, улица Седина, 23/1')}&z=16`;
 ---
@@ -28,6 +29,7 @@ const mapSrc = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent('Кр
       </p>
     </div>
     <div class="map" data-map data-src={mapSrc}>
+      <Icon name="map-pin" size={32} class="map-pin" />
       <p>Карта загрузится только по&nbsp;нажатию.</p>
       <div class="map-actions">
         <button type="button" class="btn btn-secondary" data-map-load>
@@ -85,6 +87,9 @@ const mapSrc = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent('Кр
   .map[data-loaded] {
     padding: 0;
     overflow: hidden;
+  }
+  .map-pin {
+    color: var(--color-accent);
   }
   .map :global(iframe) {
     width: 100%;

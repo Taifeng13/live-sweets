@@ -4,6 +4,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import HowToOrderShort from '../components/HowToOrderShort.astro';
+import Icon from '../components/Icon.astro';
 import { business, kidsNote, orderTerms, telegramChannelUrl } from '../data/site';
 import { formatRub } from '../lib/dessert-rules';
 
@@ -148,7 +149,10 @@ const faq = [
       <h2 id="faq-title">Вопросы и&nbsp;ответы</h2>
       {faq.map((item) => (
         <details class="faq">
-          <summary>{item.q}</summary>
+          <summary>
+            {item.q}
+            <Icon name="caret-down" size={18} class="faq-caret" />
+          </summary>
           <p>{item.a}</p>
         </details>
       ))}
@@ -183,9 +187,24 @@ const faq = [
     padding-block: 0.75rem;
   }
   .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     cursor: pointer;
     font-weight: 500;
     min-height: 2rem;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-caret {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    transition: transform 150ms;
+  }
+  .faq[open] .faq-caret {
+    transform: rotate(180deg);
   }
   .faq p {
     margin: 0.5rem 0 0;

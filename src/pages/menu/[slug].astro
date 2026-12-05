@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DessertCard from '../../components/DessertCard.astro';
 import LabelChips from '../../components/LabelChips.astro';
 import OrderButton from '../../components/OrderButton.astro';
+import Icon from '../../components/Icon.astro';
 import { getDesserts, relatedDesserts, type Dessert } from '../../lib/catalog';
 import { categories, sweeteners as sweetenerNames } from '../../data/taxonomy';
 import { listAllergens, isNutFree } from '../../lib/dessert-rules';
@@ -93,10 +94,9 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
                   style={`background-image: url('${videoPoster.src}')`}
                   aria-label={`Смотреть видео: ${d.name}`}
                 >
-                  <svg class="play" width="40" height="40" viewBox="0 0 56 56" aria-hidden="true">
-                    <circle cx="28" cy="28" r="27" fill="var(--color-bg)" />
-                    <path d="M23 18l16 10-16 10z" fill="var(--color-accent)" />
-                  </svg>
+                  <span class="play">
+                    <Icon name="play" size={20} />
+                  </span>
                   <span class="video-hint">Видео</span>
                 </button>
               </div>
@@ -124,7 +124,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
         </p>
         {!d.source.confirmedByOwner && (
           <p class="draft" role="note">
-            Черновик: данные взяты из\u00A0Telegram-канала и\u00A0ждут подтверждения Елены.
+            Черновик: данные взяты из&nbsp;Telegram-канала и&nbsp;ждут подтверждения Елены.
           </p>
         )}
       </div>
@@ -166,7 +166,10 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
       </section>
 
       <section aria-labelledby="storage-title">
-        <h2 id="storage-title">Как&nbsp;хранить</h2>
+        <h2 id="storage-title" class="heading-with-icon">
+          <Icon name="snowflake" size={24} />
+          Как&nbsp;хранить
+        </h2>
         {d.storage === 'noFreeze' ? (
           <p>
             Храните в холодильнике до {orderTerms.storageFridgeDays} суток. Замораживать этот десерт
@@ -370,7 +373,14 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
     position: relative;
   }
   .gallery .play {
-    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-accent);
     box-shadow: var(--shadow-soft);
   }
   .gallery :global(video) {
@@ -388,6 +398,15 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
   }
   .info h1 {
     margin: 0;
+  }
+  .heading-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .heading-with-icon svg {
+    flex-shrink: 0;
+    color: var(--color-accent);
   }
   .summary,
   .status {
