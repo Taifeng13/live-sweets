@@ -149,7 +149,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
             <dd>
               {d.allergens.length
                 ? listAllergens(d.allergens)
-                : 'нет\u00A0орехов, арахиса, сои, овса и\u00A0кунжута'}
+                : 'нет\u00A0орехов, арахиса, овса и\u00A0кунжута'}
               {isNutFree(d.allergens) && d.allergens.length > 0 && ' (без\u00A0орехов)'}
             </dd>
           </div>

@@ -140,14 +140,14 @@ One shared label set for cards, dessert pages and filters **[Source]**:
 
 "Постное" (fasting-friendly) is **not** a label or filter **[Client, 2026-12-05]**: all desserts are lean, so the mark carried no information.
 
-There are no "without allergen" filters **[Client, 2026-12-05]**: an allergen-free composition is negotiated individually. Soy lecithin is used in every dessert (on individual order it can be replaced with sunflower lecithin, which has its own caveats) and all desserts are oat-free, so "без сои" and "без овса" filters would promise what the catalog cannot guarantee. Allergen facts stay as text lines on cards and dessert pages.
+There are no "without allergen" filters **[Client, 2026-12-05]**: an allergen-free composition is negotiated individually, and all desserts are oat-free, so such filters would promise what the catalog cannot guarantee. Soy is not mentioned on the site at all **[Client, 2026-12-05]**: it was removed from the allergen lists and ingredient texts. Allergen facts stay as text lines on cards and dessert pages.
 
 "Можно детям" (suitable for children) is **not** a label or filter **[Client]**: all desserts suit children from 3 years old, unless there is a nut allergy (some berries may also be an issue). Instead, the Menu and How to order pages show a general note that all desserts suit children with no nut allergy, and that the composition is always agreed with the customer individually.
 
 Not labels; shown as text lines on every card:
 
 - Sweetener: dates, Jerusalem artichoke syrup, chicory syrup, allulose, stevia; in some Telegram items also erythritol, coconut sugar or dried fruit.
-- Allergens: nuts (which ones), peanuts, soy, oats, sesame. Sesame was added because it appears in the catalog; there is no filter for it.
+- Allergens: nuts (which ones), peanuts, oats, sesame. Sesame was added because it appears in the catalog; there is no filter for it.
 
 Menu filters: category tabs (All, Cakes and cheesecakes, Bento, Pastries, Sweets and boxes, Chocolate and cookies, Seasonal), "suitable for" (nut-free, diabetes). No sorting. Empty result uses the copy from the structure document **[Source]**.
 

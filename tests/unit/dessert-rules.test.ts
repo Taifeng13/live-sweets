@@ -36,7 +36,7 @@ describe('isDiabetesFriendly (client rule: only allulose and/or stevia)', () => 
 describe('isNutFree', () => {
   it('is true without nuts and peanuts', () => {
     expect(isNutFree([])).toBe(true);
-    expect(isNutFree(['soy', 'sesame', 'oats'])).toBe(true);
+    expect(isNutFree(['sesame', 'oats'])).toBe(true);
   });
   it('is false with any tree nut or peanut', () => {
     expect(isNutFree(['cashew'])).toBe(false);

@@ -437,10 +437,25 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    /* Left-aligned lines: a wrapping label keeps the same icon gap as the others. */
+    text-align: left;
   }
   .facts svg {
     flex-shrink: 0;
     color: var(--color-accent);
+  }
+  @media (max-width: 700px) {
+    .facts {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 1.25rem;
+    }
+    .facts li {
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+    .facts svg {
+      margin-top: -0.1rem;
+    }
   }
   .heading-with-icon {
     display: flex;

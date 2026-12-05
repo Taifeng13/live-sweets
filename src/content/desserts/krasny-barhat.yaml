@@ -19,10 +19,9 @@ ingredients:
     кокосовая стружка,
     сублимированная малина,
     розовая соль,
-    соевый лецитин,
   ]
 sweeteners: [dates, chicorySyrup]
-allergens: [almond, cashew, soy]
+allergens: [almond, cashew]
 price: { type: perKg }
 photos:
   [

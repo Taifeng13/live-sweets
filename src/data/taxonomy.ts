@@ -52,14 +52,13 @@ export const allergens = {
   macadamia: { name: 'макадамия', group: 'nuts' },
   pecan: { name: 'пекан', group: 'nuts' },
   peanut: { name: 'арахис', group: 'peanut' },
-  soy: { name: 'соя', group: 'soy' },
   oats: { name: 'овёс', group: 'oats' },
   sesame: { name: 'кунжут', group: 'sesame' },
 } as const;
 export type Allergen = keyof typeof allergens;
 export const allergenIds = Object.keys(allergens) as [Allergen, ...Allergen[]];
 
-// No "without allergen" filters: allergens are negotiated individually, soy lecithin
-// is in every dessert (sunflower replacement on request) and all desserts are
-// oat-free, so those filters promised what the catalog cannot guarantee
-// (client decision of 2026-12-05). Allergen facts stay on cards and dessert pages.
+// No "without allergen" filters: allergens are negotiated individually and all desserts
+// are oat-free, so such filters promised what the catalog cannot guarantee
+// (client decision of 2026-12-05). Soy is not mentioned on the site at all
+// (same decision). Allergen facts stay on cards and dessert pages.

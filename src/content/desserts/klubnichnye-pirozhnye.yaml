@@ -16,12 +16,11 @@ ingredients:
     аллюлоза,
     стевия,
     кокосовое масло,
-    соевый лецитин,
     розовая соль,
     порошок питахайи,
   ]
 sweeteners: [allulose, stevia]
-allergens: [almond, soy]
+allergens: [almond]
 price: { type: perItem, rub: 400, weightG: 100, minQty: 4 }
 nutrition: { per: piece, kcal: 105, protein: 2.3, fat: 9.5, carbs: 2.8 }
 photos:
