@@ -60,7 +60,7 @@ Raleway from the client's original wish list is **not used**: the approved conce
 ### Shapes, depth, spacing
 
 - Radius: cards and photos 14–16 px; buttons 10–12 px; chips and labels fully rounded; dialog 20 px.
-- Borders: 1 px `--color-line` on cards on white.
+- Borders: cards and framed boxes use 2 px `--color-line` (`--border-strong`, owner request of 2026-12-06); hairlines (header, footer, timeline rows, facts strip) stay 1 px `--color-line` (`--border`).
 - Shadows: soft and warm, only on hover and on the dialog.
 - Linen texture on linen surfaces at 3–5% opacity. Wood appears as the bamboo color only, not as a photo texture.
 - Section spacing 96–128 px on desktop. Catalog: three large cards per row on desktop, photo 4:5.

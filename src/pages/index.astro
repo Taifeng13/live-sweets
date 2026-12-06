@@ -528,7 +528,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   }
   .raw-cards li {
     padding: 1.25rem;
-    border: var(--border);
+    border: var(--border-strong);
     border-radius: var(--radius-card);
     background: var(--color-bg);
   }
@@ -568,7 +568,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     display: flex;
     flex-direction: column;
     height: 100%;
-    border: var(--border);
+    border: var(--border-strong);
     border-radius: var(--radius-card);
     background: var(--color-bg);
     color: var(--color-text);
@@ -690,7 +690,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     content: '';
     position: absolute;
     left: 0;
-    top: 0.65em;
+    /* Dot centered on the first text line: (line box − dot size) / 2. */
+    top: calc((1em * var(--leading-body) - 0.5rem) / 2);
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
@@ -709,7 +710,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     flex-direction: column;
     gap: 0.5rem;
     padding: 1.5rem;
-    border: var(--border);
+    border: var(--border-strong);
     border-radius: var(--radius-card);
     background: var(--color-bg);
   }
@@ -799,7 +800,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   details {
     margin-bottom: 0.75rem;
     padding: 1rem 1.25rem;
-    border: var(--border);
+    border: var(--border-strong);
     border-radius: var(--radius-card);
     background: var(--color-bg);
   }

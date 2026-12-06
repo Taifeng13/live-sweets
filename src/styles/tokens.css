@@ -32,6 +32,8 @@
   --radius-dialog: 20px;
   --radius-pill: 999px;
   --border: 1px solid var(--color-line);
+  /* Thicker outline for cards and framed boxes (owner request of 2026-12-06). */
+  --border-strong: 2px solid var(--color-line);
   --shadow-soft: 0 10px 30px rgb(59 42 32 / 0.12);
 
   /* Spacing */
