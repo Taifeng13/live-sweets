@@ -442,10 +442,6 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     gap: 0.75rem;
     margin-top: 1.5rem;
   }
-  .hero-photos {
-    /* Bleed to the right screen edge: past the container gutter on wide screens. */
-    margin-right: calc(-1 * max(var(--gutter), (100vw - var(--content-width)) / 2 + var(--gutter)));
-  }
   .hero-photos :global(.hero-photo) {
     display: block;
     width: 100%;
@@ -831,9 +827,6 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     .raw-grid,
     .elena-grid {
       grid-template-columns: 1fr;
-    }
-    .hero-photos {
-      margin-right: 0;
     }
     .raw-photo {
       order: -1;
