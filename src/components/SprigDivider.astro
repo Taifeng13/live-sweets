@@ -23,7 +23,10 @@ const { img } = Astro.props;
     width: 170px;
     height: auto;
   }
-  /* Less empty space between the divider and the next section. */
+  /* Equal, compact space on both sides of the divider. */
+  :global(.section:has(+ .sprig-divider)) {
+    padding-bottom: calc(var(--space-section) / 4);
+  }
   :global(.sprig-divider + .section) {
     padding-top: calc(var(--space-section) / 4);
   }

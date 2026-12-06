@@ -733,15 +733,19 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     gap: 2rem;
   }
   .garden-head-text {
-    flex: 1;
+    flex: 0 1 auto;
     min-width: 0;
+    max-width: 36rem;
   }
+  /* The fig is centered between the text and the container edge. */
   .garden-fig {
-    flex-shrink: 0;
-    width: 300px;
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
   }
   .garden-fig :global(img) {
-    width: 100%;
+    width: 300px;
+    max-width: 100%;
     height: auto;
   }
   @media (max-width: 700px) {
@@ -749,9 +753,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
       flex-direction: column;
       gap: 0.5rem;
     }
-    .garden-fig {
+    .garden-fig :global(img) {
       width: 190px;
-      align-self: center;
     }
   }
   .garden-steps {
