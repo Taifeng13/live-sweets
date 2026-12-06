@@ -55,6 +55,12 @@ const rub = formatRub(orderTerms.cakePricePerKg);
     list-style: none;
     counter-reset: step;
   }
+  /* Tablet: a 2x2 grid instead of a 3+1 or 4-in-a-row wrap. */
+  @media (min-width: 601px) and (max-width: 1000px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
   .steps li {
     counter-increment: step;
     padding: 1.25rem;

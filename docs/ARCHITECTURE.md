@@ -79,7 +79,7 @@ src/
     menu-filter.ts         # filter state, URL serialization, matching
     catalog.ts             # reads the collection, adds derived fields, sorting, grouping, related desserts
   components/              # Header, Footer, OrderButton, MessengerDialog, DessertCard, LabelChips, HowToOrderShort, ContactsBlock, Icon (+ icon-paths), SprigDivider
-  layouts/BaseLayout.astro # <head>, SEO tags, fonts, header, footer, dialog, floating mobile order button, seasonal banner
+  layouts/BaseLayout.astro # <head>, SEO tags, fonts, header, footer, dialog, seasonal banner
   pages/
     index.astro            # home: blocks 1–7, 9–11 of the structure document
     about.astro            # About: Elena, history, principles, process, ingredients, experience, CTA

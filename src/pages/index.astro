@@ -18,7 +18,9 @@ import { serializeFilterState } from '../lib/menu-filter';
 import heroPhoto from '../assets/hero-main.png';
 import elenaWide from '../assets/elena-wide.jpg';
 import cutCloseup from '../assets/desserts/pancho-2.jpg';
-import sprig from '../assets/illustrations/sprig.png';
+import sprigLeaf from '../assets/illustrations/sprig-leaf.png';
+import sprigBlossom from '../assets/illustrations/sprig-blossom.png';
+import sprigBranch from '../assets/illustrations/sprig-branch.png';
 import figBranch from '../assets/illustrations/fig-branch.png';
 
 const rub = formatRub(orderTerms.cakePricePerKg);
@@ -187,7 +189,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     </div>
   </section>
 
-  <SprigDivider img={sprig} />
+  <SprigDivider img={sprigLeaf} />
 
   <section class="section" aria-labelledby="raw-title">
     <div class="container raw-grid">
@@ -292,44 +294,50 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     </div>
   </section>
 
-  <SprigDivider img={sprig} />
+  <SprigDivider img={sprigBlossom} />
 
   <section class="section" aria-labelledby="elena-title">
-    <div class="container elena-grid">
-      <figure class="elena-photo reveal">
-        <Picture
-          src={elenaWide}
-          alt="Елена за столом режет торт, рядом цветы и чашки с чаем"
-          widths={[600, 1000, 1600]}
-          sizes="(min-width: 900px) 46vw, 100vw"
-          formats={['avif', 'webp']}
-          class="elena-img"
-        />
-      </figure>
-      <div class="reveal">
-        <h2 id="elena-title">Здравствуйте, я&nbsp;Елена</h2>
-        <p>
-          С 1987 года я питаюсь растительно, сейчас — с уклоном в сыроедение. Пришла к этому после
-          серьёзной болезни — и быстро поняла, как не хватает сладкого, от которого не нужно
-          отказываться.
-        </p>
-        <p>
-          В 2017 году я открыла онлайн raw vegan кафе, а потом оставила главное — десерты. Училась у
-          raw-кондитеров и мастера шоколада, окончила курс «Магистр RAW десертов». Готовлю дома, в
-          Краснодаре, — рядом сад, где растут инжир, абрикосы, малина и травы для моих тортов.
-        </p>
-        <blockquote>
-          «Хочу, чтобы жизнь людей с ограничениями в питании была вкусной, здоровой и радостной».
-        </blockquote>
+    <div class="container">
+      <div class="elena-top">
+        <figure class="elena-photo reveal">
+          <Picture
+            src={elenaWide}
+            alt="Елена за столом режет торт, рядом цветы и чашки с чаем"
+            widths={[600, 1000, 1600]}
+            sizes="(min-width: 900px) 46vw, 100vw"
+            formats={['avif', 'webp']}
+            class="elena-img"
+          />
+        </figure>
+        <div class="reveal">
+          <h2 id="elena-title">Здравствуйте, я&nbsp;Елена</h2>
+          <p>
+            С 1987 года я питаюсь растительно, сейчас — с уклоном в сыроедение. Пришла к этому после
+            серьёзной болезни — и быстро поняла, как не хватает сладкого, от которого не нужно
+            отказываться.
+          </p>
+          <p>
+            В 2017 году я открыла онлайн raw vegan кафе, а потом оставила главное — десерты. Училась
+            у raw-кондитеров и мастера шоколада, окончила курс «Магистр RAW десертов». Готовлю дома,
+            в Краснодаре, — рядом сад, где растут инжир, абрикосы, малина и травы для моих тортов.
+          </p>
+        </div>
+      </div>
+      <div class="elena-bottom">
         <ul class="elena-facts" role="list">
           <li>С&nbsp;1987&nbsp;года на&nbsp;растительном питании</li>
           <li>Live Sweets — с&nbsp;2017&nbsp;года</li>
           <li>Два&nbsp;эфира на&nbsp;местном ТВ, в&nbsp;том&nbsp;числе ГТРК «Краснодар»</li>
           <li>Курсы «Магистр RAW десертов» и&nbsp;«Сладкое можно»</li>
         </ul>
-        <p>
-          <a href="/about">Моя&nbsp;история</a>
-        </p>
+        <div class="reveal">
+          <blockquote>
+            «Хочу, чтобы жизнь людей с ограничениями в питании была вкусной, здоровой и радостной».
+          </blockquote>
+          <p>
+            <a href="/about">Моя&nbsp;история</a>
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -388,7 +396,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
 
   <HowToOrderShort />
 
-  <SprigDivider img={sprig} />
+  <SprigDivider img={sprigBranch} />
 
   <section class="section" aria-labelledby="faq-title">
     <div class="container narrow">
@@ -612,11 +620,29 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     margin-top: 1.5rem;
     text-align: center;
   }
-  .elena-grid {
+  .elena-top {
     display: grid;
     gap: 2.5rem;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
+    /* Photo top edge level with the heading. */
+    align-items: start;
+  }
+  .elena-bottom {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    margin-top: 2rem;
+  }
+  @media (max-width: 900px) {
+    .elena-top,
+    .elena-bottom {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .elena-bottom {
+      margin-top: 1.5rem;
+    }
   }
   .elena-photo {
     margin: 0;

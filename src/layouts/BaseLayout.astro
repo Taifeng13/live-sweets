@@ -4,7 +4,6 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MessengerDialog from '../components/MessengerDialog.astro';
-import OrderButton from '../components/OrderButton.astro';
 import { business, seasonalBanner } from '../data/site';
 
 interface Props {
@@ -50,7 +49,6 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       <slot />
     </main>
     <Footer />
-    <OrderButton class="floating-order" />
     <MessengerDialog />
     <script>
       import '../scripts/order-dialog';
@@ -77,20 +75,5 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     color: var(--color-text);
     text-align: center;
     font-size: var(--text-small);
-  }
-  /* Floating order button on phones, on every page. */
-  :global(.floating-order) {
-    display: none !important;
-  }
-  @media (max-width: 960px) {
-    :global(.floating-order) {
-      display: inline-flex !important;
-      position: fixed;
-      left: 1rem;
-      right: 1rem;
-      bottom: max(1rem, env(safe-area-inset-bottom));
-      z-index: 15;
-      box-shadow: var(--shadow-soft);
-    }
   }
 </style>

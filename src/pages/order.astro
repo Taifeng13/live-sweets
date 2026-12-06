@@ -5,6 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import HowToOrderShort from '../components/HowToOrderShort.astro';
 import Icon from '../components/Icon.astro';
+import { Picture } from 'astro:assets';
+import blossom from '../assets/illustrations/blossom.png';
 import { business, kidsNote, orderTerms, telegramChannelUrl } from '../data/site';
 import { formatRub } from '../lib/dessert-rules';
 
@@ -58,12 +60,25 @@ const faq = [
 >
   <section class="section">
     <div class="container narrow">
-      <h1>Как&nbsp;заказать десерт</h1>
-      <p class="lead">
-        Всё&nbsp;о&nbsp;сроках, получении и&nbsp;хранении&nbsp;— на&nbsp;одной странице.
-        Если&nbsp;чего-то не&nbsp;нашли, напишите&nbsp;мне.
-      </p>
-      <OrderButton />
+      <div class="order-head">
+        <div class="order-head-text">
+          <h1>Как&nbsp;заказать десерт</h1>
+          <p class="lead">
+            Всё&nbsp;о&nbsp;сроках, получении и&nbsp;хранении&nbsp;— на&nbsp;одной странице.
+            Если&nbsp;чего-то не&nbsp;нашли, напишите&nbsp;мне.
+          </p>
+          <OrderButton />
+        </div>
+        <div class="order-blossom" aria-hidden="true">
+          <Picture
+            src={blossom}
+            alt=""
+            widths={[280, 420]}
+            sizes="(min-width: 700px) 180px, 40vw"
+            formats={['avif', 'webp']}
+          />
+        </div>
+      </div>
     </div>
   </section>
 
@@ -166,6 +181,28 @@ const faq = [
 </BaseLayout>
 
 <style>
+  .order-head {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .order-head-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .order-blossom {
+    flex-shrink: 0;
+    width: 180px;
+  }
+  .order-blossom :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 700px) {
+    .order-blossom {
+      width: 110px;
+    }
+  }
   .lead {
     max-width: 40rem;
   }

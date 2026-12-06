@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test';
 
-// On mobile emulation, locator.click() near the fixed bottom order bar loops
+// On mobile emulation, locator.click() near the bottom edge loops
 // forever: each retry scrolls the page and the hit test races the moving
 // layout. A coordinate click is a real browser input event without that loop.
 async function clickByCoordinates(target: Locator) {
@@ -140,7 +140,7 @@ test.describe('reviews page', () => {
     // Wait for `load` here: the footer is below every image, and clicking it
     // while images load is flaky — the layout keeps shifting under the cursor.
     await page.goto('/');
-    // Center the footer link so the floating mobile order button cannot cover it.
+    // Center the footer link before clicking so sticky UI cannot cover it.
     await clickByCoordinates(page.locator('footer').getByRole('link', { name: 'Отзывы' }));
     await expect(page).toHaveURL(/\/reviews$/);
   });
@@ -293,7 +293,7 @@ test('Yandex map loads only after a click', async ({ page }) => {
   await page.goto('/');
   expect(requests.filter((u) => u.includes('yandex'))).toHaveLength(0);
   const showMap = page.getByRole('button', { name: 'Показать карту' });
-  // Center the button so the floating mobile order button cannot cover it.
+  // Center the button before clicking so sticky UI cannot cover it.
   await clickByCoordinates(showMap);
   await expect(page.locator('#contacts iframe')).toHaveAttribute('src', /yandex\.ru\/map-widget/);
 });
