@@ -453,19 +453,19 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     border-radius: var(--radius-card);
   }
   .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    /* One fixed gap between all icon+label pairs; the whole strip is centered. */
+    gap: 1rem 2.5rem;
     margin: 2.5rem 0 0;
     padding: 1.25rem 0 0;
     border-top: var(--border);
     list-style: none;
-    text-align: center;
   }
   .facts li {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 0.5rem;
     /* Left-aligned lines: a wrapping label keeps the same icon gap as the others. */
     text-align: left;
@@ -476,7 +476,9 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   }
   @media (max-width: 700px) {
     .facts {
+      display: grid;
       grid-template-columns: repeat(2, 1fr);
+      column-gap: 1rem;
       row-gap: 1.25rem;
     }
     .facts li {
