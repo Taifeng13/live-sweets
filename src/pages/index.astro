@@ -294,7 +294,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     </div>
   </section>
 
-  <SprigDivider img={sprigBlossom} />
+  <SprigDivider img={sprigBlossom} lift />
 
   <section class="section" aria-labelledby="elena-title">
     <div class="container">
@@ -737,11 +737,13 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     min-width: 0;
     max-width: 36rem;
   }
-  /* The fig is centered between the text and the container edge. */
+  /* The fig is centered between the text and the container edge,
+     nudged left for optical compensation. */
   .garden-fig {
     flex: 1 1 auto;
     display: flex;
     justify-content: center;
+    padding-right: 2rem;
   }
   .garden-fig :global(img) {
     width: 300px;
@@ -752,6 +754,9 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     .garden-head {
       flex-direction: column;
       gap: 0.5rem;
+    }
+    .garden-fig {
+      padding-right: 0;
     }
     .garden-fig :global(img) {
       width: 190px;
