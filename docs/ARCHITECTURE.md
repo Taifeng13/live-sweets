@@ -87,7 +87,7 @@ src/
     menu/[slug].astro      # dessert page
     order.astro            # how to order
     reviews.astro          # anonymized client review screenshots (masonry grid)
-  scripts/                 # order-dialog.ts, menu-filters.ts
+  scripts/                 # order-dialog.ts, menu-filters.ts, scroll-reveal.ts
   styles/                  # tokens.css, global.css
   assets/                  # dessert photos plus Elena's photos (processed at build)
   assets/desserts/         # dessert photos (processed at build)
@@ -128,7 +128,7 @@ _Planned_: home block 8 «Отзывы» (reviews carousel teaser on the home pa
 ### Menu filters (implemented)
 
 - All published desserts are rendered into `/menu` as static HTML, grouped by category. Labels are data attributes.
-- `src/scripts/menu-filters.ts` hides non-matching cards and empty groups, shows the empty-state message, and keeps the state in the URL: `?category=bento&for=fasting,nutFree&free=soy`.
+- `src/scripts/menu-filters.ts` hides non-matching cards and empty groups, shows the empty-state message, and keeps the state in the URL: `?category=bento&for=nutFree,diabetes`.
 - Without JavaScript, all desserts are visible.
 
 ### "Available now" (implemented)

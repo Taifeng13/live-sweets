@@ -41,6 +41,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
         {seasonalBanner.text}
       </div>
     )}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <a class="skip-link" href="#main">
       Перейти к&nbsp;содержанию
     </a>
@@ -52,6 +55,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <MessengerDialog />
     <script>
       import '../scripts/order-dialog';
+      import '../scripts/scroll-reveal';
     </script>
   </body>
 </html>
