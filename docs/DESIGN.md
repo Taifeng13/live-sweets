@@ -82,7 +82,7 @@ Raleway from the client's original wish list is **not used**: the approved conce
 
 - Tokens are implemented in `src/styles/tokens.css`. Fonts are loaded through Astro's Fonts API: Playfair Display, Roboto, Great Vibes.
 - Header logo: text placeholder "Live Sweets" in the heading font. Favicon: a terracotta "LS" placeholder.
-- Home first screen: a single horizontal photo (`src/assets/hero-main.png`, the owner's «Заглавное фото-2» of 2026-12-01) on the right, no frame or background pad. Its right edge aligns with the content column, not the screen edge (owner request of 2026-12-06; replaces the earlier bleed per reference `Концепции/GPT/1.png`).
+- Home first screen: a single horizontal photo (`src/assets/hero-main.png`, the owner's «Заглавное фото-2» of 2026-12-01) on the right, no frame or background pad. Its right edge aligns with the content column, not the screen edge (owner request of 2026-12-06; replaces the earlier bleed per reference `Концепции/GPT/1.png`). The h1 is nudged 0.045 em left for optical alignment with the overline and lead (owner request of 2026-12-06).
 - Home block «Знакомьтесь, Елена» and the About page first screen use the AI-extended horizontal photo of Elena at the table (`src/assets/elena-wide.jpg`, 2400 px). The About history uses the tea ceremony photo (604×403).
 - Reading measure: prose containers use `.narrow` (44rem in `global.css`). Body copy wraps with `text-wrap: pretty` and uses `--leading-body` (120 %); headings use 110 %.
 - Browser surfaces are themed from the palette: text selection is terracotta (`::selection`), scrollbars use bamboo-on-tablecloth colors.

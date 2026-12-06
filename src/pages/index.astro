@@ -163,7 +163,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
           </a>
         </div>
       </div>
-      <!-- Full-width photo bleeding to the right screen edge, per the approved concept (docs/DESIGN.md). -->
+      <!-- Photo stays inside the container, right edge on the content line (docs/DESIGN.md). -->
       <div class="hero-photos">
         <Picture
           src={heroPhoto}
@@ -435,6 +435,11 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   .lead {
     max-width: 34rem;
     font-size: 1.125rem;
+  }
+  .hero-text h1 {
+    /* Optical compensation: large serif capitals carry wide left side bearings,
+       so the h1 is nudged left onto the same visual line as the overline and lead. */
+    margin-left: -0.045em;
   }
   .actions {
     display: flex;
