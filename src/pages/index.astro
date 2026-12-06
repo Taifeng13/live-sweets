@@ -480,9 +480,10 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
       grid-template-columns: repeat(2, 1fr);
       column-gap: 1rem;
       row-gap: 1.25rem;
+      /* Each icon+label pair is centered within its column. */
+      justify-items: center;
     }
     .facts li {
-      justify-content: flex-start;
       align-items: flex-start;
     }
     .facts svg {
