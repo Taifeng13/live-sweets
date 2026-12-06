@@ -1,0 +1,27 @@
+---
+// Decorative pen-drawn sprig between sections (docs/DESIGN.md, concept 1).
+// Ink-on-cream art blended into the page background with multiply; purely decorative.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  img: ImageMetadata;
+}
+const { img } = Astro.props;
+---
+
+<div class="sprig-divider" aria-hidden="true">
+  <Picture src={img} alt="" widths={[280, 420]} sizes="200px" formats={['avif', 'webp']} />
+</div>
+
+<style>
+  .sprig-divider {
+    display: flex;
+    justify-content: center;
+    padding-block: 0.25rem;
+  }
+  .sprig-divider :global(img) {
+    width: 200px;
+    height: auto;
+  }
+</style>

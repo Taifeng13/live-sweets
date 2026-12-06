@@ -8,6 +8,7 @@ import HowToOrderShort from '../components/HowToOrderShort.astro';
 import ContactsBlock from '../components/ContactsBlock.astro';
 import Icon from '../components/Icon.astro';
 import type { IconName } from '../components/icon-paths';
+import SprigDivider from '../components/SprigDivider.astro';
 import { business, orderTerms, telegramChannelUrl, maxChannelUrl } from '../data/site';
 import { processSteps } from '../data/process';
 import { categories, type Category } from '../data/taxonomy';
@@ -17,6 +18,8 @@ import { serializeFilterState } from '../lib/menu-filter';
 import heroPhoto from '../assets/hero-main.png';
 import elenaWide from '../assets/elena-wide.jpg';
 import cutCloseup from '../assets/desserts/pancho-2.jpg';
+import sprig from '../assets/illustrations/sprig.png';
+import figBranch from '../assets/illustrations/fig-branch.png';
 
 const rub = formatRub(orderTerms.cakePricePerKg);
 const facts: { icon: IconName; text: string }[] = [
@@ -184,6 +187,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     </div>
   </section>
 
+  <SprigDivider img={sprig} />
+
   <section class="section" aria-labelledby="raw-title">
     <div class="container raw-grid">
       <div class="reveal">
@@ -287,6 +292,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     </div>
   </section>
 
+  <SprigDivider img={sprig} />
+
   <section class="section" aria-labelledby="elena-title">
     <div class="container elena-grid">
       <figure class="elena-photo reveal">
@@ -347,11 +354,24 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
 
   <section class="section garden" aria-labelledby="garden-title">
     <div class="container">
-      <h2 id="garden-title">От&nbsp;сада до&nbsp;десерта</h2>
-      <p class="lead">
-        Raw-десерт нельзя сделать быстро. Поэтому торт на заказ я готовлю за{' '}
-        {orderTerms.leadTimeDays} дня: только на стабилизацию уходит 8 часов.
-      </p>
+      <div class="garden-head">
+        <div class="garden-head-text">
+          <h2 id="garden-title">От&nbsp;сада до&nbsp;десерта</h2>
+          <p class="lead">
+            Raw-десерт нельзя сделать быстро. Поэтому торт на заказ я готовлю за{' '}
+            {orderTerms.leadTimeDays} дня: только на стабилизацию уходит 8 часов.
+          </p>
+        </div>
+        <div class="garden-fig" aria-hidden="true">
+          <Picture
+            src={figBranch}
+            alt=""
+            widths={[340, 512, 680]}
+            sizes="(min-width: 900px) 320px, 60vw"
+            formats={['avif', 'webp']}
+          />
+        </div>
+      </div>
       <ol class="garden-steps">
         {processSteps.map((s) => (
           <li>
@@ -367,6 +387,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   </section>
 
   <HowToOrderShort />
+
+  <SprigDivider img={sprig} />
 
   <section class="section" aria-labelledby="faq-title">
     <div class="container narrow">
@@ -666,6 +688,33 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   .occasion-card .btn {
     align-self: flex-start;
     min-height: 2.75rem; /* 44px touch target */
+  }
+  .garden-head {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .garden-head-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .garden-fig {
+    flex-shrink: 0;
+    width: 320px;
+  }
+  .garden-fig :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 700px) {
+    .garden-head {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .garden-fig {
+      width: 210px;
+      align-self: center;
+    }
   }
   .garden-steps {
     display: grid;

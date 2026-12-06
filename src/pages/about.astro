@@ -10,6 +10,7 @@ import { processSteps } from '../data/process';
 import elenaWide from '../assets/elena-wide.jpg';
 import elenaTeaCeremony from '../assets/elena-tea-ceremony.jpg';
 import certificateMagistrRaw from '../assets/certificate-magistr-raw.jpg';
+import blossom from '../assets/illustrations/blossom.png';
 
 const principles = [
   {
@@ -104,7 +105,18 @@ const timeline = [
 
   <section class="section" aria-labelledby="story-title">
     <div class="container narrow">
-      <h2 id="story-title">Как&nbsp;я&nbsp;пришла к&nbsp;десертам</h2>
+      <div class="story-head">
+        <h2 id="story-title">Как&nbsp;я&nbsp;пришла к&nbsp;десертам</h2>
+        <div class="story-blossom" aria-hidden="true">
+          <Picture
+            src={blossom}
+            alt=""
+            widths={[280, 420, 560]}
+            sizes="(min-width: 700px) 200px, 45vw"
+            formats={['avif', 'webp']}
+          />
+        </div>
+      </div>
       <p>
         Сначала была серьёзная болезнь — ещё до того, как я отказалась от мяса. В 1987 году я
         перешла на растительное питание, сейчас — с уклоном в сыроедение.
@@ -277,6 +289,32 @@ const timeline = [
   .story-photo {
     max-width: 30rem;
     margin: 1.5rem 0;
+  }
+  .story-head {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .story-head h2 {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+  .story-blossom {
+    flex-shrink: 0;
+    width: 200px;
+  }
+  .story-blossom :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 700px) {
+    .story-head {
+      gap: 0.75rem;
+    }
+    .story-blossom {
+      width: 120px;
+    }
   }
   .story-photo :global(.story-img) {
     width: 100%;
