@@ -624,8 +624,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     display: grid;
     gap: 2.5rem;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    /* Photo top edge level with the heading. */
-    align-items: start;
+    /* The photo stretches to the height of the text column (desktop and tablet). */
+    align-items: stretch;
   }
   .elena-bottom {
     display: grid;
@@ -634,7 +634,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     align-items: start;
     margin-top: 2rem;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 700px) {
     .elena-top,
     .elena-bottom {
       grid-template-columns: 1fr;
@@ -643,13 +643,25 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     .elena-bottom {
       margin-top: 1.5rem;
     }
+    .elena-photo :global(picture) {
+      height: auto;
+    }
+    .elena-photo :global(.elena-img) {
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
   }
   .elena-photo {
     margin: 0;
+    min-height: 14rem;
+  }
+  .elena-photo :global(picture) {
+    display: block;
+    height: 100%;
   }
   .elena-photo :global(.elena-img) {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    height: 100%;
     object-fit: cover;
     border-radius: var(--radius-card);
   }
@@ -726,7 +738,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   }
   .garden-fig {
     flex-shrink: 0;
-    width: 320px;
+    width: 300px;
   }
   .garden-fig :global(img) {
     width: 100%;
@@ -738,7 +750,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
       gap: 0.5rem;
     }
     .garden-fig {
-      width: 210px;
+      width: 190px;
       align-self: center;
     }
   }

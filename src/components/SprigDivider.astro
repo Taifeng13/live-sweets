@@ -18,10 +18,13 @@ const { img } = Astro.props;
   .sprig-divider {
     display: flex;
     justify-content: center;
-    padding-block: 0.25rem;
   }
   .sprig-divider :global(img) {
-    width: 200px;
+    width: 170px;
     height: auto;
+  }
+  /* Less empty space between the divider and the next section. */
+  :global(.sprig-divider + .section) {
+    padding-top: calc(var(--space-section) / 4);
   }
 </style>
