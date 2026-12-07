@@ -78,7 +78,10 @@ src/
     order-message.ts       # request text and Telegram URL
     menu-filter.ts         # filter state, URL serialization, matching
     catalog.ts             # reads the collection, adds derived fields, sorting, grouping, related desserts
-  components/              # Header, Footer, OrderButton, MessengerDialog, DessertCard, LabelChips, HowToOrderShort, ContactsBlock, Icon (+ icon-paths), SprigDivider
+  components/              # Header, Footer, OrderButton, MessengerDialog, DessertCard, LabelChips, HowToOrderShort, ContactsBlock, Icon (+ icon-paths), GarlandDivider
+                           # Icon note: the rendered <svg> carries Icon.astro's own scope attribute,
+                           # so parent styles must target it with :global() (e.g. `.facts :global(svg)`);
+                           # plain `.facts svg` or `.some-icon` selectors silently match nothing.
   layouts/BaseLayout.astro # <head>, SEO tags, fonts, header, footer, dialog, seasonal banner
   pages/
     index.astro            # home: blocks 1–7, 9–11 of the structure document

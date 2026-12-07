@@ -119,22 +119,23 @@ const faq = [
 const rawCards: { icon: IconName; title: string; text: string }[] = [
   {
     icon: 'thermometer-cold',
-    title: 'Без\u00A0выпечки',
+    // Regular spaces: card titles must wrap inside narrow cards (nbsp would overflow).
+    title: 'Без выпечки',
     text: 'Продукты не\u00A0нагреваются выше 45 °C.',
   },
   {
     icon: 'cube',
-    title: 'Без\u00A0сахара',
+    title: 'Без сахара',
     text: 'Сладость дают финики, фрукты, сиропы топинамбура и\u00A0цикория, аллюлоза или\u00A0стевия. Что\u00A0именно\u00A0— написано в\u00A0каждой карточке.',
   },
   {
     icon: 'grains-slash',
-    title: 'Без\u00A0муки',
+    title: 'Без муки',
     text: 'Основа\u00A0— из\u00A0орехов, семян и\u00A0фиников.',
   },
   {
     icon: 'egg-crack',
-    title: 'Без\u00A0яиц\u00A0и\u00A0молочного',
+    title: 'Без яиц и молочного',
     text: 'Кремы\u00A0— на\u00A0орехах, молоко\u00A0— миндальное, фундучное, фисташковое\u00A0— готовлю сама.',
   },
 ];
@@ -205,7 +206,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
             <li>
               <h3>
                 <Icon name={c.icon} size={22} />
-                {c.title}
+                <span class="raw-name">{c.title}</span>
               </h3>
               <p>{c.text}</p>
             </li>
@@ -461,8 +462,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   .facts {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    /* One fixed gap between all icon+label pairs; the whole strip is centered. */
+    /* One fixed gap between pairs; the strip starts at the left content line. */
     gap: 1rem 2.5rem;
     margin: 2.5rem 0 0;
     padding: 1.25rem 0 0;
@@ -473,10 +473,11 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    /* Left-aligned lines: a wrapping label keeps the same icon gap as the others. */
+    /* Left-aligned strip: a wrapping label keeps the same icon gap as the others. */
     text-align: left;
   }
-  .facts svg {
+  /* :global — the Icon component renders the svg under its own scope. */
+  .facts :global(svg) {
     flex-shrink: 0;
     color: var(--color-accent);
   }
@@ -491,7 +492,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
       justify-content: flex-start;
       align-items: flex-start;
     }
-    .facts svg {
+    .facts :global(svg) {
       margin-top: -0.1rem;
     }
   }
@@ -500,10 +501,14 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
+    /* Balance can overflow a wrapping flex heading; normal wrap keeps it inside. */
+    text-wrap: wrap;
   }
-  .heading-with-icon svg {
+  .heading-with-icon :global(svg) {
     flex-shrink: 0;
     color: var(--color-accent);
+    /* Optical: heading text sits ~0.1em below the line-box center (tight 110% leading). */
+    margin-top: 0.1em;
   }
   .available {
     padding-block: 2.5rem;
@@ -518,8 +523,10 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     padding: 0.35rem 0.95rem;
     font-size: var(--text-small);
     font-weight: 500;
+    /* Same optical lift as the heading icon: follows the text, not the line box. */
+    margin-top: calc(var(--text-h2) * 0.1);
   }
-  .heading-with-icon svg.garden-icon {
+  .heading-with-icon :global(svg.garden-icon) {
     flex-shrink: 0;
     color: var(--color-accent-2-strong);
   }
@@ -554,14 +561,22 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   }
   .raw-cards h3 {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.25rem;
     font-size: 1.25rem;
+    /* Balance keeps the title on one line and overflows a narrow card; normal wrap instead. */
+    text-wrap: wrap;
   }
-  .raw-cards h3 svg {
+  .raw-cards h3 :global(svg) {
     flex-shrink: 0;
     color: var(--color-accent);
+  }
+  /* Explicit flex item: bare anonymous text would refuse to shrink/wrap in a narrow card. */
+  .raw-cards h3 .raw-name {
+    flex: 1 1 0;
+    min-width: 0;
   }
   .raw-cards p {
     margin: 0;
@@ -738,7 +753,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     margin: 0;
     font-size: 1.25rem;
   }
-  .occasion-icon {
+  :global(.occasion-icon) {
     color: var(--color-accent);
   }
   .occasion-card p {
@@ -835,12 +850,12 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   summary::-webkit-details-marker {
     display: none;
   }
-  .faq-caret {
+  :global(.faq-caret) {
     flex-shrink: 0;
     color: var(--color-text-muted);
     transition: transform 150ms;
   }
-  details[open] .faq-caret {
+  details[open] :global(.faq-caret) {
     transform: rotate(180deg);
   }
   details p {

@@ -235,12 +235,12 @@ const faq = [
   .faq summary::-webkit-details-marker {
     display: none;
   }
-  .faq-caret {
+  :global(.faq-caret) {
     flex-shrink: 0;
     color: var(--color-text-muted);
     transition: transform 150ms;
   }
-  .faq[open] .faq-caret {
+  .faq[open] :global(.faq-caret) {
     transform: rotate(180deg);
   }
   .faq p {

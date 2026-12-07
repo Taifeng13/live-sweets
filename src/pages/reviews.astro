@@ -87,9 +87,11 @@ const reviews = [
     align-items: center;
     gap: 0.6rem;
   }
-  .heading-with-icon svg {
+  .heading-with-icon :global(svg) {
     flex-shrink: 0;
     color: var(--color-accent);
+    /* Optical: heading text sits ~0.1em below the line-box center (tight 110% leading). */
+    margin-top: 0.1em;
   }
   .reviews-grid {
     columns: 3 16rem;
