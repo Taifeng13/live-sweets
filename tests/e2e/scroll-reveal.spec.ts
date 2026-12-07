@@ -43,6 +43,16 @@ test('a parent of an animated heading is never a blur-reveal target', async ({ p
   await expect(page.locator('.hero-text [data-reveal]').first()).toBeAttached();
 });
 
+test('a data-no-split badge inside a heading keeps its text whole', async ({ page }) => {
+  await page.goto('/');
+  const heading = page.getByRole('heading', { name: 'В наличии сейчас Готово сегодня' });
+  await heading.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(heading).toHaveClass(/is-revealed/);
+  await expect(heading.locator('.badge-available')).toHaveText('Готово сегодня');
+  await expect(heading.locator('.badge-available .char')).toHaveCount(0);
+  await expect(heading.locator('.char').first()).toBeAttached();
+});
+
 test('with reduced motion nothing is split or hidden', async ({ browser }) => {
   const page = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage();
   await page.goto('/menu');

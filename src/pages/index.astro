@@ -230,13 +230,13 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
 
   <section id="available" class="section" aria-labelledby="available-title">
     <div class="container available">
-      <div class="available-head">
-        <h2 id="available-title" class="heading-with-icon">
-          <Icon name="storefront" size={28} />
-          В&nbsp;наличии сейчас
-        </h2>
-        <span class="badge-available">Готово сегодня</span>
-      </div>
+      <h2 id="available-title" class="heading-with-icon">
+        <Icon name="storefront" size={28} />
+        В&nbsp;наличии сейчас{' '}
+        <span class="badge-available" data-no-split>
+          Готово сегодня
+        </span>
+      </h2>
       <p>
         Готовые десерты, которые можно забрать сегодня, я сразу публикую в Telegram-канале и в MAX.
         Там же бывают половинки тортов: на заказ я готовлю только целые.
@@ -497,29 +497,18 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   }
   .heading-with-icon {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
   }
   .heading-with-icon svg {
     flex-shrink: 0;
     color: var(--color-accent);
-    /* Optical: the glyph's visual mass sits a touch high inside the line box. */
-    margin-top: 0.06em;
   }
   .available {
     padding-block: 2.5rem;
     border-radius: var(--radius-card);
     background: var(--color-surface);
-  }
-  .available-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1rem;
-  }
-  /* The heading's default bottom margin would push the badge above the text's visual center. */
-  .available-head h2 {
-    margin: 0;
   }
   /* Sage badge: «fresh today» reads as natural/garden, complementing the browns (docs/DESIGN.md). */
   .badge-available {
@@ -530,7 +519,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     font-size: var(--text-small);
     font-weight: 500;
   }
-  .garden-icon {
+  .heading-with-icon svg.garden-icon {
     flex-shrink: 0;
     color: var(--color-accent-2-strong);
   }
