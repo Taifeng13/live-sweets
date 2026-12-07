@@ -28,7 +28,12 @@ const { img, lift = false } = Astro.props;
   .garland-divider {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 1.25rem;
+    /* Constrain to the content column: hairlines end at the content edge lines. */
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
   .garland-divider.lift {
     margin-top: -0.75rem;

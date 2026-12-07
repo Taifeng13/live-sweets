@@ -503,6 +503,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   .heading-with-icon svg {
     flex-shrink: 0;
     color: var(--color-accent);
+    /* Optical: the glyph's visual mass sits a touch high inside the line box. */
+    margin-top: 0.06em;
   }
   .available {
     padding-block: 2.5rem;
@@ -514,6 +516,10 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 1rem;
+  }
+  /* The heading's default bottom margin would push the badge above the text's visual center. */
+  .available-head h2 {
+    margin: 0;
   }
   /* Sage badge: «fresh today» reads as natural/garden, complementing the browns (docs/DESIGN.md). */
   .badge-available {
