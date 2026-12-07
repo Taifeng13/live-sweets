@@ -10,6 +10,8 @@
   --color-accent: #a65a33;
   --color-accent-hover: #8f4b29;
   --color-accent-2: #a9b48f;
+  /* Darker sage for text and icons on light backgrounds (AA, pairs with --color-accent-2). */
+  --color-accent-2-strong: #77815d;
   --color-highlight: #e8c26a;
   --color-on-accent: #ffffff;
 

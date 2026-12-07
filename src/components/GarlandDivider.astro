@@ -1,0 +1,60 @@
+---
+// Decorative pen-drawn garland between home sections (docs/DESIGN.md).
+// Wide ink-on-paper garland flanked by hairlines in the illustration's ink color.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  img: ImageMetadata;
+  /** Optical lift: pulls the divider a bit closer to the block above. */
+  lift?: boolean;
+}
+const { img, lift = false } = Astro.props;
+---
+
+<div class:list={['garland-divider', { lift }]} aria-hidden="true">
+  <span class="line"></span>
+  <Picture
+    src={img}
+    alt=""
+    widths={[480, 720, 960, 1200]}
+    sizes="(min-width: 700px) 560px, 80vw"
+    formats={['avif', 'webp']}
+  />
+  <span class="line"></span>
+</div>
+
+<style>
+  .garland-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .garland-divider.lift {
+    margin-top: -0.75rem;
+  }
+  .garland-divider .line {
+    flex: 1 1 2rem;
+    height: 1px;
+    /* Average ink of the garland scans (sources 11 and 12). */
+    background: #7d5a3b;
+  }
+  .garland-divider :global(img) {
+    flex-shrink: 0;
+    width: min(560px, 80vw);
+    height: auto;
+  }
+  /* On phones the flanking lines would be stubby dashes; the garland alone is enough. */
+  @media (max-width: 700px) {
+    .garland-divider .line {
+      display: none;
+    }
+  }
+  /* Equal, compact space on both sides of the divider. */
+  :global(.section:has(+ .garland-divider)) {
+    padding-bottom: calc(var(--space-section) / 4);
+  }
+  :global(.garland-divider + .section) {
+    padding-top: calc(var(--space-section) / 4);
+  }
+</style>
