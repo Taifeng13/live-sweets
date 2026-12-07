@@ -507,8 +507,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   .heading-with-icon :global(svg) {
     flex-shrink: 0;
     color: var(--color-accent);
-    /* Optical: heading text sits ~0.1em below the line-box center (tight 110% leading). */
-    margin-top: 0.1em;
+    /* Optical: heading text sits ~0.16em below the line-box center (tight 110% leading). */
+    margin-top: 0.16em;
   }
   .available {
     padding-block: 2.5rem;
@@ -524,7 +524,22 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     font-size: var(--text-small);
     font-weight: 500;
     /* Same optical lift as the heading icon: follows the text, not the line box. */
-    margin-top: calc(var(--text-h2) * 0.1);
+    margin-top: calc(var(--text-h2) * 0.16);
+  }
+  /* The heading row spans the paragraph width below; the badge pins to its right end. */
+  .available h2 {
+    max-width: 40rem;
+  }
+  .available .badge-available {
+    margin-left: auto;
+  }
+  @media (max-width: 700px) {
+    .available .badge-available {
+      margin-left: 0;
+      /* Owner layout: on phones the badge stretches to the full heading row width. */
+      width: 100%;
+      text-align: center;
+    }
   }
   .heading-with-icon :global(svg.garden-icon) {
     flex-shrink: 0;
