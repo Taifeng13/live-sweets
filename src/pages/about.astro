@@ -116,8 +116,8 @@ const timeline = [
           <Picture
             src={raspberry}
             alt=""
-            widths={[280, 420, 560]}
-            sizes="(min-width: 700px) 200px, 45vw"
+            widths={[168, 270, 400]}
+            sizes="(min-width: 701px) 135px, 84px"
             formats={['avif', 'webp']}
           />
         </div>
@@ -308,6 +308,7 @@ const timeline = [
     display: flex;
     align-items: center;
     gap: 1.5rem;
+    margin-bottom: 1.25rem;
   }
   .story-head h2 {
     flex: 1;
@@ -316,7 +317,7 @@ const timeline = [
   }
   .story-blossom {
     flex-shrink: 0;
-    width: 180px;
+    width: 135px;
   }
   .story-blossom :global(img) {
     width: 100%;
@@ -325,9 +326,10 @@ const timeline = [
   @media (max-width: 700px) {
     .story-head {
       gap: 0.75rem;
+      margin-bottom: 1rem;
     }
     .story-blossom {
-      width: 110px;
+      width: 84px;
     }
   }
   .story-photo :global(.story-img) {

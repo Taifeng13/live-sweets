@@ -64,23 +64,23 @@ const faq = [
   <section class="section">
     <div class="container narrow">
       <div class="order-head">
-        <div class="order-head-text">
+        <div class="order-title">
           <h1>Как&nbsp;заказать десерт</h1>
-          <p class="lead">
-            Всё&nbsp;о&nbsp;сроках, получении и&nbsp;хранении&nbsp;— на&nbsp;одной странице.
-            Если&nbsp;чего-то не&nbsp;нашли, напишите&nbsp;мне.
-          </p>
-          <OrderButton />
+          <div class="order-blossom" aria-hidden="true">
+            <Picture
+              src={blossom}
+              alt=""
+              widths={[232, 380, 560]}
+              sizes="(min-width: 701px) 190px, 116px"
+              formats={['avif', 'webp']}
+            />
+          </div>
         </div>
-        <div class="order-blossom" aria-hidden="true">
-          <Picture
-            src={blossom}
-            alt=""
-            widths={[280, 420]}
-            sizes="(min-width: 700px) 180px, 40vw"
-            formats={['avif', 'webp']}
-          />
-        </div>
+        <p class="lead">
+          Всё&nbsp;о&nbsp;сроках, получении и&nbsp;хранении&nbsp;— на&nbsp;одной странице.
+          Если&nbsp;чего-то не&nbsp;нашли, напишите&nbsp;мне.
+        </p>
+        <OrderButton />
       </div>
     </div>
   </section>
@@ -188,26 +188,32 @@ const faq = [
 </BaseLayout>
 
 <style>
-  .order-head {
+  .order-title {
     display: flex;
     align-items: center;
     gap: 1.5rem;
+    margin-bottom: 1.5rem;
   }
-  .order-head-text {
+  .order-title h1 {
     flex: 1;
     min-width: 0;
+    margin-bottom: 0;
   }
   .order-blossom {
     flex-shrink: 0;
-    width: 160px;
+    width: 190px;
   }
   .order-blossom :global(img) {
     width: 100%;
     height: auto;
   }
   @media (max-width: 700px) {
+    .order-title {
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
     .order-blossom {
-      width: 100px;
+      width: 116px;
     }
   }
   .lead {
