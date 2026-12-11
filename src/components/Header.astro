@@ -1,6 +1,7 @@
 ---
 import { business } from '../data/site';
 import OrderButton from './OrderButton.astro';
+import Icon from './Icon.astro';
 
 // Site sections; the Reviews page exists (src/pages/reviews.astro).
 const nav = [
@@ -43,8 +44,11 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       aria-controls="site-nav"
       data-menu-toggle
     >
-      <span class="visually-hidden">Меню</span>
-      <span class="burger" aria-hidden="true"></span>
+      <span class="visually-hidden" data-menu-label>
+        Меню
+      </span>
+      <Icon name="list" size={22} class="menu-icon" />
+      <Icon name="x" size={22} class="menu-icon menu-icon-close" />
     </button>
   </div>
 </header>
@@ -56,6 +60,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     const set = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
       nav.dataset.open = String(open);
+      const label = toggle.querySelector<HTMLElement>('[data-menu-label]');
+      if (label) label.textContent = open ? 'Закрыть меню' : 'Меню';
     };
     toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', (e) => {
@@ -146,25 +152,17 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       background: transparent;
       cursor: pointer;
     }
-    .burger,
-    .burger::before,
-    .burger::after {
+    .menu-toggle :global(.menu-icon) {
+      color: var(--color-text);
+    }
+    .menu-toggle :global(.menu-icon-close) {
+      display: none;
+    }
+    .menu-toggle[aria-expanded='true'] :global(.menu-icon) {
+      display: none;
+    }
+    .menu-toggle[aria-expanded='true'] :global(.menu-icon-close) {
       display: block;
-      width: 1.25rem;
-      height: 2px;
-      background: var(--color-text);
-      position: relative;
-    }
-    .burger::before,
-    .burger::after {
-      content: '';
-      position: absolute;
-    }
-    .burger::before {
-      top: -6px;
-    }
-    .burger::after {
-      top: 6px;
     }
     .nav {
       display: none;
