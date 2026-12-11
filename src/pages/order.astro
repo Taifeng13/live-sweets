@@ -216,10 +216,8 @@ const faq = [
   .topics {
     display: grid;
     gap: 2.5rem;
-  }
-  /* Air between the garland divider and the first topic heading (owner request of 2026-12-11). */
-  .garland-divider + .topics {
-    padding-top: calc(var(--space-section) / 4);
+    /* Air below the garland divider above the first topic heading (owner request of 2026-12-11). */
+    padding-top: calc(var(--space-section) / 2);
   }
   .topics h2 {
     font-size: 1.875rem;
