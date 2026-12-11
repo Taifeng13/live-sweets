@@ -64,7 +64,8 @@ const chats = messengers.filter((m) => m.chatUrl);
 
 <style>
   .footer {
-    margin-top: var(--space-section);
+    /* Half-section gap harmonizes with the section rhythm (owner request of 2026-12-11). */
+    margin-top: calc(var(--space-section) / 2);
     padding-block: 3rem 6rem;
     background: var(--color-surface);
     border-top: var(--border);

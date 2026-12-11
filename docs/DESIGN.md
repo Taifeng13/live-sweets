@@ -66,7 +66,7 @@ Non-breaking spaces (typographer) belong to prose paragraphs only. Short UI labe
 - Borders: cards and framed boxes use 2 px `--color-line` (`--border-strong`, owner request of 2026-12-06); hairlines (header, footer, timeline rows, facts strip) stay 1 px `--color-line` (`--border`).
 - Shadows: soft and warm, only on hover and on the dialog.
 - Linen texture on linen surfaces at 3–5% opacity. Wood appears as the bamboo color only, not as a photo texture.
-- Section spacing 96–128 px on desktop. Catalog: three large cards per row on desktop, photo 4:5.
+- Section spacing 96–128 px on desktop; the footer sits at half that distance (`--space-section / 2`, 32–64 px) from the content above it (owner adjustment of 2026-12-11). Catalog: three large cards per row on desktop, photo 4:5.
 - Hierarchy comes from heading scale and white space; color marks actions only. Ingredient labels are small calm chips.
 
 ### Graphics and motion
