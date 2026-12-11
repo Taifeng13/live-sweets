@@ -266,7 +266,12 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
                 class="cat-img"
               />
               <span class="cat-body">
-                <h3>{categories[g.category].name}</h3>
+                <h3>
+                  {g.category === 'seasonal' && (
+                    <Icon name="leaf" size={18} class="seasonal-icon" />
+                  )}
+                  {categories[g.category].name}
+                </h3>
                 <span class="cat-line">{categoryLines[g.category]}</span>
                 <span class="cat-price">
                   {g.category === 'cakes' ? `${rub}\u00A0за\u00A0кг` : priceLine(g.items)}
@@ -612,7 +617,16 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     padding: 1rem 1.25rem 1.25rem;
   }
   .cat-body h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
     margin: 0;
+  }
+  .cat-body h3 :global(.seasonal-icon) {
+    flex-shrink: 0;
+    color: var(--color-accent-2-strong);
+    margin-top: 0.16em;
   }
   .cat-line {
     font-size: var(--text-small);

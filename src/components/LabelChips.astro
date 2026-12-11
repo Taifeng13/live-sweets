@@ -26,8 +26,10 @@ const { labels } = Astro.props;
   .chip {
     padding: 0.15rem 0.65rem;
     border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    border: var(--border);
+    /* Soft sage marks dietary/natural attributes; dark text keeps AA contrast. */
+    background: rgb(169 180 143 / 0.32);
+    color: var(--color-text);
+    border: 1px solid var(--color-accent-2);
     font-size: 0.8125rem;
     line-height: 1.5;
     white-space: nowrap;

@@ -151,7 +151,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
             <dd>
               {d.allergens.length
                 ? listAllergens(d.allergens)
-                : 'нет\u00A0орехов, арахиса, овса и\u00A0кунжута'}
+                : 'нет\u00A0орехов, арахиса и\u00A0кунжута'}
               {isNutFree(d.allergens) && d.allergens.length > 0 && ' (без\u00A0орехов)'}
             </dd>
           </div>
@@ -169,7 +169,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
 
       <section aria-labelledby="storage-title">
         <h2 id="storage-title" class="heading-with-icon">
-          <Icon name="snowflake" size={24} />
+          <Icon name="snowflake" size={24} class="storage-icon" />
           Как&nbsp;хранить
         </h2>
         {d.storage === 'noFreeze' ? (
@@ -414,6 +414,10 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
     color: var(--color-accent);
     /* Optical: heading text sits ~0.16em below the line-box center (tight 110% leading). */
     margin-top: 0.16em;
+  }
+  /* Sage snowflake: freshness and gentle storage (docs/DESIGN.md). */
+  .heading-with-icon :global(svg.storage-icon) {
+    color: var(--color-accent-2-strong);
   }
   .summary,
   .status {
