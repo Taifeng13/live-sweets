@@ -389,6 +389,13 @@ const timeline = [
     border-radius: var(--radius-card);
     background: var(--color-surface);
   }
+  /* More air outside the shaded box next to the garland dividers (owner request of 2026-12-11). */
+  :global(.garland-divider + #how) {
+    margin-top: calc(var(--space-section) / 4);
+  }
+  :global(#how:has(+ .garland-divider)) {
+    margin-bottom: calc(var(--space-section) / 4);
+  }
   .how-steps {
     display: grid;
     gap: 1rem;
