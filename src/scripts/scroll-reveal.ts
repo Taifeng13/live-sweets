@@ -55,11 +55,7 @@ function splitNode(node: Node) {
         frag.append(word);
       });
       child.replaceWith(frag);
-    } else if (
-      child instanceof HTMLElement &&
-      !(child instanceof SVGElement) &&
-      !child.hasAttribute('data-no-split')
-    ) {
+    } else if (child instanceof HTMLElement && !(child instanceof SVGElement)) {
       splitNode(child); // keep styling wrappers like <em>
     }
   }

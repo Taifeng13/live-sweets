@@ -4,9 +4,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import HowToOrderShort from '../components/HowToOrderShort.astro';
+import GarlandDivider from '../components/GarlandDivider.astro';
 import Icon from '../components/Icon.astro';
 import { Picture } from 'astro:assets';
 import blossom from '../assets/illustrations/blossom.png';
+import garlandVine from '../assets/illustrations/garland-vine.png';
+import garlandBlossom from '../assets/illustrations/garland-blossom.png';
 import { business, kidsNote, orderTerms, telegramChannelUrl } from '../data/site';
 import { formatRub } from '../lib/dessert-rules';
 
@@ -82,7 +85,11 @@ const faq = [
     </div>
   </section>
 
+  <GarlandDivider img={garlandBlossom} />
+
   <HowToOrderShort title="Четыре шага" showTermsLink={false} />
+
+  <GarlandDivider img={garlandVine} />
 
   <div class="container narrow topics">
     <section aria-labelledby="terms-title">
@@ -153,9 +160,9 @@ const faq = [
     <section aria-labelledby="allergy-title">
       <h2 id="allergy-title">Если&nbsp;у&nbsp;вас аллергия</h2>
       <p>
-        В большинстве десертов есть орехи, в некоторых — кунжут или овёс. Есть и десерты
-        без&nbsp;орехов — у них метка «Без&nbsp;орехов». Полный состав, подсластитель и аллергены
-        указаны в карточке каждого десерта. При серьёзной аллергии напишите мне до заказа.
+        В большинстве десертов есть орехи, в некоторых — кунжут. Есть и десерты без&nbsp;орехов — у
+        них метка «Без&nbsp;орехов». Полный состав, подсластитель и аллергены указаны в карточке
+        каждого десерта. При серьёзной аллергии напишите мне до заказа.
       </p>
       <p data-kids-note>{kidsNote}</p>
     </section>

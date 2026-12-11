@@ -3,6 +3,8 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
 import Icon from '../components/Icon.astro';
+import GarlandDivider from '../components/GarlandDivider.astro';
+import garlandBlossom from '../assets/illustrations/garland-blossom.png';
 import review01 from '../assets/reviews/review-01.jpg';
 import review02 from '../assets/reviews/review-02.jpg';
 import review03 from '../assets/reviews/review-03.jpg';
@@ -69,6 +71,8 @@ const reviews = [
       ))}
     </div>
 
+    <GarlandDivider img={garlandBlossom} />
+
     <div class="cta">
       <p>Попробуйте сами&nbsp;— и, может быть, ваш&nbsp;отзыв тоже&nbsp;попадёт сюда.</p>
       <div class="actions">
@@ -121,6 +125,9 @@ const reviews = [
     border-radius: var(--radius-card);
     background: var(--color-surface);
     text-align: center;
+  }
+  .reviews-grid + :global(.garland-divider) {
+    margin-top: 2.5rem;
   }
   .cta p {
     margin: 0 0 1rem;

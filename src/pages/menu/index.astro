@@ -3,6 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DessertCard from '../../components/DessertCard.astro';
 import HowToOrderShort from '../../components/HowToOrderShort.astro';
 import OrderButton from '../../components/OrderButton.astro';
+import GarlandDivider from '../../components/GarlandDivider.astro';
+import garlandVine from '../../assets/illustrations/garland-vine.png';
+import garlandBlossom from '../../assets/illustrations/garland-blossom.png';
 import { getDesserts, groupByCategory } from '../../lib/catalog';
 import { categories, labelOrder, labels } from '../../data/taxonomy';
 import { kidsNote, orderTerms } from '../../data/site';
@@ -75,6 +78,8 @@ const groups = groupByCategory(desserts);
     </div>
   </section>
 
+  <GarlandDivider img={garlandBlossom} />
+
   <section class="section occasion" aria-labelledby="occasion-title">
     <div class="container occasion-box">
       <h2 id="occasion-title">Нужен торт к&nbsp;особому&nbsp;дню?</h2>
@@ -85,6 +90,8 @@ const groups = groupByCategory(desserts);
       <OrderButton label="Обсудить торт" kind="occasion" />
     </div>
   </section>
+
+  <GarlandDivider img={garlandVine} />
 
   <HowToOrderShort />
 </BaseLayout>

@@ -5,6 +5,8 @@ import DessertCard from '../../components/DessertCard.astro';
 import LabelChips from '../../components/LabelChips.astro';
 import OrderButton from '../../components/OrderButton.astro';
 import Icon from '../../components/Icon.astro';
+import GarlandDivider from '../../components/GarlandDivider.astro';
+import garlandBlossom from '../../assets/illustrations/garland-blossom.png';
 import { getDesserts, relatedDesserts, type Dessert } from '../../lib/catalog';
 import { categories, sweeteners as sweetenerNames } from '../../data/taxonomy';
 import { listAllergens, isNutFree } from '../../lib/dessert-rules';
@@ -201,16 +203,19 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
   </div>
 
   {related.length > 0 && (
-    <section class="section" aria-labelledby="related-title">
-      <div class="container">
-        <h2 id="related-title">Вам&nbsp;может понравиться</h2>
-        <div class="related">
-          {related.map((r) => (
-            <DessertCard dessert={r} />
-          ))}
+    <>
+      <GarlandDivider img={garlandBlossom} />
+      <section class="section" aria-labelledby="related-title">
+        <div class="container">
+          <h2 id="related-title">Вам&nbsp;может понравиться</h2>
+          <div class="related">
+            {related.map((r) => (
+              <DessertCard dessert={r} />
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )}
 </BaseLayout>
 

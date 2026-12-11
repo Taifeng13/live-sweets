@@ -18,7 +18,7 @@ import { serializeFilterState } from '../lib/menu-filter';
 import heroPhoto from '../assets/hero-main.png';
 import elenaWide from '../assets/elena-wide.jpg';
 import cutCloseup from '../assets/desserts/pancho-2.jpg';
-import garlandLeaf from '../assets/illustrations/garland-leaf.png';
+import garlandVine from '../assets/illustrations/garland-vine.png';
 import garlandBlossom from '../assets/illustrations/garland-blossom.png';
 import figBranch from '../assets/illustrations/fig-branch.png';
 
@@ -233,10 +233,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     <div class="container available">
       <h2 id="available-title" class="heading-with-icon">
         <Icon name="storefront" size={28} />
-        В&nbsp;наличии сейчас{' '}
-        <span class="badge-available" data-no-split>
-          Готово сегодня
-        </span>
+        В&nbsp;наличии сейчас
       </h2>
       <p>
         Готовые десерты, которые можно забрать сегодня, я сразу публикую в Telegram-канале и в MAX.
@@ -297,7 +294,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     </div>
   </section>
 
-  <GarlandDivider img={garlandLeaf} lift />
+  <GarlandDivider img={garlandVine} lift />
 
   <section class="section" aria-labelledby="elena-title">
     <div class="container">
@@ -514,32 +511,6 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     padding-block: 2.5rem;
     border-radius: var(--radius-card);
     background: var(--color-surface);
-  }
-  /* Sage badge: «fresh today» reads as natural/garden, complementing the browns (docs/DESIGN.md). */
-  .badge-available {
-    border-radius: var(--radius-pill);
-    background: var(--color-accent-2);
-    color: var(--color-text);
-    padding: 0.35rem 0.95rem;
-    font-size: var(--text-small);
-    font-weight: 500;
-    /* Same optical lift as the heading icon: follows the text, not the line box. */
-    margin-top: calc(var(--text-h2) * 0.16);
-  }
-  /* The heading row spans the paragraph width below; the badge pins to its right end. */
-  .available h2 {
-    max-width: 40rem;
-  }
-  .available .badge-available {
-    margin-left: auto;
-  }
-  @media (max-width: 700px) {
-    .available .badge-available {
-      margin-left: 0;
-      /* Owner layout: on phones the badge stretches to the full heading row width. */
-      width: 100%;
-      text-align: center;
-    }
   }
   .heading-with-icon :global(svg.garden-icon) {
     flex-shrink: 0;

@@ -6,11 +6,14 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrderButton from '../components/OrderButton.astro';
+import GarlandDivider from '../components/GarlandDivider.astro';
 import { processSteps } from '../data/process';
 import elenaWide from '../assets/elena-wide.jpg';
 import elenaTeaCeremony from '../assets/elena-tea-ceremony.jpg';
 import certificateMagistrRaw from '../assets/certificate-magistr-raw.jpg';
 import raspberry from '../assets/illustrations/raspberry.png';
+import garlandVine from '../assets/illustrations/garland-vine.png';
+import garlandBlossom from '../assets/illustrations/garland-blossom.png';
 
 const principles = [
   {
@@ -103,6 +106,8 @@ const timeline = [
     </div>
   </section>
 
+  <GarlandDivider img={garlandBlossom} />
+
   <section class="section" aria-labelledby="story-title">
     <div class="container narrow">
       <div class="story-head">
@@ -144,6 +149,8 @@ const timeline = [
     </div>
   </section>
 
+  <GarlandDivider img={garlandVine} />
+
   <section class="section" aria-labelledby="believe-title">
     <div class="container">
       <h2 id="believe-title">Вкус + польза</h2>
@@ -160,6 +167,8 @@ const timeline = [
       </ul>
     </div>
   </section>
+
+  <GarlandDivider img={garlandBlossom} />
 
   <section id="how" class="section how" aria-labelledby="how-title">
     <div class="container">
@@ -179,6 +188,8 @@ const timeline = [
     </div>
   </section>
 
+  <GarlandDivider img={garlandVine} />
+
   <section class="section" aria-labelledby="ingredients-title">
     <div class="container">
       <h2 id="ingredients-title">Из&nbsp;чего я&nbsp;готовлю</h2>
@@ -196,6 +207,8 @@ const timeline = [
       </ul>
     </div>
   </section>
+
+  <GarlandDivider img={garlandBlossom} />
 
   <section class="section" aria-labelledby="experience-title">
     <div class="container narrow">
@@ -238,6 +251,8 @@ const timeline = [
       </div>
     </div>
   </section>
+
+  <GarlandDivider img={garlandVine} />
 
   <section class="section cta" aria-labelledby="cta-title">
     <div class="container cta-box">
