@@ -5,7 +5,7 @@ export const categories = {
   cakes: { name: 'Торты и\u00A0чизкейки', short: 'Торты' },
   bento: { name: 'Бенто', short: 'Бенто' },
   pastries: { name: 'Пирожные', short: 'Пирожные' },
-  sweets: { name: 'Конфеты и\u00A0коробки', short: 'Конфеты' },
+  sweets: { name: 'Конфеты', short: 'Конфеты' },
   chocolate: { name: 'Шоколад и\u00A0печенье', short: 'Шоколад' },
   seasonal: { name: 'Сезонное', short: 'Сезонное' },
 } as const;

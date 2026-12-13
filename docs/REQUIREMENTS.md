@@ -149,7 +149,7 @@ Not labels; shown as text lines on every card:
 - Sweetener: dates, Jerusalem artichoke syrup, chicory syrup, allulose, stevia; in some Telegram items also erythritol, coconut sugar or dried fruit.
 - Allergens: nuts (which ones), peanuts, oats, sesame. Sesame was added because it appears in the catalog; there is no filter for it.
 
-Menu filters: category tabs (All, Cakes and cheesecakes, Bento, Pastries, Sweets and boxes, Chocolate and cookies, Seasonal), "suitable for" (nut-free, diabetes). No sorting. Empty result uses the copy from the structure document **[Source]**.
+Menu filters: category tabs (All, Cakes and cheesecakes, Bento, Pastries, Sweets, Chocolate and cookies, Seasonal), "suitable for" (nut-free, diabetes). No sorting. Empty result uses the copy from the structure document **[Source]**. The "Sweets" tab was shortened from "Sweets and boxes" by the owner on 2026-12-13.
 
 Data per dessert: name, category, one-line taste description (≤ 60 characters), description from Elena, photos (4:5 or 1:1), optional video, weight, price (per kg, per item or per box), minimum order, ingredients, sweetener(s), allergens, labels, optional nutrition per 100 g, storage exception: "do not freeze" applies to desserts made with **agar**, not to allulose desserts **[Client]**. The client named "Птичье молоко" as the agar dessert. The draft catalog also lists agar in "Тирамису на цикории", "Бенто тирамису" and "Клубничные пирожные"; whether they get "do not freeze" too is **[Open]**.
 
