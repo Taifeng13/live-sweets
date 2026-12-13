@@ -17,7 +17,8 @@ import { getDesserts, groupByCategory, type Dessert } from '../lib/catalog';
 import { serializeFilterState } from '../lib/menu-filter';
 import heroPhoto from '../assets/hero-main.png';
 import elenaWide from '../assets/elena-wide.jpg';
-import cutCloseup from '../assets/desserts/pancho-2.jpg';
+import shokoladnayaElochka from '../assets/desserts/shokoladnaya-elochka-1.jpg';
+import seasonalBanner from '../assets/seasonal-banner.jpg';
 import garlandVine from '../assets/illustrations/garland-vine.png';
 import garlandBlossom from '../assets/illustrations/garland-blossom.png';
 import figBranch from '../assets/illustrations/fig-branch.png';
@@ -218,8 +219,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
       </div>
       <figure class="raw-photo">
         <Picture
-          src={cutCloseup}
-          alt="Торт Панчо в разрезе — видны слои основы и крема"
+          src={shokoladnayaElochka}
+          alt="Шоколадная ёлочка из слоёв шоколада с семечками и ягодами, посыпанная сахарной пудрой"
           widths={[400, 700, 1000]}
           sizes="(min-width: 900px) 42vw, 100vw"
           formats={['avif', 'webp']}
@@ -368,6 +369,24 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section seasonal" aria-label="Праздничные заказы">
+    <div class="container">
+      <a
+        class="seasonal-banner"
+        href={`/menu${serializeFilterState({ category: 'seasonal', for: [] })}`}
+        aria-label="Праздничные заказы: оформите предзаказ сезонных десертов"
+      >
+        <Picture
+          src={seasonalBanner}
+          alt="Праздничные заказы — оформите предзаказ сезонных десертов"
+          widths={[640, 1024, 1408]}
+          sizes="(min-width: 75rem) 1088px, 100vw"
+          formats={['avif', 'webp']}
+        />
+      </a>
     </div>
   </section>
 
@@ -776,6 +795,15 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   .occasion-card .btn {
     align-self: flex-start;
     min-height: 2.75rem; /* 44px touch target */
+  }
+  .seasonal-banner {
+    display: block;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .seasonal-banner :global(img) {
+    width: 100%;
+    height: auto;
   }
   .garden-head {
     display: flex;
