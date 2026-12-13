@@ -185,7 +185,9 @@ npx wrangler pages deploy dist --project-name=live-sweets --branch=main
 
 The key is a secret: it is not stored in the repository and is entered per session. It can be revoked on the dashboard's API tokens page. wrangler runs through `npx`; it is not a project dependency.
 
-Deployment for version 1 production: `SITE_URL=<domain> npm run build`, then upload `dist/`. Automating it is decided together with the hosting provider and Git remote.
+Deployment for version 1 production: `SITE_URL=<domain> npm run build`, then upload `dist/`. Automating it is decided together with the hosting provider.
+
+The Git remote exists since 2026-12-13 (owner instruction): `origin` = https://github.com/Taifeng13/live-sweets.git. The local `main` is pushed to origin after every commit; deployment automation through the remote is not configured. Authentication uses the machine's Git Credential Manager; no tokens are stored in the repository.
 
 ## Performance targets
 

@@ -189,7 +189,7 @@ Having test files is not the same as tests passing. If a required check was not 
 
 ## 7. Git and commits (mandatory)
 
-The repository is local only. **Do not create a remote repository or push anywhere** without a separate instruction from the owner.
+The repository has a remote on GitHub: `origin` = https://github.com/Taifeng13/live-sweets.git (owner instruction of 2026-12-13). After each commit on `main`, push it to origin (`git push`). Do not add other remotes or push anywhere else without a separate instruction from the owner.
 
 ### Commits only with explicit consent
 
@@ -228,7 +228,7 @@ Do not ask after every file edit or intermediate step. Group related edits into 
 
 ### Report after a commit
 
-After committing, report the short hash, the message, and whether uncommitted changes remain.
+After committing, report the short hash, the message, whether uncommitted changes remain, and whether the push to origin succeeded.
 
 ## 8. Keeping documentation current (mandatory)
 

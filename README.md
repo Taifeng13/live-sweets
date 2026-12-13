@@ -15,7 +15,7 @@ Stage 2 so far added the rest of the home page («Что такое raw-десе
 
 The catalog is a draft taken from the Telegram channel and is not yet confirmed by Elena. Details and the list of what is still planned are in `docs/ARCHITECTURE.md`.
 
-The project is a local Git repository (branch `main`) with no remote. Commits are made only with the owner's explicit consent; see `AGENTS.md`, section 7.
+The project is a Git repository (branch `main`) with a remote on GitHub: `origin` = https://github.com/Taifeng13/live-sweets.git (connected by the owner's instruction of 2026-12-13; `main` is pushed after every commit). Commits are made only with the owner's explicit consent; see `AGENTS.md`, section 7.
 
 ## Commands
 
