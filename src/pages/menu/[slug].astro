@@ -109,7 +109,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
 
       <div class="info">
         <LabelChips labels={d.derivedLabels} />
-        <h1>{d.name}</h1>
+        <h1 class:list={[{ 'optical-t': d.name.startsWith('Т') }]}>{d.name}</h1>
         <p class="summary">{d.summary}</p>
         <p class="status">
           На заказ — за{'\u00A0'}
@@ -403,6 +403,9 @@ const fmt = (n: number) => n.toLocaleString('ru-RU');
   }
   .info h1 {
     margin: 0;
+  }
+  .info h1.optical-t {
+    margin-left: -0.045em;
   }
   .heading-with-icon {
     display: flex;

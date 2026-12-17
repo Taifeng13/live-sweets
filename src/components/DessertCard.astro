@@ -33,7 +33,7 @@ const cover = d.photos[0]!;
   </a>
   <div class="body">
     <LabelChips labels={d.derivedLabels} />
-    <Heading class="name">
+    <Heading class:list={['name', { 'optical-t': d.name.startsWith('Т') }]}>
       <a href={d.href}>{d.name}</a>
     </Heading>
     <p class="summary">{d.summary}</p>
@@ -97,6 +97,9 @@ const cover = d.photos[0]!;
   .name {
     margin: 0.25rem 0 0;
     font-size: 1.375rem;
+  }
+  .name.optical-t {
+    margin-left: -0.045em;
   }
   .name a {
     color: var(--color-text);

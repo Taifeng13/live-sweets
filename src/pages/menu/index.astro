@@ -68,7 +68,13 @@ const groups = groupByCategory(desserts);
 
       {groups.map((g) => (
         <section class="group" data-group={g.category} aria-labelledby={`cat-${g.category}`}>
-          <h2 id={`cat-${g.category}`} class="group-title">
+          <h2
+            id={`cat-${g.category}`}
+            class:list={[
+              'group-title',
+              { 'optical-t': categories[g.category].name.startsWith('Т') },
+            ]}
+          >
             {g.category === 'seasonal' && <Icon name="leaf" size={22} />}
             {categories[g.category].name}
           </h2>
@@ -110,6 +116,9 @@ const groups = groupByCategory(desserts);
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
+  }
+  .group-title.optical-t {
+    margin-left: -0.045em;
   }
   .group-title :global(svg) {
     flex-shrink: 0;

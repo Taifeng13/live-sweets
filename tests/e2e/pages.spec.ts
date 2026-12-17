@@ -115,6 +115,22 @@ test.describe('menu dessert cards', () => {
       expect(Math.abs(buy!.x + buy!.width - (btn!.x + btn!.width))).toBeLessThanOrEqual(2);
     }
   });
+
+  test('headings starting with "Т" get an optical left nudge', async ({ page }) => {
+    await page.goto('/menu');
+    const cakes = page.locator('#cat-cakes');
+    const bento = page.locator('#cat-bento');
+    const cakesShift = await cakes.evaluate((el) => parseFloat(getComputedStyle(el).marginLeft));
+    const bentoShift = await bento.evaluate((el) => parseFloat(getComputedStyle(el).marginLeft));
+    expect(cakesShift).toBeLessThan(0);
+    expect(bentoShift).toBe(0);
+
+    await page.goto('/menu/tiramisu');
+    const h1Shift = await page
+      .locator('h1')
+      .evaluate((el) => parseFloat(getComputedStyle(el).marginLeft));
+    expect(h1Shift).toBeLessThan(0);
+  });
 });
 
 test.describe('reviews page', () => {

@@ -271,7 +271,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
                 class="cat-img"
               />
               <span class="cat-body">
-                <h3>
+                <h3 class:list={[{ 'optical-t': categories[g.category].name.startsWith('Т') }]}>
                   {g.category === 'seasonal' && (
                     <Icon name="leaf" size={18} class="seasonal-icon" />
                   )}
@@ -288,7 +288,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
       </ul>
       <div class="occasion">
         <div>
-          <h3>Торт на&nbsp;праздник и&nbsp;свадьбу</h3>
+          <h3 class="optical-t">Торт на&nbsp;праздник и&nbsp;свадьбу</h3>
           <p>
             По вашему поводу: на свадьбу, юбилей или детский праздник. Обсудим вкус и оформление в
             переписке.
@@ -653,6 +653,10 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     align-items: center;
     gap: 0.35rem;
     margin: 0;
+  }
+  .cat-body h3.optical-t,
+  .occasion h3.optical-t {
+    margin-left: -0.045em;
   }
   .cat-body h3 :global(.seasonal-icon) {
     flex-shrink: 0;
