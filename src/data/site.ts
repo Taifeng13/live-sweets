@@ -12,6 +12,10 @@ export interface Messenger {
   telegramUsername?: string;
 }
 
+/** Owner's MAX link (2026-12-17; replaces the old username URL that returned 404). */
+export const maxChannelUrl =
+  'https://max.ru/u/f9LHodD0cOLv3lqfBnoH2nvdpJ6u1BdirWEwGrB-LkPk1rC4neXCaHyVnyM';
+
 export const messengers: Messenger[] = [
   { id: 'vk', name: 'ВКонтакте', chatUrl: null }, // open: VK chat link
   {
@@ -20,7 +24,7 @@ export const messengers: Messenger[] = [
     chatUrl: 'https://t.me/elen_raw',
     telegramUsername: 'elen_raw',
   },
-  { id: 'max', name: 'MAX', chatUrl: 'https://max.ru/rawvegan_desert_krd' }, // Elena's MAX channel (checked 2026-12-01); a direct MAX chat link is not provided
+  { id: 'max', name: 'MAX', chatUrl: maxChannelUrl },
 ];
 
 /** Elena's public channels (client answer of 2026-11-23). */
@@ -28,14 +32,11 @@ export const channels: { id: MessengerId; name: string; url: string }[] = [
   { id: 'telegram', name: 'Telegram', url: 'https://t.me/rawvegan_desert_krd' },
   // The client's "desrt" spelling returned 404; the working address uses "desert" (checked 2026-12-01).
   { id: 'vk', name: 'ВКонтакте', url: 'https://vk.ru/rawvegan_desert_krd' },
-  { id: 'max', name: 'MAX', url: 'https://max.ru/rawvegan_desert_krd' },
+  { id: 'max', name: 'MAX', url: maxChannelUrl },
 ];
 
 /** Telegram channel: Elena publishes ready desserts there first ("Available now"). */
 export const telegramChannelUrl = 'https://t.me/rawvegan_desert_krd';
-
-/** MAX channel: the same "Available now" publications for MAX subscribers (checked 2026-12-01). */
-export const maxChannelUrl = 'https://max.ru/rawvegan_desert_krd';
 
 export const business = {
   brand: 'Live Sweets',

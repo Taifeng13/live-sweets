@@ -49,7 +49,7 @@ Raw desserts — no baking, sugar, flour, eggs, or dairy — handmade to order b
 - `questions.md` — round 2 interview record (Russian, historical source).
 - Source materials in Russian outside the repo (brief, structure/copy v3, photo and review folders) — listed in `docs/REQUIREMENTS.md`, "Source materials".
 - Real dessert photography (Telegram copies, 600×800; client originals pending).
-- Absences that future work must not fabricate: testimonials, medical claims, confirmed legal details (self-employment not yet registered), VK/MAX chat links.
+- Absences that future work must not fabricate: testimonials, medical claims, confirmed legal details (self-employment not yet registered), VK chat link (MAX link provided by the owner 2026-12-17).
 
 ## Product Principles
 
