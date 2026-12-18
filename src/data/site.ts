@@ -12,8 +12,13 @@ export interface Messenger {
   telegramUsername?: string;
 }
 
-/** Owner's MAX link (2026-12-17; replaces the old username URL that returned 404). */
-export const maxChannelUrl =
+/**
+ * Owner's MAX links, mirroring the Telegram structure (owner answers of
+ * 2026-12-17 and 2026-12-18): the group `max.ru/rawvegan_desert_krd` is the
+ * channel analogue, the `/u/...` address is the personal chat analogue.
+ */
+export const maxChannelUrl = 'https://max.ru/rawvegan_desert_krd';
+export const maxPersonalUrl =
   'https://max.ru/u/f9LHodD0cOLv3lqfBnoH2nvdpJ6u1BdirWEwGrB-LkPk1rC4neXCaHyVnyM';
 
 export const messengers: Messenger[] = [
@@ -24,7 +29,7 @@ export const messengers: Messenger[] = [
     chatUrl: 'https://t.me/elen_raw',
     telegramUsername: 'elen_raw',
   },
-  { id: 'max', name: 'MAX', chatUrl: maxChannelUrl },
+  { id: 'max', name: 'MAX', chatUrl: maxPersonalUrl },
 ];
 
 /** Elena's public channels (client answer of 2026-11-23). */

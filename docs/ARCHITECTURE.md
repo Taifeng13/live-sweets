@@ -125,7 +125,7 @@ _Planned_: home block 8 «Отзывы» (reviews carousel teaser on the home pa
 
 - One `<dialog>` in the base layout. Every `[data-order]` button opens it with its context: dessert name and order weight, the special-occasion text, or the general text.
 - **Telegram**: `https://t.me/<username>?text=<encoded text>`, documented by Telegram for public username links (core.telegram.org/api/links, checked 2026-11-17). The URL is tested automatically. Opening it on real phone and desktop Telegram clients is **not verified yet**.
-- **VK and MAX**: the dialog lists messengers whose chat link is set in `site.ts` (Telegram and MAX; MAX updated by the owner on 2026-12-17). The VK chat link is still open, so VK is not shown in the dialog yet. For non-Telegram messengers the text is copied with the Clipboard API, with a visible confirmation, and stays visible for manual copying.
+- **VK and MAX**: the dialog lists messengers whose chat link is set in `site.ts` (Telegram and MAX personal chat; MAX links updated by the owner on 2026-12-18 — group for channels, personal for chat). The VK chat link is still open, so VK is not shown in the dialog yet. For non-Telegram messengers the text is copied with the Clipboard API, with a visible confirmation, and stays visible for manual copying.
 - Without JavaScript, order buttons are links to `/#contacts`, which lists the messenger links.
 
 ### Menu filters (implemented)

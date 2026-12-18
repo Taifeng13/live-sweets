@@ -105,7 +105,7 @@ All **[Client]** unless marked otherwise.
 - From a dessert page the request text includes the dessert name and weight. From "Discuss a cake" it uses the special-occasion text.
 - Telegram: open the chat with the request text pre-filled. Implementation details are in `docs/ARCHITECTURE.md`.
 - VK and MAX: copy the request text to the clipboard and show the hint "Текст заявки скопирован — вставьте его в чат", unless pre-fill turns out to be supported.
-- Telegram chat: `@elen_raw` **[Source]**. MAX link: provided by the owner on 2026-12-17 (`https://max.ru/u/f9LHodD0cOLv3lqfBnoH2nvdpJ6u1BdirWEwGrB-LkPk1rC4neXCaHyVnyM`). VK chat link with Elena: **[Open]** (the dialog uses the VK channel link meanwhile **[Assumption]**: a button without a working link would be worse than no button).
+- Telegram chat: `@elen_raw` **[Source]**. MAX personal chat link: provided by the owner on 2026-12-17 (`https://max.ru/u/f9LHodD0cOLv3lqfBnoH2nvdpJ6u1BdirWEwGrB-LkPk1rC4neXCaHyVnyM`). VK chat link with Elena: **[Open]** (the dialog uses the VK channel link meanwhile **[Assumption]**: a button without a working link would be worse than no button).
 
 ### Channels
 
@@ -113,9 +113,9 @@ All **[Client]** unless marked otherwise.
 
 - Telegram: `http://t.me/rawvegan_desert_krd`;
 - VK: `http://vk.ru/rawvegan_desert_krd`;
-- MAX: `https://max.ru/u/f9LHodD0cOLv3lqfBnoH2nvdpJ6u1BdirWEwGrB-LkPk1rC4neXCaHyVnyM`.
+- MAX: `https://max.ru/rawvegan_desert_krd`.
 
-The client's "desrt" spelling in the VK address was a typo: it returns 404, the "desert" spelling works (checked 2026-12-01), and the site uses the corrected `https://` address. The old MAX username address (`max.ru/rawvegan_desert_krd`) started returning 404; on 2026-12-17 the owner supplied the current MAX link above, which is used everywhere (dialog, footer, contacts, "В наличии"). Only the VK chat link with Elena is still **[Open]**.
+The client's "desrt" spelling in the VK address was a typo: it returns 404, the "desert" spelling works (checked 2026-12-01), and the site uses the corrected `https://` address. The MAX links mirror the Telegram structure (owner answers of 2026-12-17 and 2026-12-18): the group `max.ru/rawvegan_desert_krd` (works again, checked 2026-12-18) is used for the channels and "Следить за наличием в MAX", and the personal `/u/...` link is used for the chat (order dialog, footer "Написать Елене"). Only the VK chat link with Elena is still **[Open]**.
 
 ## Pages and blocks
 
@@ -235,7 +235,7 @@ Each question lists what it blocks. Remove a question once it is answered, and m
 | #   | Question                                                                                                                                                                                                           | Blocks                                          |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
 | 1   | Logo (not yet approved)                                                                                                                                                                                            | Header, footer, favicon; placeholder until then |
-| 2   | VK chat link with Elena (MAX link updated by the owner 2026-12-17; the "desrt" typo answered — fixed to "desert")                                                                                                  | Messenger dialog, footer, contacts              |
+| 2   | VK chat link with Elena (MAX links updated by the owner 2026-12-18: group for channels, personal for chat; the "desrt" typo answered — fixed to "desert")                                                          | Messenger dialog, footer, contacts              |
 | 3   | Cake sizes: does "1 кг, 500 гр" mean 1 kg and 500 g, or 1.5 kg?                                                                                                                                                    | Cake prices, order request weight               |
 | 4   | Nama price: 400 ₽ per 100 g of cubes, or 400 ₽ per piece? Fudge, bento and seasonal prices                                                                                                                         | Menu and dessert pages content                  |
 | 5   | Which other agar desserts get "do not freeze" (tiramisu, bento tiramisu, strawberry pastries)?                                                                                                                     | Dessert pages                                   |
