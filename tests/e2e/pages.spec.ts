@@ -175,7 +175,7 @@ test.describe('agreed content values and SEO', () => {
     ).toHaveAttribute('href', 'https://t.me/rawvegan_desert_krd');
     await expect(
       page.locator('#available').getByRole('link', { name: 'Следить за наличием в MAX' }),
-    ).toHaveAttribute('href', 'https://max.ru/rawvegan_desert_krd');
+    ).toHaveAttribute('href', 'https://max.ru/join/EF1vN0IA7r33tBqsXGy_Su3uNz8JmNU9ErghaE91eco');
     await expect(page.locator('footer')).toContainText('только по Краснодару');
     const channels = page.locator('footer [data-channels] a');
     await expect(channels).toHaveCount(3);
@@ -185,7 +185,7 @@ test.describe('agreed content values and SEO', () => {
     );
     await expect(channels.getByText('MAX')).toHaveAttribute(
       'href',
-      'https://max.ru/rawvegan_desert_krd',
+      'https://max.ru/join/EF1vN0IA7r33tBqsXGy_Su3uNz8JmNU9ErghaE91eco',
     );
     // "Написать Елене" lists the messengers with chat links: Telegram and
     // MAX personal chat (the group/channel link lives in the channels list).

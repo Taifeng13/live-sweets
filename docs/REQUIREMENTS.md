@@ -113,9 +113,9 @@ All **[Client]** unless marked otherwise.
 
 - Telegram: `http://t.me/rawvegan_desert_krd`;
 - VK: `http://vk.ru/rawvegan_desert_krd`;
-- MAX: `https://max.ru/rawvegan_desert_krd`.
+- MAX: `https://max.ru/join/EF1vN0IA7r33tBqsXGy_Su3uNz8JmNU9ErghaE91eco`.
 
-The client's "desrt" spelling in the VK address was a typo: it returns 404, the "desert" spelling works (checked 2026-12-01), and the site uses the corrected `https://` address. The MAX links mirror the Telegram structure (owner answers of 2026-12-17 and 2026-12-18): the group `max.ru/rawvegan_desert_krd` (works again, checked 2026-12-18) is used for the channels and "Следить за наличием в MAX", and the personal `/u/...` link is used for the chat (order dialog, footer "Написать Елене"). Only the VK chat link with Elena is still **[Open]**.
+The client's "desrt" spelling in the VK address was a typo: it returns 404, the "desert" spelling works (checked 2026-12-01), and the site uses the corrected `https://` address. The MAX links mirror the Telegram structure (owner answers of 2026-12-17, 2026-12-18 and 2026-12-21): the group is used for the channels and "Следить за наличием в MAX" (currently a `max.ru/join/...` invite link, checked 2026-12-21), and the personal `/u/...` link is used for the chat (order dialog, footer "Написать Елене"). Only the VK chat link with Elena is still **[Open]**.
 
 ## Pages and blocks
 
@@ -235,7 +235,7 @@ Each question lists what it blocks. Remove a question once it is answered, and m
 | #   | Question                                                                                                                                                                                                           | Blocks                                          |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
 | 1   | Logo (not yet approved)                                                                                                                                                                                            | Header, footer, favicon; placeholder until then |
-| 2   | VK chat link with Elena (MAX links updated by the owner 2026-12-18: group for channels, personal for chat; the "desrt" typo answered — fixed to "desert")                                                          | Messenger dialog, footer, contacts              |
+| 2   | VK chat link with Elena (MAX links updated by the owner 2026-12-21: group invite for channels, personal for chat; the "desrt" typo answered — fixed to "desert")                                                   | Messenger dialog, footer, contacts              |
 | 3   | Cake sizes: does "1 кг, 500 гр" mean 1 kg and 500 g, or 1.5 kg?                                                                                                                                                    | Cake prices, order request weight               |
 | 4   | Nama price: 400 ₽ per 100 g of cubes, or 400 ₽ per piece? Fudge, bento and seasonal prices                                                                                                                         | Menu and dessert pages content                  |
 | 5   | Which other agar desserts get "do not freeze" (tiramisu, bento tiramisu, strawberry pastries)?                                                                                                                     | Dessert pages                                   |

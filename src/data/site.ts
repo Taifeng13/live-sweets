@@ -14,10 +14,10 @@ export interface Messenger {
 
 /**
  * Owner's MAX links, mirroring the Telegram structure (owner answers of
- * 2026-12-17 and 2026-12-18): the group `max.ru/rawvegan_desert_krd` is the
- * channel analogue, the `/u/...` address is the personal chat analogue.
+ * 2026-12-17 and 2026-12-21): the group join link is the channel analogue,
+ * the `/u/...` address is the personal chat analogue.
  */
-export const maxChannelUrl = 'https://max.ru/rawvegan_desert_krd';
+export const maxChannelUrl = 'https://max.ru/join/EF1vN0IA7r33tBqsXGy_Su3uNz8JmNU9ErghaE91eco';
 export const maxPersonalUrl =
   'https://max.ru/u/f9LHodD0cOLv3lqfBnoH2nvdpJ6u1BdirWEwGrB-LkPk1rC4neXCaHyVnyM';
 
