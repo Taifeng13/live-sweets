@@ -208,7 +208,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
           src={heroPhoto}
           alt="Торт с жёлтым кремом и дольками персика, украшенный ягодами физалиса, рядом глиняный чайник и пиала"
           widths={[600, 900, 1200]}
-          sizes="(min-width: 900px) 44vw, (min-width: 701px) 47vw, 100vw"
+          sizes="(min-width: 900px) 44vw, (min-width: 600px) 47vw, 100vw"
           formats={['avif', 'webp']}
           loading="eager"
           fetchpriority="high"
@@ -987,8 +987,10 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   }
   /* Tablet: the hero keeps two columns. The overline spans the whole width in
      one line; the photo sits in the right column next to the text content —
-     i.e. lower than on desktop, aligned with the left block. */
-  @media (min-width: 701px) and (max-width: 900px) {
+     i.e. lower than on desktop, aligned with the left block.
+     From 600px: 10" Android tablets in portrait (e.g. Huawei MediaPad M5 Lite,
+     1920px screen at dpr 2 = 600 CSS px) get this layout too. */
+  @media (min-width: 600px) and (max-width: 900px) {
     .hero-grid {
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     }
@@ -1004,7 +1006,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
       grid-row: 2;
     }
   }
-  @media (max-width: 700px) {
+  @media (max-width: 599px) {
     .hero-photos {
       /* Single column: the former 2rem gap after the buttons. */
       margin-top: 1.25rem;
