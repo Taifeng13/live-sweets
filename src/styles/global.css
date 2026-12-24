@@ -131,6 +131,9 @@ a:hover {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
+  /* The browser's default tap highlight is blue; pressed feedback comes
+     from the :active rules below, in brand colors. */
+  -webkit-tap-highlight-color: transparent;
   transition:
     background-color 150ms,
     color 150ms,
@@ -151,6 +154,17 @@ a:hover {
 }
 .btn-secondary:hover {
   background: var(--color-surface);
+  color: var(--color-text);
+}
+.btn-primary:active {
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+/* Pressed outlined button fills with the pistachio accent, not the
+   browser's default blue. */
+.btn-secondary:active {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
   color: var(--color-text);
 }
 
