@@ -186,8 +186,8 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
 >
   <section class="hero">
     <div class="container hero-grid">
+      <p class="overline">Домашняя raw-кондитерская Елены Андросовой · Краснодар</p>
       <div class="hero-text">
-        <p class="overline">Домашняя raw-кондитерская Елены Андросовой · Краснодар</p>
         <h1>
           Полезное&nbsp;— не&nbsp;значит <em>невкусное</em>
         </h1>
@@ -208,7 +208,7 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
           src={heroPhoto}
           alt="Торт с жёлтым кремом и дольками персика, украшенный ягодами физалиса, рядом глиняный чайник и пиала"
           widths={[600, 900, 1200]}
-          sizes="(min-width: 900px) 44vw, 100vw"
+          sizes="(min-width: 900px) 44vw, (min-width: 701px) 47vw, 100vw"
           formats={['avif', 'webp']}
           loading="eager"
           fetchpriority="high"
@@ -505,9 +505,25 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
   }
   .hero-grid {
     display: grid;
-    gap: 2rem;
+    /* Row gap 0.75rem keeps the former overline margin; column gap 2rem — the
+       former grid gap between the text and the photo. */
+    gap: 0.75rem 2rem;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     align-items: center;
+  }
+  /* The overline is a direct grid item: text column on the left, photo on the right. */
+  .hero .overline {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0; /* the grid row gap handles the spacing */
+  }
+  .hero-text {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .hero-photos {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
   .hero {
     overflow-x: clip;
@@ -961,8 +977,37 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     .elena-grid {
       grid-template-columns: 1fr;
     }
+    .hero-photos {
+      grid-column: 1;
+      grid-row: auto;
+    }
     .raw-photo {
       order: -1;
+    }
+  }
+  /* Tablet: the hero keeps two columns. The overline spans the whole width in
+     one line; the photo sits in the right column next to the text content —
+     i.e. lower than on desktop, aligned with the left block. */
+  @media (min-width: 701px) and (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+    .hero .overline {
+      grid-column: 1 / -1;
+      white-space: nowrap;
+    }
+    .hero-text {
+      grid-row: 2;
+    }
+    .hero-photos {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+  @media (max-width: 700px) {
+    .hero-photos {
+      /* Single column: the former 2rem gap after the buttons. */
+      margin-top: 1.25rem;
     }
   }
 </style>
