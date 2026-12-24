@@ -18,10 +18,48 @@ import { serializeFilterState } from '../lib/menu-filter';
 import heroPhoto from '../assets/hero-main.png';
 import elenaWide from '../assets/elena-wide.jpg';
 import krasnyBarhat2 from '../assets/desserts/krasny-barhat-2.jpg';
-import seasonalBanner from '../assets/seasonal-banner.jpg';
+import seasonalBannerWinter from '../assets/seasonal-banner-winter.jpg';
+import seasonalBannerSpring from '../assets/seasonal-banner-spring.jpg';
+import seasonalBannerSummer from '../assets/seasonal-banner-summer.jpg';
+import seasonalBannerAutumn from '../assets/seasonal-banner-autumn.jpg';
 import garlandVine from '../assets/illustrations/garland-vine.png';
 import garlandBlossom from '../assets/illustrations/garland-blossom.png';
 import figBranch from '../assets/illustrations/fig-branch.png';
+
+/**
+ * Seasonal promo banner. Owner graphics are stored in versions without a
+ * baked-in button; the CTA is a real link overlaid on the banner's empty
+ * slot (`slot` = left/top in % of the image). `activeSeason` picks what
+ * renders; switching seasons is a one-line change here.
+ */
+const seasonalBanners = {
+  winter: {
+    img: seasonalBannerWinter,
+    label: 'Праздничные заказы',
+    cta: 'Оформить предзаказ',
+    slot: { left: '4.9%', top: '47%' },
+  },
+  spring: {
+    img: seasonalBannerSpring,
+    label: 'Весна без сахара',
+    cta: 'Заказать весенний сет',
+    slot: { left: '7.8%', top: '65.5%' },
+  },
+  summer: {
+    img: seasonalBannerSummer,
+    label: 'Летняя свежесть RAW',
+    cta: 'Оформить заказ',
+    slot: { left: '6.4%', top: '62.5%' },
+  },
+  autumn: {
+    img: seasonalBannerAutumn,
+    label: 'Осенние вкусы RAW',
+    cta: 'Забронировать десерт',
+    slot: { left: '7.9%', top: '64%' },
+  },
+};
+const activeSeason: keyof typeof seasonalBanners = 'winter';
+const seasonal = seasonalBanners[activeSeason];
 
 const rub = formatRub(orderTerms.cakePricePerKg);
 const facts: { icon: IconName; text: string }[] = [
@@ -372,21 +410,24 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     </div>
   </section>
 
-  <section class="section seasonal" aria-label="Праздничные заказы">
+  <section class="section seasonal" aria-label={seasonal.label}>
     <div class="container">
-      <a
-        class="seasonal-banner"
-        href={`/menu${serializeFilterState({ category: 'seasonal', for: [] })}`}
-        aria-label="Праздничные заказы: оформите предзаказ сезонных десертов"
-      >
+      <div class="seasonal-banner">
         <Picture
-          src={seasonalBanner}
-          alt="Праздничные заказы — оформите предзаказ сезонных десертов"
+          src={seasonal.img}
+          alt=""
           widths={[640, 1024, 1408]}
           sizes="(min-width: 75rem) 1088px, 100vw"
           formats={['avif', 'webp']}
         />
-      </a>
+        <a
+          class="btn btn-primary seasonal-cta"
+          style={`left: ${seasonal.slot.left}; top: ${seasonal.slot.top};`}
+          href={`/menu${serializeFilterState({ category: 'seasonal', for: [] })}`}
+        >
+          {seasonal.cta}
+        </a>
+      </div>
     </div>
   </section>
 
@@ -801,13 +842,22 @@ const rawCards: { icon: IconName; title: string; text: string }[] = [
     min-height: 2.75rem; /* 44px touch target */
   }
   .seasonal-banner {
-    display: block;
+    position: relative;
     border-radius: var(--radius-card);
     overflow: hidden;
   }
   .seasonal-banner :global(img) {
+    display: block;
     width: 100%;
     height: auto;
+  }
+  /* A real CTA over the banner's empty slot (positioned in % of the image). */
+  .seasonal-cta {
+    position: absolute;
+    min-height: 0;
+    padding: 0.5em 1.6em;
+    font-size: clamp(0.85rem, 1.7vw, 1.2rem);
+    white-space: nowrap;
   }
   .garden-head {
     display: flex;
